@@ -1,0 +1,219 @@
+
+from pathlib import Path
+
+import pandas as pd
+from underthesea import sent_tokenize, word_tokenize
+
+
+# ==========================================
+# 1. XÁC ĐỊNH ĐƯỜNG DẪN
+# ==========================================
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+INPUT_PATH = (
+    PROJECT_ROOT
+    / "data"
+    / "processed"
+    / "cleaned_documents.csv"
+)
+
+OUTPUT_PATH = (
+    PROJECT_ROOT
+    / "data"
+    / "processed"
+    / "segmented_documents.csv"
+)
+
+
+# ==========================================
+# 2. PHÂN ĐOẠN CÂU VÀ TÁCH TỪ
+# ==========================================
+
+def segment_document(text):
+    """
+    Phân đoạn văn bản thành các câu, sau đó tách từ
+    trong từng câu bằng Underthesea.
+
+    Quy trình:
+    1. Chia văn bản theo dòng.
+    2. Phân đoạn câu trong từng dòng.
+    3. Tách từ trong từng câu.
+
+    Trả về danh sách các câu đã tách từ.
+    """
+
+    if pd.isna(text):
+        return []
+
+    text = str(text)
+
+    sentences = []
+
+    for line in text.splitlines():
+
+        line = line.strip()
+
+        if not line:
+            continue
+
+        line_sentences = sent_tokenize(line)
+
+        for sentence in line_sentences:
+
+            sentence = sentence.strip()
+
+            if not sentence:
+                continue
+
+            segmented_sentence = word_tokenize(
+                sentence,
+                format="text"
+            ).strip()
+
+            if segmented_sentence:
+                sentences.append(segmented_sentence)
+
+    return sentences
+
+
+# ==========================================
+# 3. ĐỌC DỮ LIỆU
+# ==========================================
+
+def main():
+
+    print("Loading cleaned dataset...")
+
+    if not INPUT_PATH.is_file():
+        raise FileNotFoundError(
+            f"Input not found: {INPUT_PATH}"
+        )
+
+    df = pd.read_csv(
+        INPUT_PATH,
+        encoding="utf-8-sig"
+    )
+
+    print("Original dataset shape:", df.shape)
+
+    required_columns = {"id", "content"}
+
+    missing_columns = required_columns.difference(df.columns)
+
+    if missing_columns:
+        raise ValueError(
+            f"Missing columns: {sorted(missing_columns)}"
+        )
+
+
+    # ======================================
+    # 4. PHÂN ĐOẠN CÂU VÀ TÁCH TỪ
+    # ======================================
+
+    print("\nStarting sentence segmentation and word tokenization...")
+
+    segmented_sentences = df["content"].apply(
+        segment_document
+    )
+
+    # Mỗi câu được lưu trên một dòng.
+    df["segmented_content"] = segmented_sentences.apply(
+        lambda sentences: "\n".join(sentences)
+    )
+
+    # Đếm số câu.
+    df["sentence_count"] = segmented_sentences.apply(
+        len
+    )
+
+    # Đếm tổng số token sau khi tách từ.
+    df["segmented_word_count"] = df["segmented_content"].apply(
+        lambda text: len(text.split())
+    )
+
+    print("Segmentation completed.")
+
+
+    # ======================================
+    # 5. KIỂM TRA KẾT QUẢ
+    # ======================================
+
+    print("\n===== SEGMENTATION VALIDATION =====")
+
+    print("Total documents:", len(df))
+
+    print(
+        "Empty segmented documents:",
+        (df["segmented_content"].str.strip() == "").sum()
+    )
+
+    print(
+        "Missing segmented documents:",
+        df["segmented_content"].isna().sum()
+    )
+
+    print(
+        "Total sentences:",
+        df["sentence_count"].sum()
+    )
+
+    print(
+        "Total segmented words:",
+        df["segmented_word_count"].sum()
+    )
+
+    print(
+        "Documents with zero sentences:",
+        (df["sentence_count"] == 0).sum()
+    )
+
+    print(
+        "Duplicate document IDs:",
+        df["id"].duplicated().sum()
+    )
+
+
+    # ======================================
+    # 6. XUẤT DỮ LIỆU
+    # ======================================
+
+    OUTPUT_PATH.parent.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    df.to_csv(
+        OUTPUT_PATH,
+        index=False,
+        encoding="utf-8-sig"
+    )
+
+    print("\n===== SEGMENTATION COMPLETED =====")
+
+    print("Output:", OUTPUT_PATH)
+
+
+    # ======================================
+    # 7. HIỂN THỊ MỘT SỐ VÍ DỤ
+    # ======================================
+
+    print("\n===== SEGMENTATION SAMPLES =====")
+
+    for _, row in df.head(3).iterrows():
+
+        print("\nDocument ID:", row["id"])
+
+        print("Sentence count:", row["sentence_count"])
+
+        print("Original text:")
+        print(str(row["content"])[:300])
+
+        print("\nSegmented text:")
+        print(str(row["segmented_content"])[:500])
+
+        print("-" * 80)
+
+
+if __name__ == "__main__":
+    main()
