@@ -62,6 +62,13 @@ def split_document(text):
 
 def main():
 
+    if OUTPUT_PATH.exists():
+        raise FileExistsError(
+            f"Output already exists: {OUTPUT_PATH}\n"
+            "Refusing to overwrite an annotation file. Move or back "
+            "up the existing file before creating a new template."
+        )
+
     if not INPUT_PATH.is_file():
         raise FileNotFoundError(
             f"Input not found: {INPUT_PATH}"
@@ -85,6 +92,30 @@ def main():
             f"Missing required columns: {sorted(missing)}"
         )
 
+    if df.empty:
+        raise ValueError("The segmented dataset contains no documents.")
+
+    document_ids = df["id"].astype(str)
+    if document_ids.str.strip().eq("").any():
+        raise ValueError("Empty document IDs detected.")
+
+    if document_ids.ne(document_ids.str.strip()).any():
+        raise ValueError("Document IDs must not have surrounding whitespace.")
+
+    if document_ids.duplicated().any():
+        raise ValueError("Duplicate document IDs detected.")
+
+    empty_content_ids = df.loc[
+        df["segmented_content"].astype(str).str.strip().eq(""),
+        "id"
+    ].tolist()
+    if empty_content_ids:
+        raise ValueError(
+            "Empty segmented content detected for IDs: "
+            f"{empty_content_ids[:10]}"
+        )
+
+    df["id"] = document_ids
 
     # ======================================
     # 4. TẠO DỮ LIỆU ANNOTATION
@@ -141,6 +172,49 @@ def main():
             "label"
         ]
     )
+
+    if result.empty:
+        raise ValueError("No annotation rows were generated.")
+
+    if "sentence_count" in df.columns:
+        expected_sentence_counts = pd.to_numeric(
+            df.set_index("id")["sentence_count"],
+            errors="coerce"
+        )
+        actual_sentence_counts = result.groupby(
+            "document_id"
+        )["sentence_id"].nunique()
+        actual_sentence_counts = actual_sentence_counts.reindex(
+            expected_sentence_counts.index
+        )
+
+        if (
+            expected_sentence_counts.isna().any()
+            or not expected_sentence_counts.equals(actual_sentence_counts)
+        ):
+            raise ValueError(
+                "Sentence counts do not match segmented document metadata."
+            )
+
+    if "segmented_word_count" in df.columns:
+        expected_word_counts = pd.to_numeric(
+            df.set_index("id")["segmented_word_count"],
+            errors="coerce"
+        )
+        actual_word_counts = result.groupby(
+            "document_id"
+        )["token"].size()
+        actual_word_counts = actual_word_counts.reindex(
+            expected_word_counts.index
+        )
+
+        if (
+            expected_word_counts.isna().any()
+            or not expected_word_counts.equals(actual_word_counts)
+        ):
+            raise ValueError(
+                "Token counts do not match segmented document metadata."
+            )
 
 
     # ======================================
@@ -246,8 +320,7 @@ def main():
     # ======================================
 
     if (
-        len(df) != 436
-        or not ids_valid
+        not ids_valid
         or empty_tokens > 0
         or not token_sequence_ok
         or not token_ids_ok
@@ -272,7 +345,8 @@ def main():
     result.to_csv(
         OUTPUT_PATH,
         index=False,
-        encoding="utf-8-sig"
+        encoding="utf-8-sig",
+        mode="x"
     )
 
     print("\n===== ANNOTATION PREPARATION COMPLETED =====")

@@ -1,4 +1,5 @@
 
+from importlib.metadata import version
 from pathlib import Path
 
 import pandas as pd
@@ -24,6 +25,15 @@ OUTPUT_PATH = (
     / "processed"
     / "segmented_documents.csv"
 )
+
+ANNOTATION_PATH = (
+    PROJECT_ROOT
+    / "data"
+    / "annotated"
+    / "ner_annotation.csv"
+)
+
+EXPECTED_UNDERTHESEA_VERSION = "9.5.0"
 
 
 # ==========================================
@@ -85,14 +95,38 @@ def main():
 
     print("Loading cleaned dataset...")
 
+    if OUTPUT_PATH.exists():
+        raise FileExistsError(
+            f"Output already exists: {OUTPUT_PATH}\n"
+            "Move or back up the existing file before generating "
+            "a new segmentation."
+        )
+
+    if ANNOTATION_PATH.exists():
+        raise FileExistsError(
+            f"Annotation already exists: {ANNOTATION_PATH}\n"
+            "Refusing to regenerate tokenization after annotation. "
+            "Back up the annotation and explicitly move it before "
+            "starting a new segmentation."
+        )
+
     if not INPUT_PATH.is_file():
         raise FileNotFoundError(
             f"Input not found: {INPUT_PATH}"
         )
 
+    installed_version = version("underthesea")
+    if installed_version != EXPECTED_UNDERTHESEA_VERSION:
+        raise RuntimeError(
+            f"Expected underthesea=={EXPECTED_UNDERTHESEA_VERSION}, "
+            f"found {installed_version}. Install the pinned "
+            "preprocessing requirements before running."
+        )
+
     df = pd.read_csv(
         INPUT_PATH,
-        encoding="utf-8-sig"
+        encoding="utf-8-sig",
+        keep_default_na=False
     )
 
     print("Original dataset shape:", df.shape)
@@ -106,6 +140,28 @@ def main():
             f"Missing columns: {sorted(missing_columns)}"
         )
 
+    if df.empty:
+        raise ValueError("The cleaned dataset contains no documents.")
+
+    document_ids = df["id"].astype(str)
+    if document_ids.str.strip().eq("").any():
+        raise ValueError("Empty document IDs detected.")
+
+    if document_ids.ne(document_ids.str.strip()).any():
+        raise ValueError("Document IDs must not have surrounding whitespace.")
+
+    if document_ids.duplicated().any():
+        raise ValueError("Duplicate document IDs detected.")
+
+    empty_content_ids = df.loc[
+        df["content"].astype(str).str.strip().eq(""),
+        "id"
+    ].tolist()
+    if empty_content_ids:
+        raise ValueError(
+            "Empty document content detected for IDs: "
+            f"{empty_content_ids[:10]}"
+        )
 
     # ======================================
     # 4. PHÂN ĐOẠN CÂU VÀ TÁCH TỪ
@@ -131,6 +187,16 @@ def main():
     df["segmented_word_count"] = df["segmented_content"].apply(
         lambda text: len(text.split())
     )
+
+    empty_segmented_ids = df.loc[
+        df["sentence_count"].eq(0),
+        "id"
+    ].tolist()
+    if empty_segmented_ids:
+        raise ValueError(
+            "Segmentation produced no sentences for IDs: "
+            f"{empty_segmented_ids[:10]}"
+        )
 
     print("Segmentation completed.")
 
@@ -168,11 +234,6 @@ def main():
         (df["sentence_count"] == 0).sum()
     )
 
-    print(
-        "Duplicate document IDs:",
-        df["id"].duplicated().sum()
-    )
-
 
     # ======================================
     # 6. XUẤT DỮ LIỆU
@@ -186,7 +247,8 @@ def main():
     df.to_csv(
         OUTPUT_PATH,
         index=False,
-        encoding="utf-8-sig"
+        encoding="utf-8-sig",
+        mode="x"
     )
 
     print("\n===== SEGMENTATION COMPLETED =====")
