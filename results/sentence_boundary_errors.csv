@@ -1,0 +1,570 @@
+﻿document_id,sentence_id,error_type,original_text,correction
+15,3,cut_inside_entity,"Trước đó, ngày 1/12, cơ quan điều tra tiếp nhận tin báo của ông Đ. ||| V. ||| L. ||| (61 tuổi, trú tại bản Đông Hưng, xã Muổi Nọi, tỉnh Sơn La) về việc cháu nội là Đ. ||| K. ||| V. ||| (sinh năm 2025, trú tại phường Tô Hiệu) tử vong.","Trước đó, ngày 1/12, cơ quan điều tra tiếp nhận tin báo của ông Đ. V. L. (61 tuổi, trú tại bản Đông Hưng, xã Muổi Nọi, tỉnh Sơn La) về việc cháu nội là Đ. K. V. (sinh năm 2025, trú tại phường Tô Hiệu) tử vong."
+24,7,cut_inside_entity,"D. ||| (sinh năm 2011, trú phường Tân Hưng, TP Hải Phòng), học sinh một trường THPT trên địa bàn tỉnh Hưng Yên, bị hai học sinh nhóm còn lại dùng tay, chân đánh.","D. (sinh năm 2011, trú phường Tân Hưng, TP Hải Phòng), học sinh một trường THPT trên địa bàn tỉnh Hưng Yên, bị hai học sinh nhóm còn lại dùng tay, chân đánh."
+34,3,cut_inside_entity,"H. ||| (trú tại xã Yên Bài, Hà Nội) do đăng tải thông tin không đúng sự thật về việc một bé trai khoảng 6 tuổi được lực lượng công an giải cứu khỏi một vụ mua bán người.","H. (trú tại xã Yên Bài, Hà Nội) do đăng tải thông tin không đúng sự thật về việc một bé trai khoảng 6 tuổi được lực lượng công an giải cứu khỏi một vụ mua bán người."
+36,21,cut_inside_entity,"Nếu thi đấu tốt ở những lượt trận còn lại, Công An Hà Nội không chỉ có cơ hội giành vé vào vòng đấu loại trực tiếp mà còn có thể giúp bóng đá Việt Nam cải thiện đáng kể vị thế trên bản đồ bóng đá cấp CLB châu Á. ||| Dù thua đậm Kashiwa Reysol tối 1-12, CLB Công An Hà Nội vẫn còn nhiều cơ hội giành vé đi tiếp tại AFC Champions League Elite 2026-2027 nhờ những kết quả thuận lợi ở lượt trận thứ 6 giai đoạn vòng bảng.","Nếu thi đấu tốt ở những lượt trận còn lại, Công An Hà Nội không chỉ có cơ hội giành vé vào vòng đấu loại trực tiếp mà còn có thể giúp bóng đá Việt Nam cải thiện đáng kể vị thế trên bản đồ bóng đá cấp CLB châu Á. Dù thua đậm Kashiwa Reysol tối 1-12, CLB Công An Hà Nội vẫn còn nhiều cơ hội giành vé đi tiếp tại AFC Champions League Elite 2026-2027 nhờ những kết quả thuận lợi ở lượt trận thứ 6 giai đoạn vòng bảng."
+99,1,cut_inside_entity,"Sáng 3/12, đại diện Cục CSGT cho biết, Cơ quan Cảnh sát điều tra Công an tỉnh Lạng Sơn đã khởi tố vụ án, khởi tố bị can và tạm giam tài xế Đ. ||| T. ||| H.","Sáng 3/12, đại diện Cục CSGT cho biết, Cơ quan Cảnh sát điều tra Công an tỉnh Lạng Sơn đã khởi tố vụ án, khởi tố bị can và tạm giam tài xế Đ. T. H."
+99,5,cut_inside_entity,"Trước đó, ngày 23/11, trên Quốc lộ 1A (đoạn qua phường Tam Thanh, Lạng Sơn), lực lượng CSGT phối hợp với lực lượng Cảnh sát điều tra tội phạm về ma túy kiểm tra ô tô đầu kéo do Đ. ||| T. ||| H.","Trước đó, ngày 23/11, trên Quốc lộ 1A (đoạn qua phường Tam Thanh, Lạng Sơn), lực lượng CSGT phối hợp với lực lượng Cảnh sát điều tra tội phạm về ma túy kiểm tra ô tô đầu kéo do Đ. T. H."
+106,8,cut_inside_entity,K. ||| (24 tuổi) và P.S.H.,K. (24 tuổi) và P.S.H.
+126,4,cut_inside_entity,"G. ||| H (nam, 10 tuổi, học sinh Trường tiểu học Thạnh Phú 2, nhà ở ấp Trung Hưng, xã Lương Thế Trân) được gia đình đưa đến Bệnh viện Sản - Nhi Cà Mau.","G. H (nam, 10 tuổi, học sinh Trường tiểu học Thạnh Phú 2, nhà ở ấp Trung Hưng, xã Lương Thế Trân) được gia đình đưa đến Bệnh viện Sản - Nhi Cà Mau."
+6,3,merged_sentences,"Trong video, người mẹ bị sĩ quan cảnh sát khống chế trên mặt đất, liên tục hét: ""Tôi không làm gì sai cả! ||| Tôi không thở được! ||| "".","Trong video, người mẹ bị sĩ quan cảnh sát khống chế trên mặt đất, liên tục hét: ""Tôi không làm gì sai cả! Tôi không thở được!""."
+8,4,merged_sentences,"""Pete là người thông minh (từng là sinh viên xuất sắc tại Princeton và Harvard! ||| ), cứng rắn, và thực sự yêu nước Mỹ..."", ông Trump viết.","""Pete là người thông minh (từng là sinh viên xuất sắc tại Princeton và Harvard!), cứng rắn, và thực sự yêu nước Mỹ..."", ông Trump viết."
+18,27,merged_sentences,"Ví dụ ở phòng giáo viên, cùng rót cho đồng nghiệp ly nước, trò chuyện ""hôm nay lớp em thế nào? ||| "" rồi lắng nghe trọn vẹn, áp lực cũng có thể được nhẹ bớt khi có người cùng chia sẻ.","Ví dụ ở phòng giáo viên, cùng rót cho đồng nghiệp ly nước, trò chuyện ""hôm nay lớp em thế nào?"" rồi lắng nghe trọn vẹn, áp lực cũng có thể được nhẹ bớt khi có người cùng chia sẻ."
+132,6,merged_sentences,"Đã đến lúc tôi tự hỏi: ""Mình thực sự muốn gì? ||| "".","Đã đến lúc tôi tự hỏi: ""Mình thực sự muốn gì?""."
+137,9,merged_sentences,"""Như vậy, bản chất là người bị hại không được cầm tiền mặt? ||| "", HĐXX đặt câu hỏi.","""Như vậy, bản chất là người bị hại không được cầm tiền mặt?"", HĐXX đặt câu hỏi."
+152,77,merged_sentences,"""Tôi thức dậy mỗi sáng và bà ấy vẫn ở đó! ||| "", ông nói đầy trìu mến.","""Tôi thức dậy mỗi sáng và bà ấy vẫn ở đó!"", ông nói đầy trìu mến."
+159,7,merged_sentences,"Có người vẫn hỏi như níu kéo, rằng ""Lan nghỉ thật à? ||| "".","Có người vẫn hỏi như níu kéo, rằng ""Lan nghỉ thật à?""."
+2,20,merged_sentences,"Nơi để vi phạm nghiêm trọng, kéo dài hoặc có tính hệ thống phải xem xét trách nhiệm cụ thể...
+Tổng Bí thư, Chủ tịch nước nêu rõ thước đo quan trọng nhất là nguy cơ đối với sức khỏe Nhân dân đã giảm đến đâu, số văn bản, số cuộc kiểm tra và số vụ xử phạt phản ánh khối lượng công việc.","Nơi để vi phạm nghiêm trọng, kéo dài hoặc có tính hệ thống phải xem xét trách nhiệm cụ thể...
+Tổng Bí thư, Chủ tịch nước nêu rõ thước đo quan trọng nhất là nguy cơ đối với sức khỏe Nhân dân đã giảm đến đâu, số văn bản, số cuộc kiểm tra và số vụ xử phạt phản ánh khối lượng công việc."
+3,3,merged_sentences,"Đoàn khảo sát do ông Nguyễn Phước Lộc chủ trì, làm việc tại Bệnh viện Phục hồi chức năng - điều trị bệnh nghề nghiệp TP.HCM
+Ông Nguyễn Phước Lộc đánh giá cao mô hình ""Điều trị nội trú ban ngày cho người cao tuổi"" tại Bệnh viện Phục hồi chức năng - điều trị bệnh nghề nghiệp TP.HCM.","Đoàn khảo sát do ông Nguyễn Phước Lộc chủ trì, làm việc tại Bệnh viện Phục hồi chức năng - điều trị bệnh nghề nghiệp TP.HCM
+Ông Nguyễn Phước Lộc đánh giá cao mô hình ""Điều trị nội trú ban ngày cho người cao tuổi"" tại Bệnh viện Phục hồi chức năng - điều trị bệnh nghề nghiệp TP.HCM."
+3,5,merged_sentences,"Ông Nguyễn Phước Lộc chơi domino cùng các cụ tham gia mô hình điều trị nội trú ban ngày tại Bệnh viện Phục hồi chức năng - điều trị bệnh nghề nghiệp TP.HCM
+Theo ông Lộc, bệnh viện cần trở thành trung tâm kiểu mẫu, tiên phong thí điểm các giải pháp mới phù hợp với chức năng, nhiệm vụ chuyên môn, phát huy vai trò chỉ đạo tuyến, hỗ trợ y tế cơ sở trong công tác chăm sóc sức khỏe ban đầu cho người cao tuổi.","Ông Nguyễn Phước Lộc chơi domino cùng các cụ tham gia mô hình điều trị nội trú ban ngày tại Bệnh viện Phục hồi chức năng - điều trị bệnh nghề nghiệp TP.HCM
+Theo ông Lộc, bệnh viện cần trở thành trung tâm kiểu mẫu, tiên phong thí điểm các giải pháp mới phù hợp với chức năng, nhiệm vụ chuyên môn, phát huy vai trò chỉ đạo tuyến, hỗ trợ y tế cơ sở trong công tác chăm sóc sức khỏe ban đầu cho người cao tuổi."
+3,8,merged_sentences,"Các cụ vui vẻ chơi domino cùng nhân viên y tế
+Bệnh viện sẵn sàng tiếp nhận khu đất để phát triển trung tâm chăm sóc sức khỏe người cao tuổi, triển khai các hình thức chăm sóc, điều trị ban ngày và nội trú.","Các cụ vui vẻ chơi domino cùng nhân viên y tế
+Bệnh viện sẵn sàng tiếp nhận khu đất để phát triển trung tâm chăm sóc sức khỏe người cao tuổi, triển khai các hình thức chăm sóc, điều trị ban ngày và nội trú."
+3,10,merged_sentences,"Các cụ hào hứng làm hoa kẽm nhung
+Việc triển khai cần phù hợp với điều kiện từng địa phương, bảo đảm sự tham gia chuyên môn của ngành y tế.","Các cụ hào hứng làm hoa kẽm nhung
+Việc triển khai cần phù hợp với điều kiện từng địa phương, bảo đảm sự tham gia chuyên môn của ngành y tế."
+6,10,merged_sentences,"Nguồn: X/@Mappy6984
+Khi video lan truyền và gây nhiều tranh cãi, văn phòng Cảnh sát trưởng hạt El Paso (EPSO) ngày 1/12 đã lên tiếng giải thích về sự việc, cho hay sĩ quan này được cử đến hiện trường sau khi nhận được khiếu nại về việc đỗ xe sai quy định trong khu dân cư.","Nguồn: X/@Mappy6984
+Khi video lan truyền và gây nhiều tranh cãi, văn phòng Cảnh sát trưởng hạt El Paso (EPSO) ngày 1/12 đã lên tiếng giải thích về sự việc, cho hay sĩ quan này được cử đến hiện trường sau khi nhận được khiếu nại về việc đỗ xe sai quy định trong khu dân cư."
+8,1,merged_sentences,"Tổng thống Trump (phải) trao đổi với ông Hegseth tại Nhà Trắng hôm 23.10
+Tổng thống Mỹ Donald Trump ngày 3.12 bác bỏ thông tin trong bài báo trên tờ The Washington Post cho rằng ông đang thảo luận về việc tìm người thay thế Bộ trưởng Chiến tranh Pete Hegseth, đồng thời khẳng định ông ""rất hài lòng"" với công việc mà vị bộ trưởng này đang thực hiện.","Tổng thống Trump (phải) trao đổi với ông Hegseth tại Nhà Trắng hôm 23.10
+Tổng thống Mỹ Donald Trump ngày 3.12 bác bỏ thông tin trong bài báo trên tờ The Washington Post cho rằng ông đang thảo luận về việc tìm người thay thế Bộ trưởng Chiến tranh Pete Hegseth, đồng thời khẳng định ông ""rất hài lòng"" với công việc mà vị bộ trưởng này đang thực hiện."
+9,1,merged_sentences,"Tận dụng phụ phẩm, nâng giá trị nông sản
+Đầu tháng 11, Nhà máy sản xuất và chế biến quế hữu cơ Bảo Thắng tại xã Xuân Quang, tỉnh Lào Cai, do Công ty cổ phần Sản xuất và Xuất khẩu Quế hồi Việt Nam (Vinasamex) đầu tư chính thức khánh thành và đi vào hoạt động.","Tận dụng phụ phẩm, nâng giá trị nông sản
+Đầu tháng 11, Nhà máy sản xuất và chế biến quế hữu cơ Bảo Thắng tại xã Xuân Quang, tỉnh Lào Cai, do Công ty cổ phần Sản xuất và Xuất khẩu Quế hồi Việt Nam (Vinasamex) đầu tư chính thức khánh thành và đi vào hoạt động."
+9,9,merged_sentences,"Hợp chất này có nhiều ứng dụng trong các lĩnh vực, từ thực phẩm, nước hoa, dược phẩm, thuốc nhuộm, hóa chất nông nghiệp và phụ gia công nghiệp…
+Còn với hoa hồi, sau khi tách tinh dầu, phần bã thay vì chỉ sử dụng làm chất đốt thì nay tiếp tục được tận dụng để chiết xuất các axit hữu cơ tự nhiên có giá trị ứng dụng cao trong nhiều ngành khác.","Hợp chất này có nhiều ứng dụng trong các lĩnh vực, từ thực phẩm, nước hoa, dược phẩm, thuốc nhuộm, hóa chất nông nghiệp và phụ gia công nghiệp…
+Còn với hoa hồi, sau khi tách tinh dầu, phần bã thay vì chỉ sử dụng làm chất đốt thì nay tiếp tục được tận dụng để chiết xuất các axit hữu cơ tự nhiên có giá trị ứng dụng cao trong nhiều ngành khác."
+9,21,merged_sentences,"Đầu tư công nghệ, xây dựng chuỗi cung ứng khép kín
+Theo ông Lê Anh Dũng, Tổng giám đốc Tổng Công ty Rau quả, Nông sản (Vegetexco Việt Nam), một trong những điểm yếu của nông sản Việt Nam hiện nay là chất lượng chưa đồng đều.","Đầu tư công nghệ, xây dựng chuỗi cung ứng khép kín
+Theo ông Lê Anh Dũng, Tổng giám đốc Tổng Công ty Rau quả, Nông sản (Vegetexco Việt Nam), một trong những điểm yếu của nông sản Việt Nam hiện nay là chất lượng chưa đồng đều."
+13,4,merged_sentences,"100% người bán, người livestream bán hàng và người tiếp thị liên kết trên nền tảng số sẽ được xác thực điện tử danh tính trong giai đoạn 2027 - 2028
+Sang giai đoạn 2029 - 2030, đề án đặt mục tiêu tiếp tục duy trì mức tăng ít nhất 20% mỗi năm về số vụ kiểm tra hoặc số vụ xử lý vi phạm so với năm 2026.","100% người bán, người livestream bán hàng và người tiếp thị liên kết trên nền tảng số sẽ được xác thực điện tử danh tính trong giai đoạn 2027 - 2028
+Sang giai đoạn 2029 - 2030, đề án đặt mục tiêu tiếp tục duy trì mức tăng ít nhất 20% mỗi năm về số vụ kiểm tra hoặc số vụ xử lý vi phạm so với năm 2026."
+18,4,merged_sentences,"Nhiều giáo viên đã hoàn tất hồ sơ, nhưng chưa biết đã được phê duyệt chỉ tiêu hay chưa; thời gian còn lại của tháng 12.2026 có kịp để hoàn tất xét thăng hạng cho các giáo viên đợt này hay không...
+Cũng có giáo viên buồn phiền, lo lắng, mất nhiều thời gian làm đơn hỏi lãnh đạo trường học, cơ quan quản lý cấp phường, xã, sở, ngành vì đã chờ đợt xét thăng hạng này trong nhiều năm dù họ có nhiều thành tích trong công tác, đảm bảo hết các tiêu chí.","Nhiều giáo viên đã hoàn tất hồ sơ, nhưng chưa biết đã được phê duyệt chỉ tiêu hay chưa; thời gian còn lại của tháng 12.2026 có kịp để hoàn tất xét thăng hạng cho các giáo viên đợt này hay không...
+Cũng có giáo viên buồn phiền, lo lắng, mất nhiều thời gian làm đơn hỏi lãnh đạo trường học, cơ quan quản lý cấp phường, xã, sở, ngành vì đã chờ đợt xét thăng hạng này trong nhiều năm dù họ có nhiều thành tích trong công tác, đảm bảo hết các tiêu chí."
+18,8,merged_sentences,"Nhưng ở bước chuyển tiếp này, giáo viên vẫn đang phải dành nhiều thời gian cho sổ sách, giấy tờ, thao tác nhập liệu...
+Nhiều giáo viên ngày nay gặp nhiều áp lực lớn
+Trao đổi với PV Báo Thanh Niên , ông Lương Dũng Nhân cho rằng, 2 chữ ""quá tải"" vẫn chưa nói hết thực trạng.","Nhưng ở bước chuyển tiếp này, giáo viên vẫn đang phải dành nhiều thời gian cho sổ sách, giấy tờ, thao tác nhập liệu...
+Nhiều giáo viên ngày nay gặp nhiều áp lực lớn
+Trao đổi với PV Báo Thanh Niên , ông Lương Dũng Nhân cho rằng, 2 chữ ""quá tải"" vẫn chưa nói hết thực trạng."
+18,25,merged_sentences,"Ông Lương Dũng Nhân, thạc sĩ lãnh đạo giáo dục, nghiên cứu sinh, nhà tham vấn tâm lý
+Hay giáo viên hãy chú ý có giờ nghỉ trưa dù chỉ 10 phút.","Ông Lương Dũng Nhân, thạc sĩ lãnh đạo giáo dục, nghiên cứu sinh, nhà tham vấn tâm lý
+Hay giáo viên hãy chú ý có giờ nghỉ trưa dù chỉ 10 phút."
+19,4,merged_sentences,"Tăng cường bảo vệ tại các điểm giao dịch tiền mặt
+Để chủ động phòng ngừa tội phạm, Cục Cảnh sát hình sự kiến nghị Ngân hàng Nhà nước chỉ đạo các cơ quan chức năng, tổ chức tín dụng phối hợp chặt chẽ với lực lượng công an, tuyệt đối không chủ quan, lơ là trong công tác bảo đảm an ninh, an toàn.","Tăng cường bảo vệ tại các điểm giao dịch tiền mặt
+Để chủ động phòng ngừa tội phạm, Cục Cảnh sát hình sự kiến nghị Ngân hàng Nhà nước chỉ đạo các cơ quan chức năng, tổ chức tín dụng phối hợp chặt chẽ với lực lượng công an, tuyệt đối không chủ quan, lơ là trong công tác bảo đảm an ninh, an toàn."
+19,12,merged_sentences,"Truy bắt đến cùng các đối tượng cướp ngân hàng
+Đối với người dân, Cục Cảnh sát hình sự khuyến cáo khi phát hiện hành vi, đối tượng có biểu hiện nghi vấn tại ngân hàng và khu vực xung quanh, cần thông báo ngay cho nhân viên, lực lượng bảo vệ hoặc cơ quan công an gần nhất.","Truy bắt đến cùng các đối tượng cướp ngân hàng
+Đối với người dân, Cục Cảnh sát hình sự khuyến cáo khi phát hiện hành vi, đối tượng có biểu hiện nghi vấn tại ngân hàng và khu vực xung quanh, cần thông báo ngay cho nhân viên, lực lượng bảo vệ hoặc cơ quan công an gần nhất."
+20,9,merged_sentences,"Công trình dự kiến không sử dụng ngân sách nhà nước
+Theo đề xuất của Hiệp hội, công trình được thực hiện theo hình thức tài trợ ""chìa khóa trao tay"", không sử dụng ngân sách nhà nước.","Công trình dự kiến không sử dụng ngân sách nhà nước
+Theo đề xuất của Hiệp hội, công trình được thực hiện theo hình thức tài trợ ""chìa khóa trao tay"", không sử dụng ngân sách nhà nước."
+22,3,merged_sentences,"Tiến sĩ - bác sĩ Hà Anh Đức, Cục trưởng Cục Quản lý Khám, chữa bệnh (Bộ Y tế), phát biểu tại phiên khai mạc, nhấn mạnh những vấn đề cần giải quyết trong công tác phòng chống ung thư tại Việt Nam, trong đó có phát hiện sớm ung thư
+Tại hội thảo, bác sĩ Bùi Lê Nhật Tiên, Trưởng phòng Kế hoạch tổng hợp, Trưởng dự án Hợp tác Nhật Bản của Bernard Healthcare, trình bày kết quả và kinh nghiệm triển khai mô hình Ningen Dock tại Việt Nam trong 5 năm qua.","Tiến sĩ - bác sĩ Hà Anh Đức, Cục trưởng Cục Quản lý Khám, chữa bệnh (Bộ Y tế), phát biểu tại phiên khai mạc, nhấn mạnh những vấn đề cần giải quyết trong công tác phòng chống ung thư tại Việt Nam, trong đó có phát hiện sớm ung thư
+Tại hội thảo, bác sĩ Bùi Lê Nhật Tiên, Trưởng phòng Kế hoạch tổng hợp, Trưởng dự án Hợp tác Nhật Bản của Bernard Healthcare, trình bày kết quả và kinh nghiệm triển khai mô hình Ningen Dock tại Việt Nam trong 5 năm qua."
+22,9,merged_sentences,"Bác sĩ Bùi Lê Nhật Tiên trình bày tại hội thảo
+Đáng chú ý, 75,5% người tham gia có ít nhất một bệnh lý mạn tính không lây thuộc nhóm tim mạch - chuyển hóa.","Bác sĩ Bùi Lê Nhật Tiên trình bày tại hội thảo
+Đáng chú ý, 75,5% người tham gia có ít nhất một bệnh lý mạn tính không lây thuộc nhóm tim mạch - chuyển hóa."
+23,8,merged_sentences,"Lịch kiểm tra chung cuối học kỳ I tại TPHCM:
+Lớp 5 kiểm tra tiếng Việt, toán, lớp 9, 12 kiểm tra ngữ văn, toán
+Đối với học sinh lớp 5, môn tiếng Việt được chia thành hai phần.","Lịch kiểm tra chung cuối học kỳ I tại TPHCM:
+Lớp 5 kiểm tra tiếng Việt, toán, lớp 9, 12 kiểm tra ngữ văn, toán
+Đối với học sinh lớp 5, môn tiếng Việt được chia thành hai phần."
+23,14,merged_sentences,"Mỗi phòng không quá 24 học sinh, bài kiểm tra được cắt phách
+Một điểm đáng chú ý trong hướng dẫn của Sở GD&ĐT TPHCM là quy trình tổ chức kiểm tra chung được quy định cụ thể nhằm bảo đảm tính khách quan, công bằng giữa học sinh.","Mỗi phòng không quá 24 học sinh, bài kiểm tra được cắt phách
+Một điểm đáng chú ý trong hướng dẫn của Sở GD&ĐT TPHCM là quy trình tổ chức kiểm tra chung được quy định cụ thể nhằm bảo đảm tính khách quan, công bằng giữa học sinh."
+23,28,merged_sentences,"Học kỳ II bổ sung môn ngoại ngữ 1
+Không chỉ học kỳ I, Sở GD&ĐT TPHCM cũng công bố định hướng tổ chức kiểm tra chung vào cuối học kỳ II.","Học kỳ II bổ sung môn ngoại ngữ 1
+Không chỉ học kỳ I, Sở GD&ĐT TPHCM cũng công bố định hướng tổ chức kiểm tra chung vào cuối học kỳ II."
+27,6,merged_sentences,"Việc Running Man Vietnam 2026: Về nhà đột ngột rời rạp chiếu khiến khán giả tò mò
+Phía Running Man Vietnam cho biết 2.12 là ngày công chiếu cuối cùng của dự án.","Việc Running Man Vietnam 2026: Về nhà đột ngột rời rạp chiếu khiến khán giả tò mò
+Phía Running Man Vietnam cho biết 2.12 là ngày công chiếu cuối cùng của dự án."
+27,13,merged_sentences,"Phim Mẹ mìn: Giao kèo với quỷ thu hơn 9 tỉ đồng sau khi ra rạp
+Trong khi đó, vị trí thứ 2 doanh thu trong ngày thuộc về Mẹ mìn: Giao kèo với quỷ.","Phim Mẹ mìn: Giao kèo với quỷ thu hơn 9 tỉ đồng sau khi ra rạp
+Trong khi đó, vị trí thứ 2 doanh thu trong ngày thuộc về Mẹ mìn: Giao kèo với quỷ."
+28,3,merged_sentences,"Người đặt nền móng cho trung tâm phẫu thuật tim hiện đại tại TPHCM
+Sinh ngày 11/8/1933 tại Toulouse (Pháp), GS Alain Carpentier là một trong những nhà khoa học có ảnh hưởng lớn trong lĩnh vực phẫu thuật tim mạch thế giới.","Người đặt nền móng cho trung tâm phẫu thuật tim hiện đại tại TPHCM
+Sinh ngày 11/8/1933 tại Toulouse (Pháp), GS Alain Carpentier là một trong những nhà khoa học có ảnh hưởng lớn trong lĩnh vực phẫu thuật tim mạch thế giới."
+28,24,merged_sentences,"Di sản 35 năm và hàng chục nghìn trái tim được cứu sống
+Sau 35 năm hình thành và phát triển, Viện Tim TPHCM đã đạt được nhiều thành tựu đáng chú ý trong khám, điều trị, đào tạo và chuyển giao kỹ thuật tim mạch.","Di sản 35 năm và hàng chục nghìn trái tim được cứu sống
+Sau 35 năm hình thành và phát triển, Viện Tim TPHCM đã đạt được nhiều thành tựu đáng chú ý trong khám, điều trị, đào tạo và chuyển giao kỹ thuật tim mạch."
+29,8,merged_sentences,"Tiếp tục tìm kiếm hai liệt sĩ tại khu vực sạt lở năm 1978
+Từ ngày 16/11 đến 1/12, Đồn Biên phòng Hướng Phùng phối hợp với Đội quy tập số 2 (Phòng Chính trị, Bộ Chỉ huy Quân sự tỉnh Quảng Trị) khảo sát, đào tìm trên diện tích hơn 200m² tại hiện trường vụ sạt lở đất xảy ra năm 1978.","Tiếp tục tìm kiếm hai liệt sĩ tại khu vực sạt lở năm 1978
+Từ ngày 16/11 đến 1/12, Đồn Biên phòng Hướng Phùng phối hợp với Đội quy tập số 2 (Phòng Chính trị, Bộ Chỉ huy Quân sự tỉnh Quảng Trị) khảo sát, đào tìm trên diện tích hơn 200m² tại hiện trường vụ sạt lở đất xảy ra năm 1978."
+32,3,merged_sentences,"Lý Hoàng Nam là ứng viên sáng giá cho các danh hiệu vô địch đơn nam, đôi nam, đôi nam nữ tại giải pickleball APP Asia Ho Chi Minh City Open 2026
+Giải được xây dựng với quy mô rộng với các nhóm chuyên nghiệp phong trào và trẻ.","Lý Hoàng Nam là ứng viên sáng giá cho các danh hiệu vô địch đơn nam, đôi nam, đôi nam nữ tại giải pickleball APP Asia Ho Chi Minh City Open 2026
+Giải được xây dựng với quy mô rộng với các nhóm chuyên nghiệp phong trào và trẻ."
+32,8,merged_sentences,"Quang Dương xác nhận tham dự giải pickleball APP Asia Ho Chi Minh City Open 2026
+Tâm điểm của giải đấu là sự góp mặt của nhiều tay vợt Việt Nam, trong đó có những cái tên đang được chú ý trên các sân chơi pickleball quốc tế như Lý Hoàng Nam , Trịnh Linh Giang, Phúc Huỳnh, Quang Dương và Trang Huỳnh.","Quang Dương xác nhận tham dự giải pickleball APP Asia Ho Chi Minh City Open 2026
+Tâm điểm của giải đấu là sự góp mặt của nhiều tay vợt Việt Nam, trong đó có những cái tên đang được chú ý trên các sân chơi pickleball quốc tế như Lý Hoàng Nam , Trịnh Linh Giang, Phúc Huỳnh, Quang Dương và Trang Huỳnh."
+32,13,merged_sentences,"Dàn sao pickleball Việt Nam và quốc tế hội tụ tại giải pickleball APP Asia Ho Chi Minh City Open 2026
+Trịnh Linh Giang, Phúc Huỳnh và Trang Huỳnh cũng là những đại diện Việt Nam góp mặt tại giải.","Dàn sao pickleball Việt Nam và quốc tế hội tụ tại giải pickleball APP Asia Ho Chi Minh City Open 2026
+Trịnh Linh Giang, Phúc Huỳnh và Trang Huỳnh cũng là những đại diện Việt Nam góp mặt tại giải."
+33,10,merged_sentences,"15 năm làm mẹ đơn thân, luôn đặt các con lên hàng đầu
+Trương Bá Chi và Tạ Đình Phong kết hôn năm 2006, từng được xem là một trong những cặp đôi đẹp của làng giải trí Hong Kong (Trung Quốc).","15 năm làm mẹ đơn thân, luôn đặt các con lên hàng đầu
+Trương Bá Chi và Tạ Đình Phong kết hôn năm 2006, từng được xem là một trong những cặp đôi đẹp của làng giải trí Hong Kong (Trung Quốc)."
+33,30,merged_sentences,"Con trai 19 tuổi điển trai, thừa hưởng tài năng của Tạ Đình Phong
+Trong 3 người con, Lucas là cái tên nhận được nhiều sự quan tâm nhất bởi cậu sở hữu ngoại hình nổi bật, được nhận xét thừa hưởng những đường nét đẹp của cả cha lẫn mẹ.","Con trai 19 tuổi điển trai, thừa hưởng tài năng của Tạ Đình Phong
+Trong 3 người con, Lucas là cái tên nhận được nhiều sự quan tâm nhất bởi cậu sở hữu ngoại hình nổi bật, được nhận xét thừa hưởng những đường nét đẹp của cả cha lẫn mẹ."
+37,2,merged_sentences,"Nhiều vết nứt trên núi ở xã An Vinh xuất hiện sau mưa lớn
+Cụ thể, do ảnh hưởng của đợt mưa lớn kéo dài từ ngày 27.11 đến 1.12, tại thôn 5 xuất hiện vết nứt dài hơn 100 m, rộng khoảng 2 - 4 m, cách khu dân cư khoảng 500 m. Vết nứt có dấu hiệu sụt lún, nằm trên sườn núi dựng đứng, tiềm ẩn nguy cơ sạt lở, đe dọa 35 hộ dân với 163 nhân khẩu.","Nhiều vết nứt trên núi ở xã An Vinh xuất hiện sau mưa lớn
+Cụ thể, do ảnh hưởng của đợt mưa lớn kéo dài từ ngày 27.11 đến 1.12, tại thôn 5 xuất hiện vết nứt dài hơn 100 m, rộng khoảng 2 - 4 m, cách khu dân cư khoảng 500 m. Vết nứt có dấu hiệu sụt lún, nằm trên sườn núi dựng đứng, tiềm ẩn nguy cơ sạt lở, đe dọa 35 hộ dân với 163 nhân khẩu."
+37,5,merged_sentences,"Đất trên sườn núi sạt lở vùi lấp tuyến đường ĐH 1 tại xã An Vinh
+Ngoài ra, mưa lớn gây sạt lở nhiều điểm trên địa bàn, trong đó tuyến đường ĐH 1 bị chia cắt do hơn 30.000 m³ đất đá sạt xuống.","Đất trên sườn núi sạt lở vùi lấp tuyến đường ĐH 1 tại xã An Vinh
+Ngoài ra, mưa lớn gây sạt lở nhiều điểm trên địa bàn, trong đó tuyến đường ĐH 1 bị chia cắt do hơn 30.000 m³ đất đá sạt xuống."
+37,10,merged_sentences,"Trước tình hình này, xã An Vinh đã đề nghị Chủ tịch UBND tỉnh Gia Lai công bố tình huống khẩn cấp về thiên tai
+Theo UBND xã An Vinh, đất đã ngấm nước sau nhiều ngày mưa lớn, các vết nứt trên núi tiếp tục mở rộng và sụt lún, cho thấy sườn núi mất ổn định, có thể sạt lở bất ngờ ngay cả khi mưa giảm.","Trước tình hình này, xã An Vinh đã đề nghị Chủ tịch UBND tỉnh Gia Lai công bố tình huống khẩn cấp về thiên tai
+Theo UBND xã An Vinh, đất đã ngấm nước sau nhiều ngày mưa lớn, các vết nứt trên núi tiếp tục mở rộng và sụt lún, cho thấy sườn núi mất ổn định, có thể sạt lở bất ngờ ngay cả khi mưa giảm."
+42,1,merged_sentences,"Ông Eisenkot phát biểu tại Quốc hội Israel hôm 10.11
+Hãng AFP ngày 3.12 đưa tin ông Gadi Eisenkot , người đang cạnh tranh để thay thế ông Benjamin Netanyahu ở cương vị Thủ tướng Israel, vừa tập hợp được các nhà lập pháp từ một đồng minh vốn trước đó có động thái cản trở các nỗ lực xây dựng liên minh.","Ông Eisenkot phát biểu tại Quốc hội Israel hôm 10.11
+Hãng AFP ngày 3.12 đưa tin ông Gadi Eisenkot , người đang cạnh tranh để thay thế ông Benjamin Netanyahu ở cương vị Thủ tướng Israel, vừa tập hợp được các nhà lập pháp từ một đồng minh vốn trước đó có động thái cản trở các nỗ lực xây dựng liên minh."
+43,1,merged_sentences,"Cặp song sinh 20 ngày tuổi nhập viện vì RSV
+TS.BS Đỗ Thiện Hải, Phó Giám đốc Trung tâm Bệnh nhiệt đới, Bệnh viện Nhi Trung ương, chia sẻ về trường hợp cặp song sinh 20 ngày tuổi cùng nhiễm RSV.","Cặp song sinh 20 ngày tuổi nhập viện vì RSV
+TS.BS Đỗ Thiện Hải, Phó Giám đốc Trung tâm Bệnh nhiệt đới, Bệnh viện Nhi Trung ương, chia sẻ về trường hợp cặp song sinh 20 ngày tuổi cùng nhiễm RSV."
+43,30,merged_sentences,"RSV lây lan mạnh qua đường hô hấp
+TS Hải cho biết RSV lây qua đường hô hấp, thông qua dịch tiết hoặc các giọt bắn chứa virus khi người bệnh ho, hắt hơi.","RSV lây lan mạnh qua đường hô hấp
+TS Hải cho biết RSV lây qua đường hô hấp, thông qua dịch tiết hoặc các giọt bắn chứa virus khi người bệnh ho, hắt hơi."
+45,4,merged_sentences,"Video: TV Daily
+Diễn viên trang điểm theo lối căng bóng, ẩm mượt, tạo hiệu ứng bắt sáng tự nhiên ""như làn nước trong"".","Video: TV Daily
+Diễn viên trang điểm theo lối căng bóng, ẩm mượt, tạo hiệu ứng bắt sáng tự nhiên ""như làn nước trong""."
+46,2,merged_sentences,"Những người được đề cập trong phần kiến nghị xử lý trách nhiệm thuộc Bộ Công Thương, Ngân hàng Nhà nước chi nhánh TP.HCM...
+Theo cáo trạng, Công ty BMC được thành lập từ năm 1995, tiền thân là Công ty Vật liệu xây dựng và Xây lắp thương mại thuộc Bộ Thương mại.","Những người được đề cập trong phần kiến nghị xử lý trách nhiệm thuộc Bộ Công Thương, Ngân hàng Nhà nước chi nhánh TP.HCM...
+Theo cáo trạng, Công ty BMC được thành lập từ năm 1995, tiền thân là Công ty Vật liệu xây dựng và Xây lắp thương mại thuộc Bộ Thương mại."
+47,4,merged_sentences,"Nhà ga T2 đang tăng tốc thi công, hướng tới mốc hoàn thành vào tháng 4.2027
+Ngày 29.10, đường cất hạ cánh số 2 tại Cảng hàng không quốc tế Phú Quốc chính thức được đưa vào khai thác thương mại.","Nhà ga T2 đang tăng tốc thi công, hướng tới mốc hoàn thành vào tháng 4.2027
+Ngày 29.10, đường cất hạ cánh số 2 tại Cảng hàng không quốc tế Phú Quốc chính thức được đưa vào khai thác thương mại."
+47,10,merged_sentences,"Vị kỹ sư người Singapore bày tỏ sự thán phục trước tốc độ thi công thần tốc của nhà ga T2
+Theo vị kỹ sư, với những dự án có quy mô tương tự, quá trình thiết kế và xây dựng thường kéo dài vài năm.","Vị kỹ sư người Singapore bày tỏ sự thán phục trước tốc độ thi công thần tốc của nhà ga T2
+Theo vị kỹ sư, với những dự án có quy mô tương tự, quá trình thiết kế và xây dựng thường kéo dài vài năm."
+47,15,merged_sentences,"Nhà ga T2 đang được thi công ngay cạnh nhà ga hiện hữu của Cảng hàng không Quốc tế Phú Quốc
+Đánh giá cao sự năng động, khả năng phản hồi nhanh của Sun Group và hiệu quả phối hợp giữa hai bên, ông Spencer kỳ vọng nhà ga mới sẽ tạo điều kiện để Phú Quốc phát triển thành một trung tâm kết nối quốc tế.","Nhà ga T2 đang được thi công ngay cạnh nhà ga hiện hữu của Cảng hàng không Quốc tế Phú Quốc
+Đánh giá cao sự năng động, khả năng phản hồi nhanh của Sun Group và hiệu quả phối hợp giữa hai bên, ông Spencer kỳ vọng nhà ga mới sẽ tạo điều kiện để Phú Quốc phát triển thành một trung tâm kết nối quốc tế."
+47,24,merged_sentences,"Ông Irfan Thakur bất ngờ trước quy mô khổng lồ và những công nghệ hiện đại của nhà ga T2
+Sự tham gia của Changi và Vanderlande cho thấy quá trình chuẩn bị của Sun Group không chỉ tập trung vào tốc độ xây dựng mà còn hướng tới năng lực vận hành và chất lượng phục vụ tại cửa ngõ quốc tế của Phú Quốc.","Ông Irfan Thakur bất ngờ trước quy mô khổng lồ và những công nghệ hiện đại của nhà ga T2
+Sự tham gia của Changi và Vanderlande cho thấy quá trình chuẩn bị của Sun Group không chỉ tập trung vào tốc độ xây dựng mà còn hướng tới năng lực vận hành và chất lượng phục vụ tại cửa ngõ quốc tế của Phú Quốc."
+47,26,merged_sentences,"Phối cảnh Trung tâm Hội nghị và Triển lãm APEC cùng Nhà biểu diễn đa năng
+Trung tâm Hội nghị có tổng diện tích sàn khoảng 153.130 m², nổi bật với hệ mái gồm 13 nhịp uốn lượn, sử dụng khoảng 12.000 tấn thép.","Phối cảnh Trung tâm Hội nghị và Triển lãm APEC cùng Nhà biểu diễn đa năng
+Trung tâm Hội nghị có tổng diện tích sàn khoảng 153.130 m², nổi bật với hệ mái gồm 13 nhịp uốn lượn, sử dụng khoảng 12.000 tấn thép."
+47,32,merged_sentences,"Ông Scott Duncan đánh giá Trung tâm Hội nghị và Triển lãm APEC cùng Nhà biểu diễn đa năng là những “ngoại lệ” đặc biệt trong ngành kiến trúc
+Sự hợp tác giữa SOM và Sun Group còn thể hiện ở cách chuyển tải bản sắc văn hóa Việt Nam vào kiến trúc đương đại.","Ông Scott Duncan đánh giá Trung tâm Hội nghị và Triển lãm APEC cùng Nhà biểu diễn đa năng là những “ngoại lệ” đặc biệt trong ngành kiến trúc
+Sự hợp tác giữa SOM và Sun Group còn thể hiện ở cách chuyển tải bản sắc văn hóa Việt Nam vào kiến trúc đương đại."
+47,35,merged_sentences,"Khi hoàn thành, cụm “trái tim” APEC sẽ là nơi đưa bản sắc văn hoá Việt Nam vươn tầm quốc tế
+Trong quá trình thiết kế, Sun Group còn đưa các chuyên gia SOM đến thăm một ngôi nhà cổ tại Hà Nội để tìm hiểu kiến trúc và nghề thủ công truyền thống Việt Nam.","Khi hoàn thành, cụm “trái tim” APEC sẽ là nơi đưa bản sắc văn hoá Việt Nam vươn tầm quốc tế
+Trong quá trình thiết kế, Sun Group còn đưa các chuyên gia SOM đến thăm một ngôi nhà cổ tại Hà Nội để tìm hiểu kiến trúc và nghề thủ công truyền thống Việt Nam."
+48,6,merged_sentences,"Tuy nhiên, theo anh, văn bản có nhiều thông tin sai lệch từ địa chỉ, mã số thuế...
+Anh cho biết đã phản hồi qua email nhưng thư bị trả lại.","Tuy nhiên, theo anh, văn bản có nhiều thông tin sai lệch từ địa chỉ, mã số thuế...
+Anh cho biết đã phản hồi qua email nhưng thư bị trả lại."
+51,1,merged_sentences,"Ngày 3-12, Triển lãm ngành công nghiệp bán dẫn Việt Nam (SEMIEXPO Việt Nam 2026) chính thức khai mạc tại TP.HCM, quy tụ lãnh đạo hơn 50 tập đoàn công nghệ, bán dẫn hàng đầu thế giới như Samsung, Intel, SanDisk, BESI, Amkor, Lam Research, Siemens...
+Đây là lần thứ ba triển lãm được tổ chức tại Việt Nam và lần đầu tiên tại TP.HCM, do Trung tâm Đổi mới sáng tạo Quốc gia (NIC) phối hợp với Hiệp hội Bán dẫn Toàn cầu (SEMI) tổ chức.","Ngày 3-12, Triển lãm ngành công nghiệp bán dẫn Việt Nam (SEMIEXPO Việt Nam 2026) chính thức khai mạc tại TP.HCM, quy tụ lãnh đạo hơn 50 tập đoàn công nghệ, bán dẫn hàng đầu thế giới như Samsung, Intel, SanDisk, BESI, Amkor, Lam Research, Siemens...
+Đây là lần thứ ba triển lãm được tổ chức tại Việt Nam và lần đầu tiên tại TP.HCM, do Trung tâm Đổi mới sáng tạo Quốc gia (NIC) phối hợp với Hiệp hội Bán dẫn Toàn cầu (SEMI) tổ chức."
+52,4,merged_sentences,"PGS-TS Trần Mạnh Hà, Hiệu trưởng Trường ĐH Ngoại ngữ - Tin học TP.HCM trao đổi với doanh nghiệp
+PGS-TS Hà nêu băn khoăn về xu hướng một số doanh nghiệp hạn chế tuyển dụng sinh viên mới tốt nghiệp .","PGS-TS Trần Mạnh Hà, Hiệu trưởng Trường ĐH Ngoại ngữ - Tin học TP.HCM trao đổi với doanh nghiệp
+PGS-TS Hà nêu băn khoăn về xu hướng một số doanh nghiệp hạn chế tuyển dụng sinh viên mới tốt nghiệp ."
+52,16,merged_sentences,"Đại diện một doanh nghiệp cũng là cựu sinh viên của trường chia sẻ về những kiến thức và kỹ năng sinh viên cần có
+Hội nghị có sự tham gia của nhiều doanh nghiệp trong và ngoài nước
+Trong khi đó, ông Phan Hoàng Nam, Giám đốc Hành chính - Nhân sự Bệnh viện Quốc tế Mỹ, đề cập đến yêu cầu ứng dụng trí tuệ nhân tạo trong môi trường làm việc.","Đại diện một doanh nghiệp cũng là cựu sinh viên của trường chia sẻ về những kiến thức và kỹ năng sinh viên cần có
+Hội nghị có sự tham gia của nhiều doanh nghiệp trong và ngoài nước
+Trong khi đó, ông Phan Hoàng Nam, Giám đốc Hành chính - Nhân sự Bệnh viện Quốc tế Mỹ, đề cập đến yêu cầu ứng dụng trí tuệ nhân tạo trong môi trường làm việc."
+52,27,merged_sentences,"Nhà báo Nguyễn Trọng Phước, Ủy viên Ban biên tập, nhận biểu trưng lưu niệm của trường sau khi ký kết
+Theo đó, hằng năm, Báo Thanh Niên sẽ tiếp nhận 2 đợt sinh viên Khoa Ngôn ngữ và Văn hóa phương Đông đến kiến tập và bố trí kế hoạch cho sinh viên theo học các chuyên ngành hoặc môn học liên quan đến sự kiện, truyền thông và dịch thuật thực tập tại các phòng/ban phù hợp của báo.","Nhà báo Nguyễn Trọng Phước, Ủy viên Ban biên tập, nhận biểu trưng lưu niệm của trường sau khi ký kết
+Theo đó, hằng năm, Báo Thanh Niên sẽ tiếp nhận 2 đợt sinh viên Khoa Ngôn ngữ và Văn hóa phương Đông đến kiến tập và bố trí kế hoạch cho sinh viên theo học các chuyên ngành hoặc môn học liên quan đến sự kiện, truyền thông và dịch thuật thực tập tại các phòng/ban phù hợp của báo."
+52,29,merged_sentences,"Trong đó, Báo Thanh Niên sẽ hỗ trợ cung cấp nguồn diễn giả là các chuyên gia, phóng viên, biên tập viên trực tiếp chia sẻ...
+Hội nghị cũng tổ chức lễ vinh danh “Employer of Choice – HUFLIT Career Hub 2026”, ghi nhận Top 15 nhà tuyển dụng tiêu biểu dựa trên dữ liệu tương tác thực tế của sinh viên trên nền tảng HUFLIT Career Hub.","Trong đó, Báo Thanh Niên sẽ hỗ trợ cung cấp nguồn diễn giả là các chuyên gia, phóng viên, biên tập viên trực tiếp chia sẻ...
+Hội nghị cũng tổ chức lễ vinh danh “Employer of Choice – HUFLIT Career Hub 2026”, ghi nhận Top 15 nhà tuyển dụng tiêu biểu dựa trên dữ liệu tương tác thực tế của sinh viên trên nền tảng HUFLIT Career Hub."
+54,3,merged_sentences,"Nhiều cựu lãnh đạo, cán bộ bị kiến nghị xử lý
+Theo cáo trạng, tại Bộ Công Thương, những người liên quan gồm ông Nguyễn Cẩm Tú, nguyên Thứ trưởng; ông Vũ Quốc Anh, nguyên Vụ trưởng; các ông Nguyễn Thành Lam, Khuất Quang Vượng, nguyên Phó Vụ trưởng Vụ Tài chính - Kế hoạch cùng một số cá nhân khác.","Nhiều cựu lãnh đạo, cán bộ bị kiến nghị xử lý
+Theo cáo trạng, tại Bộ Công Thương, những người liên quan gồm ông Nguyễn Cẩm Tú, nguyên Thứ trưởng; ông Vũ Quốc Anh, nguyên Vụ trưởng; các ông Nguyễn Thành Lam, Khuất Quang Vượng, nguyên Phó Vụ trưởng Vụ Tài chính - Kế hoạch cùng một số cá nhân khác."
+54,14,merged_sentences,"Bà Trương Mỹ Lan nhận 935 tỷ đồng
+Cũng theo cáo trạng, từ tháng 4/2020, bà Trương Mỹ Lan điều hành hệ sinh thái Tập đoàn Vạn Thịnh Phát, đồng thời nắm giữ cổ phần chi phối 90% tại Ngân hàng Tín Nghĩa và SCB cũ.","Bà Trương Mỹ Lan nhận 935 tỷ đồng
+Cũng theo cáo trạng, từ tháng 4/2020, bà Trương Mỹ Lan điều hành hệ sinh thái Tập đoàn Vạn Thịnh Phát, đồng thời nắm giữ cổ phần chi phối 90% tại Ngân hàng Tín Nghĩa và SCB cũ."
+57,2,merged_sentences,"Nếu phát hiện sớm, các loại ung thư sau có thể điều trị hiệu quả bằng phẫu thuật:
+Trong giai đoạn sớm, nhiều trường hợp ung thư phổi không tế bào nhỏ có thể điều trị bằng phẫu thuật
+Ung thư vú có thể được điều trị hiệu quả nếu phát hiện khi khối u còn giới hạn trong mô vú, chưa lan đến các cơ quan khác.","Nếu phát hiện sớm, các loại ung thư sau có thể điều trị hiệu quả bằng phẫu thuật:
+Trong giai đoạn sớm, nhiều trường hợp ung thư phổi không tế bào nhỏ có thể điều trị bằng phẫu thuật
+Ung thư vú có thể được điều trị hiệu quả nếu phát hiện khi khối u còn giới hạn trong mô vú, chưa lan đến các cơ quan khác."
+57,10,merged_sentences,"Nếu khối u đã phát triển sâu hơn vào thành đại tràng nhưng chưa lan rộng, người bệnh sẽ được chỉ định phẫu thuật cắt bỏ đoạn đại tràng chứa khối u.
+Ung thư phổi được chia thành hai nhóm chính là ung thư phổi không tế bào nhỏ và ung thư phổi tế bào nhỏ.","Nếu khối u đã phát triển sâu hơn vào thành đại tràng nhưng chưa lan rộng, người bệnh sẽ được chỉ định phẫu thuật cắt bỏ đoạn đại tràng chứa khối u.
+Ung thư phổi được chia thành hai nhóm chính là ung thư phổi không tế bào nhỏ và ung thư phổi tế bào nhỏ."
+59,4,merged_sentences,"Ảnh cắt từ clip
+Trao đổi về sự việc này, đại diện đơn vị vận hành bày tỏ sự lo ngại trước mức độ rủi ro của hành vi trên.","Ảnh cắt từ clip
+Trao đổi về sự việc này, đại diện đơn vị vận hành bày tỏ sự lo ngại trước mức độ rủi ro của hành vi trên."
+61,1,merged_sentences,"Văn bản về việc xét thăng hạng chức danh nghề nghiệp nhà giáo trong các cơ sở giáo dục công lập của Sở Nội vụ TP.HCM có nội dung như sau:
+Ngày 17-11, Sở Nội vụ đã có Công văn số 29430 đề nghị Sở Giáo dục và Đào tạo rà soát, hoàn thiện đề án (về rà soát thống nhất số liệu, cơ cấu hạng chức danh nghề nghiệp, chỉ tiêu đề xuất, danh sách viên chức đủ tiêu chuẩn, điều kiện được cử dự xét thăng hạng và tiêu chuẩn, điều kiện dự xét theo quy định).","Văn bản về việc xét thăng hạng chức danh nghề nghiệp nhà giáo trong các cơ sở giáo dục công lập của Sở Nội vụ TP.HCM có nội dung như sau:
+Ngày 17-11, Sở Nội vụ đã có Công văn số 29430 đề nghị Sở Giáo dục và Đào tạo rà soát, hoàn thiện đề án (về rà soát thống nhất số liệu, cơ cấu hạng chức danh nghề nghiệp, chỉ tiêu đề xuất, danh sách viên chức đủ tiêu chuẩn, điều kiện được cử dự xét thăng hạng và tiêu chuẩn, điều kiện dự xét theo quy định)."
+61,2,merged_sentences,"Bên cạnh đó, qua tiếp nhận các phản ánh, kiến nghị của viên chức gửi đến lãnh đạo thành phố và lãnh đạo Sở Nội vụ về công tác xét thăng hạng, để kịp thời giải đáp vướng mắc từ cơ sở và bảo đảm việc xét thăng hạng được tổ chức đúng quy định, công khai, minh bạch, Sở Nội vụ đề nghị UBND các xã, phường, đặc khu triển khai thực hiện các nội dung sau:
+Thứ nhất là q uán triệt, phổ biến đầy đủ quy định về xét thăng hạng giáo viên .","Bên cạnh đó, qua tiếp nhận các phản ánh, kiến nghị của viên chức gửi đến lãnh đạo thành phố và lãnh đạo Sở Nội vụ về công tác xét thăng hạng, để kịp thời giải đáp vướng mắc từ cơ sở và bảo đảm việc xét thăng hạng được tổ chức đúng quy định, công khai, minh bạch, Sở Nội vụ đề nghị UBND các xã, phường, đặc khu triển khai thực hiện các nội dung sau:
+Thứ nhất là q uán triệt, phổ biến đầy đủ quy định về xét thăng hạng giáo viên ."
+61,3,merged_sentences,"Trong đó, Sở Nội vụ yêu cầu UBND các xã, phường, đặc khu chỉ đạo hiệu trưởng các trường phải công khai tiêu chuẩn, điều kiện, chỉ tiêu được giao, danh sách cử dự xét và kết quả xét thăng hạng giáo viên theo quy định; thông báo rõ lý do đối với từng trường hợp không được cử dự xét.
+Ngoài ra, các nhà trường cần phải hướng dẫn cụ thể việc đối chiếu văn bằng, chứng chỉ, kết quả đánh giá, xếp loại chất lượng, thời gian giữ hạng dưới liền kề và thời gian tương đương theo đúng quy định hiện hành và hướng dẫn của Sở Giáo dục và Đào tạo TP.HCM .","Trong đó, Sở Nội vụ yêu cầu UBND các xã, phường, đặc khu chỉ đạo hiệu trưởng các trường phải công khai tiêu chuẩn, điều kiện, chỉ tiêu được giao, danh sách cử dự xét và kết quả xét thăng hạng giáo viên theo quy định; thông báo rõ lý do đối với từng trường hợp không được cử dự xét.
+Ngoài ra, các nhà trường cần phải hướng dẫn cụ thể việc đối chiếu văn bằng, chứng chỉ, kết quả đánh giá, xếp loại chất lượng, thời gian giữ hạng dưới liền kề và thời gian tương đương theo đúng quy định hiện hành và hướng dẫn của Sở Giáo dục và Đào tạo TP.HCM ."
+61,8,merged_sentences,"Sở Nội vụ TP.HCM yêu cầu các đơn vị phải công khai đầu mối tiếp nhận; hướng dẫn, quán triệt nhà giáo thực hiện quyền phản ánh, kiến nghị đúng thẩm quyền, trình tự, thủ tục qua các kênh liên hệ chính thức, với nội dung rõ ràng, chuẩn mực và kèm tài liệu liên quan; liên hệ trực tiếp đầu mối đã tiếp nhận để theo dõi tiến độ, hạn chế gửi trùng lặp cùng một nội dung qua nhiều kênh hoặc vượt cấp.
+Song song đó, Sở Nội vụ TP.HCM cũng đề nghị UBND phường, xã tổ chức tiếp nhận, phân loại, giải quyết và trả lời kịp thời các kiến nghị thuộc thẩm quyền. Đối với nội dung vượt thẩm quyền thì kịp thời hướng dẫn người gửi hoặc chuyển đến cơ quan có thẩm quyền xử lý theo quy định.","Sở Nội vụ TP.HCM yêu cầu các đơn vị phải công khai đầu mối tiếp nhận; hướng dẫn, quán triệt nhà giáo thực hiện quyền phản ánh, kiến nghị đúng thẩm quyền, trình tự, thủ tục qua các kênh liên hệ chính thức, với nội dung rõ ràng, chuẩn mực và kèm tài liệu liên quan; liên hệ trực tiếp đầu mối đã tiếp nhận để theo dõi tiến độ, hạn chế gửi trùng lặp cùng một nội dung qua nhiều kênh hoặc vượt cấp.
+Song song đó, Sở Nội vụ TP.HCM cũng đề nghị UBND phường, xã tổ chức tiếp nhận, phân loại, giải quyết và trả lời kịp thời các kiến nghị thuộc thẩm quyền. Đối với nội dung vượt thẩm quyền thì kịp thời hướng dẫn người gửi hoặc chuyển đến cơ quan có thẩm quyền xử lý theo quy định."
+61,9,merged_sentences,"Các đơn vị phải tăng cường kiểm tra, chấn chỉnh tình trạng chậm hướng dẫn, chậm trả lời, bảo đảm quyền và lợi ích hợp pháp của nhà giáo, không để phát sinh phản ánh, kiến nghị vượt cấp kéo dài.
+Các đơn vị sẽ lập danh sách giáo viên đủ tiêu chuẩn, điều kiện dự xét thăng hạng từ hạng III lên hạng II và từ hạng II lên hạng I từ nay đến hết ngày 23-11.","Các đơn vị phải tăng cường kiểm tra, chấn chỉnh tình trạng chậm hướng dẫn, chậm trả lời, bảo đảm quyền và lợi ích hợp pháp của nhà giáo, không để phát sinh phản ánh, kiến nghị vượt cấp kéo dài.
+Các đơn vị sẽ lập danh sách giáo viên đủ tiêu chuẩn, điều kiện dự xét thăng hạng từ hạng III lên hạng II và từ hạng II lên hạng I từ nay đến hết ngày 23-11."
+62,6,merged_sentences,"GIGAVERSAL NEXT GEN - Điểm hẹn mới của Gen Z mê giải trí công nghệ
+GIGAVERSAL PATIN STATION kết nối thể thao, âm nhạc và phong cách sống, hướng đến xây dựng cộng đồng đam mê patin với tinh thần ""Lướt chất Next Gen"".","GIGAVERSAL NEXT GEN - Điểm hẹn mới của Gen Z mê giải trí công nghệ
+GIGAVERSAL PATIN STATION kết nối thể thao, âm nhạc và phong cách sống, hướng đến xây dựng cộng đồng đam mê patin với tinh thần ""Lướt chất Next Gen""."
+62,7,merged_sentences,"GIGAVERSAL PATIN STATION - Sân chơi mới cho cộng đồng đam mê patin tại TP.HCM
+WonderWild mở ra thế giới khám phá kỳ thú dành cho trẻ em, kết hợp những hình tượng động vật, các nhân vật giàu trí tưởng tượng và hoạt động vui chơi, vận động.","GIGAVERSAL PATIN STATION - Sân chơi mới cho cộng đồng đam mê patin tại TP.HCM
+WonderWild mở ra thế giới khám phá kỳ thú dành cho trẻ em, kết hợp những hình tượng động vật, các nhân vật giàu trí tưởng tượng và hoạt động vui chơi, vận động."
+62,9,merged_sentences,"Khám phá diện mạo mới của triển lãm Van Gogh tại GIGAVERSAL
+Trên nền tảng kinh nghiệm phát triển các triển lãm nghệ thuật quốc tế, GIGAVERSAL tiếp tục mở rộng hướng sáng tạo với Art Aquarium - ""Nước Non Ngàn Dặm"", triển lãm lấy lịch sử, mỹ thuật và văn hóa Việt Nam làm chất liệu chủ đạo.","Khám phá diện mạo mới của triển lãm Van Gogh tại GIGAVERSAL
+Trên nền tảng kinh nghiệm phát triển các triển lãm nghệ thuật quốc tế, GIGAVERSAL tiếp tục mở rộng hướng sáng tạo với Art Aquarium - ""Nước Non Ngàn Dặm"", triển lãm lấy lịch sử, mỹ thuật và văn hóa Việt Nam làm chất liệu chủ đạo."
+62,10,merged_sentences,"GIGAVERSAL giới thiệu Art Aquarium - ""Nước Non Ngàn Dặm"", cuộc gặp gỡ giữa di sản Việt và nghệ thuật đương đại
+Nếu triển lãm Van Gogh đưa công chúng Việt Nam đến gần hơn với những kiệt tác hội họa nhân loại, thì Art Aquarium kể câu chuyện lịch sử, văn hóa và tâm hồn Việt Nam với thế giới bằng ngôn ngữ nghệ thuật đương đại.","GIGAVERSAL giới thiệu Art Aquarium - ""Nước Non Ngàn Dặm"", cuộc gặp gỡ giữa di sản Việt và nghệ thuật đương đại
+Nếu triển lãm Van Gogh đưa công chúng Việt Nam đến gần hơn với những kiệt tác hội họa nhân loại, thì Art Aquarium kể câu chuyện lịch sử, văn hóa và tâm hồn Việt Nam với thế giới bằng ngôn ngữ nghệ thuật đương đại."
+62,14,merged_sentences,"GIGAVERSAL tung loạt ưu đãi lớn, đón mùa lễ hội với 5 thế giới trải nghiệm mới
+Không chỉ giới hạn trong các khu vui chơi, GIGAVERSAL còn mở rộng chương trình ưu đãi liên kết hai chiều với các gian hàng đối tác thuộc các lĩnh vực mua sắm, ẩm thực và phong cách sống tại TTTM Gigamall.","GIGAVERSAL tung loạt ưu đãi lớn, đón mùa lễ hội với 5 thế giới trải nghiệm mới
+Không chỉ giới hạn trong các khu vui chơi, GIGAVERSAL còn mở rộng chương trình ưu đãi liên kết hai chiều với các gian hàng đối tác thuộc các lĩnh vực mua sắm, ẩm thực và phong cách sống tại TTTM Gigamall."
+62,16,merged_sentences,"GIGAVERSAL - Unlock What's Next - 5 New Experiences
+Sự kiện ra mắt 5 thế giới giải trí mới.","GIGAVERSAL - Unlock What's Next - 5 New Experiences
+Sự kiện ra mắt 5 thế giới giải trí mới."
+66,20,merged_sentences,"Cùng nhìn ngắm nơi sắp trở thành cơ sở 3 Bệnh viện Nhân dân Gia Định (TP.HCM):
+Trung tâm Y tế khu vực Phú Mỹ sẽ sáp nhập vào Bệnh viện Nhân dân Gia Định (TP.HCM) từ ngày 1-1-2027.","Cùng nhìn ngắm nơi sắp trở thành cơ sở 3 Bệnh viện Nhân dân Gia Định (TP.HCM):
+Trung tâm Y tế khu vực Phú Mỹ sẽ sáp nhập vào Bệnh viện Nhân dân Gia Định (TP.HCM) từ ngày 1-1-2027."
+67,1,merged_sentences,"Chương Thị Kiều trở lại ấn tượng trong màu áo CLB nữ TP.HCM
+Ngày 1.12, CLB nữ TP.HCM đã có chiến thắng nghẹt thở trong trận đấu họ chịu sức ép khủng khiếp từ hàng công CLB Thái Nguyên dẫn đầu bởi tiền đạo Bích Thùy - Quả bóng vàng Việt Nam 2025.","Chương Thị Kiều trở lại ấn tượng trong màu áo CLB nữ TP.HCM
+Ngày 1.12, CLB nữ TP.HCM đã có chiến thắng nghẹt thở trong trận đấu họ chịu sức ép khủng khiếp từ hàng công CLB Thái Nguyên dẫn đầu bởi tiền đạo Bích Thùy - Quả bóng vàng Việt Nam 2025."
+67,2,merged_sentences,"Dù bị đối thủ trẻ hơn, khỏe hơn liên tục đẩy cao tốc độ để tấn công dồn dập suốt 2 hiệp đấu, hàng thủ CLB nữ TP.HCM vẫn đứng vững để cầm hòa 0-0 suốt 90 phút, trước khi thắng 4-2 ở loạt luân lưu 11 m.
+Đó là ngày Chương Thị Kiều trở lại đầy ấn tượng ở giải quốc nội đầu tiên sau khi bình phục chấn thương đầu gối rất nặng.","Dù bị đối thủ trẻ hơn, khỏe hơn liên tục đẩy cao tốc độ để tấn công dồn dập suốt 2 hiệp đấu, hàng thủ CLB nữ TP.HCM vẫn đứng vững để cầm hòa 0-0 suốt 90 phút, trước khi thắng 4-2 ở loạt luân lưu 11 m.
+Đó là ngày Chương Thị Kiều trở lại đầy ấn tượng ở giải quốc nội đầu tiên sau khi bình phục chấn thương đầu gối rất nặng."
+67,4,merged_sentences,"Chương Thị KIều tỏa sáng nhờ khả năng đọc trận đấu thông minh
+Đọc tình huống thông minh, tỉnh táo thoát khỏi ý đồ gây sức ép của hàng công CLB Thái Nguyên, Chương Thị Kiều đã chơi thứ bóng đá đầy chất lượng, như thể cô chưa từng trải qua 2 lần phẫu thuật gối.","Chương Thị KIều tỏa sáng nhờ khả năng đọc trận đấu thông minh
+Đọc tình huống thông minh, tỉnh táo thoát khỏi ý đồ gây sức ép của hàng công CLB Thái Nguyên, Chương Thị Kiều đã chơi thứ bóng đá đầy chất lượng, như thể cô chưa từng trải qua 2 lần phẫu thuật gối."
+67,8,merged_sentences,"Chương Thị Kiều sẽ là sự bổ sung chất lượng cho hàng thủ đội tuyển nữ Việt Nam
+HLV Hoàng Văn Phúc chia sẻ: ""Tôi đã chứng kiến CLB nữ TP.HCM có một chiến thắng đầy bản lĩnh.","Chương Thị Kiều sẽ là sự bổ sung chất lượng cho hàng thủ đội tuyển nữ Việt Nam
+HLV Hoàng Văn Phúc chia sẻ: ""Tôi đã chứng kiến CLB nữ TP.HCM có một chiến thắng đầy bản lĩnh."
+68,1,merged_sentences,"Bệnh gan nhiễm mỡ có thể xảy ra với bất cứ ai
+Bệnh gan nhiễm mỡ xảy ra khi chất béo dư thừa tích tụ trong tế bào gan, vượt quá mức bình thường.","Bệnh gan nhiễm mỡ có thể xảy ra với bất cứ ai
+Bệnh gan nhiễm mỡ xảy ra khi chất béo dư thừa tích tụ trong tế bào gan, vượt quá mức bình thường."
+68,12,merged_sentences,"Tiến sĩ Dedy G. Sudrajat, chuyên gia tư vấn Khoa Gan mật Tiêu hóa Bệnh viện EMC Grha Kedoya (Indonesia), chỉ ra một số yếu tố có thể gây ra gan nhiễm mỡ ở những người có cân nặng bình thường:
+- Phân bố lượng mỡ trong cơ thể không nhìn thấy được từ bên ngoài
+Một người có thể có cân nặng tổng thể bình thường nhưng vẫn có một lượng đáng kể chất béo nội tạng (chất béo tích tụ xung quanh các cơ quan nội tạng), bao gồm cả xung quanh gan.","Tiến sĩ Dedy G. Sudrajat, chuyên gia tư vấn Khoa Gan mật Tiêu hóa Bệnh viện EMC Grha Kedoya (Indonesia), chỉ ra một số yếu tố có thể gây ra gan nhiễm mỡ ở những người có cân nặng bình thường:
+- Phân bố lượng mỡ trong cơ thể không nhìn thấy được từ bên ngoài
+Một người có thể có cân nặng tổng thể bình thường nhưng vẫn có một lượng đáng kể chất béo nội tạng (chất béo tích tụ xung quanh các cơ quan nội tạng), bao gồm cả xung quanh gan."
+68,14,merged_sentences,"-Chế độ ăn nhiều đường và thực phẩm chế biến sẵn
+Tiêu thụ quá nhiều đường, đặc biệt là đường fructose từ đồ uống ngọt và thực phẩm chế biến sẵn, có thể gây ra sự tích tụ chất béo trong gan bất kể tổng cân nặng của một người.","-Chế độ ăn nhiều đường và thực phẩm chế biến sẵn
+Tiêu thụ quá nhiều đường, đặc biệt là đường fructose từ đồ uống ngọt và thực phẩm chế biến sẵn, có thể gây ra sự tích tụ chất béo trong gan bất kể tổng cân nặng của một người."
+68,18,merged_sentences,"- Lối sống hạn chế hoạt động thể chất
+Thiếu hoạt động thể chất có thể ảnh hưởng đến quá trình chuyển hóa chất béo trong cơ thể, ngay cả khi cân nặng của một người có vẻ bình thường.","- Lối sống hạn chế hoạt động thể chất
+Thiếu hoạt động thể chất có thể ảnh hưởng đến quá trình chuyển hóa chất béo trong cơ thể, ngay cả khi cân nặng của một người có vẻ bình thường."
+68,25,merged_sentences,"Kiểm soát gan nhiễm mỡ không chỉ là giảm cân
+BSCKII Dương Quốc Bảo, Phó Trưởng khoa Bệnh nhiệt đới, Bệnh viện Đa khoa Đống Đa, cho biết nền tảng phòng ngừa và điều trị bệnh gan nhiễm mỡ là kiểm soát đồng thời cân nặng, đường huyết, huyết áp và mỡ máu.","Kiểm soát gan nhiễm mỡ không chỉ là giảm cân
+BSCKII Dương Quốc Bảo, Phó Trưởng khoa Bệnh nhiệt đới, Bệnh viện Đa khoa Đống Đa, cho biết nền tảng phòng ngừa và điều trị bệnh gan nhiễm mỡ là kiểm soát đồng thời cân nặng, đường huyết, huyết áp và mỡ máu."
+69,20,merged_sentences,"”
+Theo trình bày của ông H., ông là bị hại do bị cáo Phạm Thị Ngoan (Quản lý kinh doanh Công ty Egame) lôi kéo, dẫn dụ.","”
+Theo trình bày của ông H., ông là bị hại do bị cáo Phạm Thị Ngoan (Quản lý kinh doanh Công ty Egame) lôi kéo, dẫn dụ."
+69,26,merged_sentences,"Tôi đề nghị làm rõ, nếu là tiền mà Ngoan kiếm được bất hợp pháp thì đề nghị tịch thu để trả cho người bị hại”, lời ông H.
+Ông H. đề nghị được đối chất với Shark Thủy, nhưng đề nghị này chưa được HĐXX chấp thuận.","Tôi đề nghị làm rõ, nếu là tiền mà Ngoan kiếm được bất hợp pháp thì đề nghị tịch thu để trả cho người bị hại”, lời ông H.
+Ông H. đề nghị được đối chất với Shark Thủy, nhưng đề nghị này chưa được HĐXX chấp thuận."
+71,17,merged_sentences,"Ở top 5 nghệ sĩ Việt Nam, Dangrangto đứng đầu, theo sau lần lượt là HIEUTHUHAI, Sơn Tùng M-TP, JustaTee và GREY D.
+Vị trí dẫn đầu là dấu mốc đáng chú ý với Dangrangto sau một năm hoạt động nổi bật.","Ở top 5 nghệ sĩ Việt Nam, Dangrangto đứng đầu, theo sau lần lượt là HIEUTHUHAI, Sơn Tùng M-TP, JustaTee và GREY D.
+Vị trí dẫn đầu là dấu mốc đáng chú ý với Dangrangto sau một năm hoạt động nổi bật."
+72,2,merged_sentences,"Người dân xã Đăk Pék (Quảng Ngãi) nhận cây giống sâm Ngọc Linh
+Theo bà Thương, mô hình thuộc Chương trình mục tiêu quốc gia phát triển kinh tế - xã hội vùng đồng bào dân tộc thiểu số và miền núi.","Người dân xã Đăk Pék (Quảng Ngãi) nhận cây giống sâm Ngọc Linh
+Theo bà Thương, mô hình thuộc Chương trình mục tiêu quốc gia phát triển kinh tế - xã hội vùng đồng bào dân tộc thiểu số và miền núi."
+72,10,merged_sentences,"Đại diện chính quyền địa phương kiểm tra cây giống trước khi giao cho người dân về trồng
+Mô hình có thời gian liên kết sản xuất 6 năm, tổng kinh phí dự kiến hơn 6,2 tỉ đồng.","Đại diện chính quyền địa phương kiểm tra cây giống trước khi giao cho người dân về trồng
+Mô hình có thời gian liên kết sản xuất 6 năm, tổng kinh phí dự kiến hơn 6,2 tỉ đồng."
+74,1,merged_sentences,"XEM VIDEO: 8 hài cốt liệt sĩ đã được quy tập về Nghĩa trang liệt sĩ Đắk Nông
+Ngày 3/12, Đội K75 phối hợp với UBND xã Quảng Trực tổ chức lễ quy tập 8 bộ hài cốt liệt sĩ được phát hiện tại bon Đắk Huýt, xã Quảng Trực để đưa về Nghĩa trang liệt sĩ Đắk Nông.","XEM VIDEO: 8 hài cốt liệt sĩ đã được quy tập về Nghĩa trang liệt sĩ Đắk Nông
+Ngày 3/12, Đội K75 phối hợp với UBND xã Quảng Trực tổ chức lễ quy tập 8 bộ hài cốt liệt sĩ được phát hiện tại bon Đắk Huýt, xã Quảng Trực để đưa về Nghĩa trang liệt sĩ Đắk Nông."
+75,1,merged_sentences,"TP HCM Vì không đọc được chữ, một học sinh lớp 1 bị cô giáo dùng bút chì đâm vào tay, khiến phụ huynh bức xúc, xin chuyển lớp.
+Sự việc xảy ra tại trường Tiểu học và THCS Trường Thạnh, phường Long Phước, gây chú ý sau bài đăng của phụ huynh trên mạng xã hội tối 2/12.","TP HCM Vì không đọc được chữ, một học sinh lớp 1 bị cô giáo dùng bút chì đâm vào tay, khiến phụ huynh bức xúc, xin chuyển lớp.
+Sự việc xảy ra tại trường Tiểu học và THCS Trường Thạnh, phường Long Phước, gây chú ý sau bài đăng của phụ huynh trên mạng xã hội tối 2/12."
+77,1,merged_sentences,"Các tình nguyện viên chữa cháy tại Nam Kalimantan (Indonesia) hôm 7.11
+Tờ The Straits Times ngày 3.12 dẫn báo cáo cập nhật của Tổ chức Khí tượng thế giới (WMO) dự báo hiện tượng El Nino sẽ kéo dài ít nhất đến hết quý 1 năm 2027, với hiện tượng này trong năm 2026 là mạnh nhất kể từ khi được ghi nhận vào năm 1950.","Các tình nguyện viên chữa cháy tại Nam Kalimantan (Indonesia) hôm 7.11
+Tờ The Straits Times ngày 3.12 dẫn báo cáo cập nhật của Tổ chức Khí tượng thế giới (WMO) dự báo hiện tượng El Nino sẽ kéo dài ít nhất đến hết quý 1 năm 2027, với hiện tượng này trong năm 2026 là mạnh nhất kể từ khi được ghi nhận vào năm 1950."
+79,2,merged_sentences,"Danh sách có nhiều tên tuổi tiêu biểu như: Cố Tổng Bí thư Nguyễn Phú Trọng (1944-2024); Cố Chủ tịch nước Trần Đức Lương (1937-2025); Anh hùng Lực lượng vũ trang nhân dân Hồ Thị Bi (1916-2011); Nhà cách mạng Mai Văn Bộ (1918-2002); Nhà giáo, nhà cách mạng Nguyễn Văn Chì (1903-1989); Nữ chiến sĩ cách mạng Nguyễn Thị Chỉ (1918-2011) và Anh hùng Lực lượng vũ trang Trần Bội Cơ (1932-1950)...
+Ba nhân vật nước ngoài được đưa vào danh sách gồm Fidel Castro (1926-2016), nhà cách mạng, chính trị gia Cuba và là một trong những lãnh đạo chủ chốt của cách mạng nước này.","Danh sách có nhiều tên tuổi tiêu biểu như: Cố Tổng Bí thư Nguyễn Phú Trọng (1944-2024); Cố Chủ tịch nước Trần Đức Lương (1937-2025); Anh hùng Lực lượng vũ trang nhân dân Hồ Thị Bi (1916-2011); Nhà cách mạng Mai Văn Bộ (1918-2002); Nhà giáo, nhà cách mạng Nguyễn Văn Chì (1903-1989); Nữ chiến sĩ cách mạng Nguyễn Thị Chỉ (1918-2011) và Anh hùng Lực lượng vũ trang Trần Bội Cơ (1932-1950)...
+Ba nhân vật nước ngoài được đưa vào danh sách gồm Fidel Castro (1926-2016), nhà cách mạng, chính trị gia Cuba và là một trong những lãnh đạo chủ chốt của cách mạng nước này."
+81,33,merged_sentences,"Đồng thời lan tỏa mạnh hơn tới doanh nghiệp và người dân, hòa vào cấu trúc phát triển mới…
+Liên doanh khu công nghiệp Việt Nam - Singapore (VSIP) ra đời từ ý tưởng, chỉ đạo của Chính phủ hai nước.","Đồng thời lan tỏa mạnh hơn tới doanh nghiệp và người dân, hòa vào cấu trúc phát triển mới…
+Liên doanh khu công nghiệp Việt Nam - Singapore (VSIP) ra đời từ ý tưởng, chỉ đạo của Chính phủ hai nước."
+81,37,merged_sentences,"Tổng quan tình hình đầu tư các khu công nghiệp VSIP tại Việt Nam - Đồ họa: TUẤN ANH, Dữ liệu: BÁ SƠN, Nguồn: VSIP
+Dự kiến đầu tháng 12-2026, lễ kỷ niệm 30 năm thành lập khu công nghiệp Việt Nam - Singapore (VSIP) sẽ được tổ chức trang trọng tại TP.HCM.","Tổng quan tình hình đầu tư các khu công nghiệp VSIP tại Việt Nam - Đồ họa: TUẤN ANH, Dữ liệu: BÁ SƠN, Nguồn: VSIP
+Dự kiến đầu tháng 12-2026, lễ kỷ niệm 30 năm thành lập khu công nghiệp Việt Nam - Singapore (VSIP) sẽ được tổ chức trang trọng tại TP.HCM."
+82,2,merged_sentences,"Đoàn lãnh đạo, các chuyên gia và văn nghệ sĩ TP.HCM đến tham quan cầu đi bộ
+Hoạt động nằm trong chương trình sinh hoạt chuyên đề quý 4/2026 của Ban Tuyên giáo Thành ủy TP.HCM, với chủ đề mỹ thuật và kiến trúc.","Đoàn lãnh đạo, các chuyên gia và văn nghệ sĩ TP.HCM đến tham quan cầu đi bộ
+Hoạt động nằm trong chương trình sinh hoạt chuyên đề quý 4/2026 của Ban Tuyên giáo Thành ủy TP.HCM, với chủ đề mỹ thuật và kiến trúc."
+82,5,merged_sentences,"Ông Nguyễn Hữu Hoàng - Giám đốc cấp cao Dự án và Kỹ thuật của Nutifood giới thiệu với đoàn về công trình cầu đi bộ
+Với thiết kế kiến trúc giàu tính biểu tượng, tọa lạc tại vị trí đặc biệt giữa trung tâm thành phố, cầu đi bộ qua sông Sài Gòn được kỳ vọng không chỉ tạo thêm một điểm nhấn cảnh quan mà còn mở ra không gian kết nối, thưởng ngoạn và trải nghiệm mới cho người dân, du khách.","Ông Nguyễn Hữu Hoàng - Giám đốc cấp cao Dự án và Kỹ thuật của Nutifood giới thiệu với đoàn về công trình cầu đi bộ
+Với thiết kế kiến trúc giàu tính biểu tượng, tọa lạc tại vị trí đặc biệt giữa trung tâm thành phố, cầu đi bộ qua sông Sài Gòn được kỳ vọng không chỉ tạo thêm một điểm nhấn cảnh quan mà còn mở ra không gian kết nối, thưởng ngoạn và trải nghiệm mới cho người dân, du khách."
+82,13,merged_sentences,"Các chuyên gia Nhật Bản có mặt tại công trường cầu đi bộ vào sáng ngày 3.12
+Sau cột mốc hợp long kết cấu nhịp chính vào ngày 21.10, công trình cầu đi bộ qua sông Sài Gòn tiếp tục ghi nhận những bước tiến trong quá trình thi công.","Các chuyên gia Nhật Bản có mặt tại công trường cầu đi bộ vào sáng ngày 3.12
+Sau cột mốc hợp long kết cấu nhịp chính vào ngày 21.10, công trình cầu đi bộ qua sông Sài Gòn tiếp tục ghi nhận những bước tiến trong quá trình thi công."
+82,17,merged_sentences,"Các công đoạn cho việc trải thảm nhựa mặt cầu đang được ráo riết thực hiện
+Một trong những điểm đáng chú ý ở giai đoạn này là việc Nutifood lựa chọn công nghệ hoàn thiện mặt cầu chuyên biệt của Nhật Bản, lần đầu tiên được ứng dụng tại Việt Nam.","Các công đoạn cho việc trải thảm nhựa mặt cầu đang được ráo riết thực hiện
+Một trong những điểm đáng chú ý ở giai đoạn này là việc Nutifood lựa chọn công nghệ hoàn thiện mặt cầu chuyên biệt của Nhật Bản, lần đầu tiên được ứng dụng tại Việt Nam."
+82,19,merged_sentences,"Để bảo đảm chất lượng và độ chính xác trong từng công đoạn, các chuyên gia Nhật Bản đã trực tiếp sang Việt Nam hướng dẫn và giám sát kỹ thuật trong suốt quá trình triển khai hạng mục này
+Giải pháp này sử dụng hệ thống vật liệu chuyên dụng, góp phần tăng độ bền, khả năng liên kết, chống trơn trượt và hạn chế tình trạng bong tróc dưới tác động của thời tiết.","Để bảo đảm chất lượng và độ chính xác trong từng công đoạn, các chuyên gia Nhật Bản đã trực tiếp sang Việt Nam hướng dẫn và giám sát kỹ thuật trong suốt quá trình triển khai hạng mục này
+Giải pháp này sử dụng hệ thống vật liệu chuyên dụng, góp phần tăng độ bền, khả năng liên kết, chống trơn trượt và hạn chế tình trạng bong tróc dưới tác động của thời tiết."
+82,25,merged_sentences,"Cầu đi bộ vượt sông Sài Gòn kỳ vọng trở thành biểu tượng kiến trúc mới của TP.HCM
+Đại diện Nutifood, đơn vị dành tặng công trình cầu đi bộ qua sông Sài Gòn, ông Nguyễn Hữu Hoàng, Giám đốc cấp cao Dự án và Kỹ thuật, cho biết: ""Nhìn thấy cây cầu dần hoàn thiện, vươn mình bắc qua sông Sài Gòn, điều chúng tôi trân quý nhất là sự bền bỉ, tận tâm của đội ngũ kỹ sư, công nhân trên công trường suốt thời gian qua.","Cầu đi bộ vượt sông Sài Gòn kỳ vọng trở thành biểu tượng kiến trúc mới của TP.HCM
+Đại diện Nutifood, đơn vị dành tặng công trình cầu đi bộ qua sông Sài Gòn, ông Nguyễn Hữu Hoàng, Giám đốc cấp cao Dự án và Kỹ thuật, cho biết: ""Nhìn thấy cây cầu dần hoàn thiện, vươn mình bắc qua sông Sài Gòn, điều chúng tôi trân quý nhất là sự bền bỉ, tận tâm của đội ngũ kỹ sư, công nhân trên công trường suốt thời gian qua."
+83,2,merged_sentences,"Hai người đàn ông bị rắn cắn, vết thương không chảy máu
+Điểm đáng chú ý là cả hai vết cắn đều không chảy máu, khiến người bệnh có thể lầm tưởng tổn thương nhẹ.","Hai người đàn ông bị rắn cắn, vết thương không chảy máu
+Điểm đáng chú ý là cả hai vết cắn đều không chảy máu, khiến người bệnh có thể lầm tưởng tổn thương nhẹ."
+83,22,merged_sentences,"Bác sĩ cảnh báo 3 nguy cơ thường bị bỏ sót khi rắn cắn
+Theo các bác sĩ khoa Hồi sức tích cực và Chống độc, nhiều người có tâm lý chủ quan khi bị rắn cắn nhưng vết thương không chảy máu, không sưng to ngay hoặc con rắn có kích thước nhỏ.","Bác sĩ cảnh báo 3 nguy cơ thường bị bỏ sót khi rắn cắn
+Theo các bác sĩ khoa Hồi sức tích cực và Chống độc, nhiều người có tâm lý chủ quan khi bị rắn cắn nhưng vết thương không chảy máu, không sưng to ngay hoặc con rắn có kích thước nhỏ."
+87,5,merged_sentences,"Hoạt cảnh “Mối duyên vàng” tái hiện mối tình đầu giữa Thúy Kiều và Kim Trọng
+Điểm nhấn đắt giá của đêm diễn là trích đoạn kịch “Hồng nhan kế”, khắc họa khoảng thời gian hạnh phúc ngắn ngủi của Thúy Kiều bên Từ Hải trước khi rơi vào mưu kế của Hồ Tôn Hiến.","Hoạt cảnh “Mối duyên vàng” tái hiện mối tình đầu giữa Thúy Kiều và Kim Trọng
+Điểm nhấn đắt giá của đêm diễn là trích đoạn kịch “Hồng nhan kế”, khắc họa khoảng thời gian hạnh phúc ngắn ngủi của Thúy Kiều bên Từ Hải trước khi rơi vào mưu kế của Hồ Tôn Hiến."
+87,8,merged_sentences,"Liên khúc “Kiều nỗi thương mình - Kiếp chồng chung” khắc họa mối tình đầy ngang trái giữa Thúy Kiều, Thúc Sinh và Hoạn Thư
+Đặc biệt, cảnh Từ Hải tử trận giữa vòng vây binh lính để lại cho Minh Chương nhiều cảm xúc nhất.","Liên khúc “Kiều nỗi thương mình - Kiếp chồng chung” khắc họa mối tình đầy ngang trái giữa Thúy Kiều, Thúc Sinh và Hoạn Thư
+Đặc biệt, cảnh Từ Hải tử trận giữa vòng vây binh lính để lại cho Minh Chương nhiều cảm xúc nhất."
+87,18,merged_sentences,"Chỉ đến khi Thúy Kiều choàng chiếc khăn tang lên người chàng, đôi mắt ấy mới dần khép lại
+Sự kết hợp đa dạng giữa ngâm thơ, múa, hát và diễn kịch đã mang đến trải nghiệm mới mẻ, thú vị cho người xem.","Chỉ đến khi Thúy Kiều choàng chiếc khăn tang lên người chàng, đôi mắt ấy mới dần khép lại
+Sự kết hợp đa dạng giữa ngâm thơ, múa, hát và diễn kịch đã mang đến trải nghiệm mới mẻ, thú vị cho người xem."
+88,1,merged_sentences,"Cần cơ chế đặt hàng, hỗ trợ từ Nhà nước
+Tại tọa đàm ""Phát triển công nghiệp quốc phòng và vai trò của doanh nghiệp tư nhân Việt Nam"" diễn ra ngày 2/12 tại Hà Nội, ông Nguyễn Trọng Khang - Chủ tịch HĐQT kiêm Tổng giám đốc MK Group - cho rằng công nghiệp quốc phòng là lĩnh vực có yêu cầu rất khắt khe, phức tạp cả về kỹ thuật lẫn kinh doanh, nhưng cũng mở ra cơ hội lớn cho doanh nghiệp tư nhân Việt Nam.","Cần cơ chế đặt hàng, hỗ trợ từ Nhà nước
+Tại tọa đàm ""Phát triển công nghiệp quốc phòng và vai trò của doanh nghiệp tư nhân Việt Nam"" diễn ra ngày 2/12 tại Hà Nội, ông Nguyễn Trọng Khang - Chủ tịch HĐQT kiêm Tổng giám đốc MK Group - cho rằng công nghiệp quốc phòng là lĩnh vực có yêu cầu rất khắt khe, phức tạp cả về kỹ thuật lẫn kinh doanh, nhưng cũng mở ra cơ hội lớn cho doanh nghiệp tư nhân Việt Nam."
+88,25,merged_sentences,"Gỡ điểm nghẽn kết nối, thử nghiệm và làm chủ công nghệ
+Đồng tình với quan điểm trên, PGS.TS Lê Kỳ Nam, Phó Chủ tịch kiêm Tổng thư ký Hiệp hội Doanh nghiệp cơ khí Việt Nam, cho rằng khu vực kinh tế tư nhân có tiềm năng lớn để tham gia phát triển công nghiệp quốc phòng.","Gỡ điểm nghẽn kết nối, thử nghiệm và làm chủ công nghệ
+Đồng tình với quan điểm trên, PGS.TS Lê Kỳ Nam, Phó Chủ tịch kiêm Tổng thư ký Hiệp hội Doanh nghiệp cơ khí Việt Nam, cho rằng khu vực kinh tế tư nhân có tiềm năng lớn để tham gia phát triển công nghiệp quốc phòng."
+91,22,merged_sentences,"Từ mô hình sản xuất của gia đình, doanh nghiệp đã nghiên cứu, tận dụng các bộ phận của cây sen để làm trà lá sen, trà hoa sen, trà tâm sen, sữa hạt sen…
+Đặc biệt, một số dòng trà được doanh nghiệp định vị ở phân khúc cao cấp, hướng đến khách hàng quốc tế.","Từ mô hình sản xuất của gia đình, doanh nghiệp đã nghiên cứu, tận dụng các bộ phận của cây sen để làm trà lá sen, trà hoa sen, trà tâm sen, sữa hạt sen…
+Đặc biệt, một số dòng trà được doanh nghiệp định vị ở phân khúc cao cấp, hướng đến khách hàng quốc tế."
+92,6,merged_sentences,"Chỉ 1 ngày sau phẫu thuật, tình trạng tê bì 2 chân của ông T. giảm khoảng 60 - 70%
+Ông được chẩn đoán dị dạng mạch máu tủy sống .","Chỉ 1 ngày sau phẫu thuật, tình trạng tê bì 2 chân của ông T. giảm khoảng 60 - 70%
+Ông được chẩn đoán dị dạng mạch máu tủy sống ."
+93,1,merged_sentences,"Máy bay Tu-160 của Nga đã nạp tên lửa
+Trang tin Rybar cho hay, trong suốt cả ngày 2/12, UAV Geran của quân đội Nga (RFAF) đã gây ra sự gián đoạn hoạt động đáng kể tại Kiev và vùng lân cận.","Máy bay Tu-160 của Nga đã nạp tên lửa
+Trang tin Rybar cho hay, trong suốt cả ngày 2/12, UAV Geran của quân đội Nga (RFAF) đã gây ra sự gián đoạn hoạt động đáng kể tại Kiev và vùng lân cận."
+93,18,merged_sentences,"Một số diễn biến đáng chú ý trên thực địa
+Tại mặt trận Druzhkovka, các nhóm nhỏ binh sĩ Ukraine liên tục xâm nhập vào phần phía bắc thành phố Konstantinovka.","Một số diễn biến đáng chú ý trên thực địa
+Tại mặt trận Druzhkovka, các nhóm nhỏ binh sĩ Ukraine liên tục xâm nhập vào phần phía bắc thành phố Konstantinovka."
+93,28,merged_sentences,"Ukraine tấn công Sumy, Nga bất ngờ phản đòn
+Theo trang tin Readovka, quân đội Nga dự định phá vỡ hoạt động của Ukraine tại mặt trận Sumy bằng cách thiết lập một căn cứ bàn đạp mới, phục vụ cho đợt tấn công vào trung tâm hành chính của tỉnh này.","Ukraine tấn công Sumy, Nga bất ngờ phản đòn
+Theo trang tin Readovka, quân đội Nga dự định phá vỡ hoạt động của Ukraine tại mặt trận Sumy bằng cách thiết lập một căn cứ bàn đạp mới, phục vụ cho đợt tấn công vào trung tâm hành chính của tỉnh này."
+93,48,merged_sentences,"Ukraine nỗ lực xâm nhập Konstantinovka
+Các báo cáo về những đợt tấn công phản công của Ukraine ở khu vực phía bắc Konstantinovka đang xuất hiện ngày càng dày đặc.","Ukraine nỗ lực xâm nhập Konstantinovka
+Các báo cáo về những đợt tấn công phản công của Ukraine ở khu vực phía bắc Konstantinovka đang xuất hiện ngày càng dày đặc."
+94,12,merged_sentences,"Tuy nhiên, bị cáo đã vi phạm cam kết với ông M.
+Shark Thủy thừa nhận, gia đình ông M. đã chuyển nhượng 2 bất động sản cho công ty và sử dụng 30 tỷ đồng chuyển đổi thành cổ phần.","Tuy nhiên, bị cáo đã vi phạm cam kết với ông M.
+Shark Thủy thừa nhận, gia đình ông M. đã chuyển nhượng 2 bất động sản cho công ty và sử dụng 30 tỷ đồng chuyển đổi thành cổ phần."
+97,7,merged_sentences,"Bộ phim Mưa đỏ với doanh thu khoảng 714 tỉ đồng
+Ở lĩnh vực âm nhạc, những chương trình như Anh trai vượt ngàn chông gai , Anh trai say hi cho thấy sức mua lớn của thị trường biểu diễn.","Bộ phim Mưa đỏ với doanh thu khoảng 714 tỉ đồng
+Ở lĩnh vực âm nhạc, những chương trình như Anh trai vượt ngàn chông gai , Anh trai say hi cho thấy sức mua lớn của thị trường biểu diễn."
+97,12,merged_sentences,"Anh trai say hi trở thành biểu tượng concert đáng mong đợi
+Đạo diễn Trần Đình Vân Trình, nhà sáng lập, giám đốc Xin Chào Entertainment, đơn vị thực hiện chuỗi chương trình Xin Chào Live Music tại Việt Nam, Hàn Quốc, Nhật Bản..., cho rằng thành công của concert không thể chỉ nhìn qua số vé bán ra.","Anh trai say hi trở thành biểu tượng concert đáng mong đợi
+Đạo diễn Trần Đình Vân Trình, nhà sáng lập, giám đốc Xin Chào Entertainment, đơn vị thực hiện chuỗi chương trình Xin Chào Live Music tại Việt Nam, Hàn Quốc, Nhật Bản..., cho rằng thành công của concert không thể chỉ nhìn qua số vé bán ra."
+97,19,merged_sentences,"Xin Chào mang tour diễn của ca sĩ Mỹ Linh đến Nhật Bản và Hàn Quốc năm 2025
+Một bộ phim thắng lớn có thể mang lại doanh thu cho nhà sản xuất, nhà phát hành và rạp chiếu.","Xin Chào mang tour diễn của ca sĩ Mỹ Linh đến Nhật Bản và Hàn Quốc năm 2025
+Một bộ phim thắng lớn có thể mang lại doanh thu cho nhà sản xuất, nhà phát hành và rạp chiếu."
+97,42,merged_sentences,"Đại nhạc hội V-Beyond bùng nổ tại Mỹ, mở ra cơ hội phát triển toàn cầu mới cho âm nhạc Việt Nam
+Thành công của Kpop, phim truyền hình và điện ảnh Hàn Quốc không chỉ đến từ tài năng nghệ sĩ mà còn từ hệ thống doanh nghiệp giải trí, công ty quản lý, nhà sản xuất nội dung, nền tảng phân phối và chiến lược khai thác thị trường quốc tế.","Đại nhạc hội V-Beyond bùng nổ tại Mỹ, mở ra cơ hội phát triển toàn cầu mới cho âm nhạc Việt Nam
+Thành công của Kpop, phim truyền hình và điện ảnh Hàn Quốc không chỉ đến từ tài năng nghệ sĩ mà còn từ hệ thống doanh nghiệp giải trí, công ty quản lý, nhà sản xuất nội dung, nền tảng phân phối và chiến lược khai thác thị trường quốc tế."
+98,4,merged_sentences,"Chi 735 triệu đồng mua hổ nấu cao để sử dụng, biếu tặng
+Theo cáo trạng, Công ty BMC là doanh nghiệp 100% vốn Nhà nước, do Bộ Công Thương đại diện chủ sở hữu, có vốn điều lệ 38,7 tỷ đồng.","Chi 735 triệu đồng mua hổ nấu cao để sử dụng, biếu tặng
+Theo cáo trạng, Công ty BMC là doanh nghiệp 100% vốn Nhà nước, do Bộ Công Thương đại diện chủ sở hữu, có vốn điều lệ 38,7 tỷ đồng."
+98,19,merged_sentences,"Rút hơn 42 tỷ đồng chi tiêu cá nhân ngoài công tác phí
+Theo cáo trạng, từ tháng 6/2000 đến tháng 8/2015, Công ty BMC đã thanh toán công tác phí cho từng lần Nguyễn Văn Ngọc đi công tác tại các tỉnh, thành phố như Hà Nội, Quảng Ninh, Nghệ An, Hà Tĩnh, Cần Thơ...
+Các khoản chi gồm tiền vé máy bay, chi phí đi lại, tiền phòng nghỉ, chi phí tiếp khách đều có chứng từ thanh quyết toán theo quy định.","Rút hơn 42 tỷ đồng chi tiêu cá nhân ngoài công tác phí
+Theo cáo trạng, từ tháng 6/2000 đến tháng 8/2015, Công ty BMC đã thanh toán công tác phí cho từng lần Nguyễn Văn Ngọc đi công tác tại các tỉnh, thành phố như Hà Nội, Quảng Ninh, Nghệ An, Hà Tĩnh, Cần Thơ...
+Các khoản chi gồm tiền vé máy bay, chi phí đi lại, tiền phòng nghỉ, chi phí tiếp khách đều có chứng từ thanh quyết toán theo quy định."
+102,6,merged_sentences,"Cận cảnh pha lập công giúp Luiz Guilherme giành giải thưởng Bàn thắng đẹp nhất V-League tháng 11
+Chưa dừng lại ở đó, giá trị của tiền đạo người Brazil không chỉ nằm ở một khoảnh khắc xuất thần.","Cận cảnh pha lập công giúp Luiz Guilherme giành giải thưởng Bàn thắng đẹp nhất V-League tháng 11
+Chưa dừng lại ở đó, giá trị của tiền đạo người Brazil không chỉ nằm ở một khoảnh khắc xuất thần."
+104,17,merged_sentences,"Trong đó, bị can Nguyễn Hòa Bình được chia hơn 8,4 tỷ đồng; Đào Minh Phú được chia hơn 2 tỷ đồng…
+Sau khi đăng thông báo trên phương tiện thông tin đại chúng để tìm, xác định người bị hại của vụ án, đến nay cơ quan điều tra mới tiếp nhận đơn của 46 nhà đầu tư với tổng số tiền thiệt hại trình báo hơn 65 tỷ đồng.","Trong đó, bị can Nguyễn Hòa Bình được chia hơn 8,4 tỷ đồng; Đào Minh Phú được chia hơn 2 tỷ đồng…
+Sau khi đăng thông báo trên phương tiện thông tin đại chúng để tìm, xác định người bị hại của vụ án, đến nay cơ quan điều tra mới tiếp nhận đơn của 46 nhà đầu tư với tổng số tiền thiệt hại trình báo hơn 65 tỷ đồng."
+107,5,merged_sentences,"EVNSPC và các đại biểu khởi công 3 công trình lưới điện trung hạ thế phục vụ APEC 2027 tại đặc khu Phú Quốc, tỉnh An Giang
+Phát biểu tại buổi lễ, ông Nguyễn Phước Đức, Tổng giám đốc EVNSPC, nhấn mạnh bảo đảm cung cấp điện an toàn tuyệt đối phục vụ Hội nghị cấp cao APEC 2027 là nhiệm vụ chính trị đặc biệt quan trọng.","EVNSPC và các đại biểu khởi công 3 công trình lưới điện trung hạ thế phục vụ APEC 2027 tại đặc khu Phú Quốc, tỉnh An Giang
+Phát biểu tại buổi lễ, ông Nguyễn Phước Đức, Tổng giám đốc EVNSPC, nhấn mạnh bảo đảm cung cấp điện an toàn tuyệt đối phục vụ Hội nghị cấp cao APEC 2027 là nhiệm vụ chính trị đặc biệt quan trọng."
+107,12,merged_sentences,"Hạ tầng lưới điện đã và đang tiếp tục phủ khắp đảo ngọc Phú Quốc
+Trước đó, cuối tháng 8.2026, EVNSPC đã hoàn thành đóng điện, đưa vào vận hành 3 công trình lưới điện trọng điểm trên địa bàn đặc khu Phú Quốc, gồm: trạm biến áp 220 kV Phú Quốc, đường dây 110 kV Phú Quốc - Bắc Phú Quốc và đường dây 110 kV Phú Quốc - Nam Phú Quốc (tổng mức đầu tư gần 2.165 tỉ đồng).","Hạ tầng lưới điện đã và đang tiếp tục phủ khắp đảo ngọc Phú Quốc
+Trước đó, cuối tháng 8.2026, EVNSPC đã hoàn thành đóng điện, đưa vào vận hành 3 công trình lưới điện trọng điểm trên địa bàn đặc khu Phú Quốc, gồm: trạm biến áp 220 kV Phú Quốc, đường dây 110 kV Phú Quốc - Bắc Phú Quốc và đường dây 110 kV Phú Quốc - Nam Phú Quốc (tổng mức đầu tư gần 2.165 tỉ đồng)."
+108,1,merged_sentences,"Đo nhịp tim chỉ với 6 giây quét khuôn mặt
+Tại Hội thảo Quốc tế về Đổi mới sáng tạo mở (OIC 2026), sự kiện mở màn Tuần lễ Khoa học Công nghệ VinFuture 2026 ngày 2/12, ông Nhữ Huy Hoàng, nhà sáng lập kiêm Tổng Giám đốc Nouslogic Telehealth (Mỹ), đã giới thiệu những ứng dụng của trí tuệ nhân tạo (AI) và Internet vạn vật (IoT) trong chăm sóc sức khỏe tại nhà.","Đo nhịp tim chỉ với 6 giây quét khuôn mặt
+Tại Hội thảo Quốc tế về Đổi mới sáng tạo mở (OIC 2026), sự kiện mở màn Tuần lễ Khoa học Công nghệ VinFuture 2026 ngày 2/12, ông Nhữ Huy Hoàng, nhà sáng lập kiêm Tổng Giám đốc Nouslogic Telehealth (Mỹ), đã giới thiệu những ứng dụng của trí tuệ nhân tạo (AI) và Internet vạn vật (IoT) trong chăm sóc sức khỏe tại nhà."
+108,13,merged_sentences,"Theo dõi tim mạch 24/7, tìm nguyên nhân khiến sức khỏe bất thường
+Không chỉ ghi nhận các chỉ số tại từng thời điểm, AI còn được ứng dụng để phân tích dữ liệu sức khỏe liên tục, hỗ trợ nhân viên y tế phát hiện những bất thường trong quá trình theo dõi bệnh nhân.","Theo dõi tim mạch 24/7, tìm nguyên nhân khiến sức khỏe bất thường
+Không chỉ ghi nhận các chỉ số tại từng thời điểm, AI còn được ứng dụng để phân tích dữ liệu sức khỏe liên tục, hỗ trợ nhân viên y tế phát hiện những bất thường trong quá trình theo dõi bệnh nhân."
+108,25,merged_sentences,"Sàng lọc dấu hiệu bệnh tật từ một bức ảnh võng mạc
+Bên cạnh theo dõi và quản lý bệnh mạn tính, AI đang mở ra hướng tiếp cận mới trong sàng lọc bệnh thông qua hình ảnh võng mạc.","Sàng lọc dấu hiệu bệnh tật từ một bức ảnh võng mạc
+Bên cạnh theo dõi và quản lý bệnh mạn tính, AI đang mở ra hướng tiếp cận mới trong sàng lọc bệnh thông qua hình ảnh võng mạc."
+108,40,merged_sentences,"Tuần lễ Khoa học Công nghệ VinFuture 2026
+Diễn ra từ ngày 02/12 đến 08/12 tại Hà Nội, Tuần lễ Khoa học Công nghệ VinFuture 2026 bao gồm 8 hoạt động chính:
+- Hội thảo Quốc tế thường niên lần thứ ba về Đổi mới Sáng tạo Mở (ngày 02, 03/12)
+- Triển lãm nghệ thuật VinFuture (khai mạc ngày 02/12)
+- Lễ trao giải VinFuture (ngày 04/12)
+- Giao lưu cùng Chủ nhân Giải thưởng VinFuture 2026 (ngày 05/12)
+- Diễn đàn Lãnh đạo về Đổi mới giáo dục đại học 2026 (ngày 05/12)
+- Diễn thuyết truyền cảm hứng (ngày 07/12)
+- Tọa đàm Khoa học vì Cuộc sống (ngày 08/12)
+- Chuỗi Đối thoại Khám phá Tương lai VinFuture tại 12 viện nghiên cứu, trường đại học
+Với chủ đề “Khoa học khai mở - Kiến tạo phồn vinh”, Tuần lễ quy tụ các nhà khoa học, chuyên gia và lãnh đạo doanh nghiệp công nghệ hàng đầu thế giới cùng trao đổi về những vấn đề có ý nghĩa then chốt đối với tương lai nhân loại.","Tuần lễ Khoa học Công nghệ VinFuture 2026
+Diễn ra từ ngày 02/12 đến 08/12 tại Hà Nội, Tuần lễ Khoa học Công nghệ VinFuture 2026 bao gồm 8 hoạt động chính:
+- Hội thảo Quốc tế thường niên lần thứ ba về Đổi mới Sáng tạo Mở (ngày 02, 03/12)
+- Triển lãm nghệ thuật VinFuture (khai mạc ngày 02/12)
+- Lễ trao giải VinFuture (ngày 04/12)
+- Giao lưu cùng Chủ nhân Giải thưởng VinFuture 2026 (ngày 05/12)
+- Diễn đàn Lãnh đạo về Đổi mới giáo dục đại học 2026 (ngày 05/12)
+- Diễn thuyết truyền cảm hứng (ngày 07/12)
+- Tọa đàm Khoa học vì Cuộc sống (ngày 08/12)
+- Chuỗi Đối thoại Khám phá Tương lai VinFuture tại 12 viện nghiên cứu, trường đại học
+Với chủ đề “Khoa học khai mở - Kiến tạo phồn vinh”, Tuần lễ quy tụ các nhà khoa học, chuyên gia và lãnh đạo doanh nghiệp công nghệ hàng đầu thế giới cùng trao đổi về những vấn đề có ý nghĩa then chốt đối với tương lai nhân loại."
+111,1,merged_sentences,"Theo Variety , Dune 3 vừa có buổi công chiếu đầu tiên dành cho báo chí và giới phê bình tại nhà hát TCL Chinese Theatre ở Los Angeles, Mỹ, tối 2-12
+Ngay sau buổi chiếu phim, trên mạng xã hội xuất hiện nhiều bài đánh giá tích cực.","Theo Variety , Dune 3 vừa có buổi công chiếu đầu tiên dành cho báo chí và giới phê bình tại nhà hát TCL Chinese Theatre ở Los Angeles, Mỹ, tối 2-12
+Ngay sau buổi chiếu phim, trên mạng xã hội xuất hiện nhiều bài đánh giá tích cực."
+112,3,merged_sentences,"Tàu ở khu vực eo biển Hormuz ngày 30.11
+Hãng IRNA (Iran) cũng dẫn cảnh báo của ông Abdollahi: “Sẽ không cần phải đóng cửa eo biển Hormuz, bởi sẽ chẳng còn gì để vận chuyển qua đó nữa"".","Tàu ở khu vực eo biển Hormuz ngày 30.11
+Hãng IRNA (Iran) cũng dẫn cảnh báo của ông Abdollahi: “Sẽ không cần phải đóng cửa eo biển Hormuz, bởi sẽ chẳng còn gì để vận chuyển qua đó nữa""."
+112,6,merged_sentences,"Phòng không Mỹ tại Kuwait không phát hiện UAV Iran khiến 6 binh sĩ thiệt mạng
+Thời gian qua, các nước trung gian khu vực đã tăng cường nỗ lực ngoại giao nhằm kiềm chế xung đột Trung Đông.","Phòng không Mỹ tại Kuwait không phát hiện UAV Iran khiến 6 binh sĩ thiệt mạng
+Thời gian qua, các nước trung gian khu vực đã tăng cường nỗ lực ngoại giao nhằm kiềm chế xung đột Trung Đông."
+113,14,merged_sentences,"Phương án trung chuyển miễn phí giải quyết điểm nghẽn logistic
+Liên quan đến phương án chuyển hoạt động khai thác về ga tạm Phú Xuyên, Tập đoàn Đường sắt Quốc gia Việt Nam cho rằng cần nghiên cứu, đánh giá kỹ lưỡng.","Phương án trung chuyển miễn phí giải quyết điểm nghẽn logistic
+Liên quan đến phương án chuyển hoạt động khai thác về ga tạm Phú Xuyên, Tập đoàn Đường sắt Quốc gia Việt Nam cho rằng cần nghiên cứu, đánh giá kỹ lưỡng."
+114,16,merged_sentences,"Video: SBS
+Cơ quan an toàn dược phẩm Hàn Quốc cho hay họ đang chặn các tin rao bán trái phép thuốc giảm cân được kê đơn ở nước ngoài trên các sàn giao dịch đồ cũ trực tuyến trong nước, đồng thời điều tra những trường hợp được báo cáo.","Video: SBS
+Cơ quan an toàn dược phẩm Hàn Quốc cho hay họ đang chặn các tin rao bán trái phép thuốc giảm cân được kê đơn ở nước ngoài trên các sàn giao dịch đồ cũ trực tuyến trong nước, đồng thời điều tra những trường hợp được báo cáo."
+116,1,merged_sentences,"Chương trình “I Know Gender” góp phần trang bị kiến thức, nâng cao nhận thức về giới cho đội ngũ cán bộ, người lao động
+Trong ngành hàng không, nơi người lao động đảm nhiệm nhiều vị trí với yêu cầu cao về chuyên môn, kỷ luật và khả năng phối hợp, xây dựng môi trường làm việc bình đẳng là một trong những yếu tố quan trọng để phát huy chất lượng nguồn nhân lực.","Chương trình “I Know Gender” góp phần trang bị kiến thức, nâng cao nhận thức về giới cho đội ngũ cán bộ, người lao động
+Trong ngành hàng không, nơi người lao động đảm nhiệm nhiều vị trí với yêu cầu cao về chuyên môn, kỷ luật và khả năng phối hợp, xây dựng môi trường làm việc bình đẳng là một trong những yếu tố quan trọng để phát huy chất lượng nguồn nhân lực."
+116,7,merged_sentences,"Vietnam Airlines phối hợp với UN Women triển khai nhiều hoạt động thúc đẩy bình đẳng giới, hướng tới xây dựng môi trường làm việc công bằng
+Hình thức học trực tuyến cho phép người lao động chủ động sắp xếp thời gian, phù hợp với đặc thù hoạt động của ngành hàng không, nơi nhiều bộ phận làm việc theo ca, kíp và phân bố tại nhiều địa bàn trong nước, quốc tế.","Vietnam Airlines phối hợp với UN Women triển khai nhiều hoạt động thúc đẩy bình đẳng giới, hướng tới xây dựng môi trường làm việc công bằng
+Hình thức học trực tuyến cho phép người lao động chủ động sắp xếp thời gian, phù hợp với đặc thù hoạt động của ngành hàng không, nơi nhiều bộ phận làm việc theo ca, kíp và phân bố tại nhiều địa bàn trong nước, quốc tế."
+116,11,merged_sentences,"Vietnam Airlines được trao giải Nhất hạng mục “Bình đẳng giới tại nơi làm việc” tại Giải thưởng Thực hiện Nguyên tắc Trao quyền cho Phụ nữ (WEPs Awards) Việt Nam 2026
+Đối với đội ngũ quản lý, hiểu biết đầy đủ về bình đẳng giới cũng là cơ sở để hạn chế ảnh hưởng của những định kiến trong quá trình ra quyết định, sử dụng nhân sự và phát triển đội ngũ kế cận.","Vietnam Airlines được trao giải Nhất hạng mục “Bình đẳng giới tại nơi làm việc” tại Giải thưởng Thực hiện Nguyên tắc Trao quyền cho Phụ nữ (WEPs Awards) Việt Nam 2026
+Đối với đội ngũ quản lý, hiểu biết đầy đủ về bình đẳng giới cũng là cơ sở để hạn chế ảnh hưởng của những định kiến trong quá trình ra quyết định, sử dụng nhân sự và phát triển đội ngũ kế cận."
+116,15,merged_sentences,"Nhân viên mặt đất Vietnam Airlines trao tặng quà cho hành khách trong khuôn khổ chiến dịch “Chuyến bay màu hồng”, lan tỏa thông điệp bình đẳng giới và chung tay thúc đẩy quyền của phụ nữ
+Đây là lần thứ hai hãng được vinh danh tại giải thưởng này, sau giải nhất hạng mục ""Bình đẳng giới thông qua tham gia cộng đồng và quan hệ đối tác"" năm 2024.","Nhân viên mặt đất Vietnam Airlines trao tặng quà cho hành khách trong khuôn khổ chiến dịch “Chuyến bay màu hồng”, lan tỏa thông điệp bình đẳng giới và chung tay thúc đẩy quyền của phụ nữ
+Đây là lần thứ hai hãng được vinh danh tại giải thưởng này, sau giải nhất hạng mục ""Bình đẳng giới thông qua tham gia cộng đồng và quan hệ đối tác"" năm 2024."
+116,23,merged_sentences,"Những món quà và hoạt động phục vụ mang màu sắc đặc trưng của chiến dịch góp phần tạo dấu ấn truyền thông về bình đẳng giới trên các chuyến bay Vietnam Airlines
+Hãng cũng chú trọng các chính sách phúc lợi, chăm sóc sức khỏe và hỗ trợ người lao động cân bằng giữa công việc với cuộc sống gia đình.","Những món quà và hoạt động phục vụ mang màu sắc đặc trưng của chiến dịch góp phần tạo dấu ấn truyền thông về bình đẳng giới trên các chuyến bay Vietnam Airlines
+Hãng cũng chú trọng các chính sách phúc lợi, chăm sóc sức khỏe và hỗ trợ người lao động cân bằng giữa công việc với cuộc sống gia đình."
+116,29,merged_sentences,"Lao động nữ Vietnam Airlines đảm nhiệm nhiều vị trí chuyên môn, trong đó có những công việc đòi hỏi trình độ và kỹ năng cao
+Từ những hoạt động hướng tới cộng đồng, các chính sách nhân sự đến chương trình đào tạo dành cho toàn thể người lao động, Vietnam Airlines đang từng bước đưa bình đẳng giới trở thành một nội dung xuyên suốt trong quản trị doanh nghiệp.","Lao động nữ Vietnam Airlines đảm nhiệm nhiều vị trí chuyên môn, trong đó có những công việc đòi hỏi trình độ và kỹ năng cao
+Từ những hoạt động hướng tới cộng đồng, các chính sách nhân sự đến chương trình đào tạo dành cho toàn thể người lao động, Vietnam Airlines đang từng bước đưa bình đẳng giới trở thành một nội dung xuyên suốt trong quản trị doanh nghiệp."
+121,3,merged_sentences,"PGS-TS Đào Đăng Phượng phát biểu tại hội thảo
+Ông Đào Đăng Phượng cũng dẫn đánh giá của Bộ GD-ĐT về số lượng giáo viên âm nhạc, mỹ thuật ở cấp THCS có trình độ đại học trở lên vẫn chưa đủ để bố trí giảng dạy tại các cơ sở giáo dục phổ thông.","PGS-TS Đào Đăng Phượng phát biểu tại hội thảo
+Ông Đào Đăng Phượng cũng dẫn đánh giá của Bộ GD-ĐT về số lượng giáo viên âm nhạc, mỹ thuật ở cấp THCS có trình độ đại học trở lên vẫn chưa đủ để bố trí giảng dạy tại các cơ sở giáo dục phổ thông."
+122,20,merged_sentences,"Tôn Vũ Thần cũng tham gia đầu tư và đóng vai trò cố vấn vào nhiều dự án phát triển trí tuệ nhân tạo…
+Khối tài sản khổng lồ giúp Tôn Vũ Thần có thể thoải mái sống vì đam mê.","Tôn Vũ Thần cũng tham gia đầu tư và đóng vai trò cố vấn vào nhiều dự án phát triển trí tuệ nhân tạo…
+Khối tài sản khổng lồ giúp Tôn Vũ Thần có thể thoải mái sống vì đam mê."
+123,20,merged_sentences,"Riêng khu vực Bắc Bộ và Bắc Trung Bộ, mức nhiệt được dự báo cao hơn từ 2-3 độ C.
+Đáng chú ý, xu thế nhiệt độ cao bất thường này tương tự những gì từng xảy ra trong tháng 12/2025 và tháng 12/2016.","Riêng khu vực Bắc Bộ và Bắc Trung Bộ, mức nhiệt được dự báo cao hơn từ 2-3 độ C.
+Đáng chú ý, xu thế nhiệt độ cao bất thường này tương tự những gì từng xảy ra trong tháng 12/2025 và tháng 12/2016."
+124,11,merged_sentences,"Video: Xuân Minh
+Video ghi lại vụ việc cho thấy người đàn ông liên tục dùng gậy đánh anh Bình, khiến nạn nhân ngã gục giữa đường.","Video: Xuân Minh
+Video ghi lại vụ việc cho thấy người đàn ông liên tục dùng gậy đánh anh Bình, khiến nạn nhân ngã gục giữa đường."
+126,7,merged_sentences,"Sau các ca tử vong do não mô cầu ở xã Sông Đốc, đoàn công tác của Viện Pasteur TP.HCM làm việc với Sở Y tế Cà Mau
+Sau 8 giờ điều trị, bệnh nhân tỉnh, hơi đừ, trả lời đúng nhưng chậm, vẫn đau đầu và có dấu hiệu gượng cổ nhẹ.","Sau các ca tử vong do não mô cầu ở xã Sông Đốc, đoàn công tác của Viện Pasteur TP.HCM làm việc với Sở Y tế Cà Mau
+Sau 8 giờ điều trị, bệnh nhân tỉnh, hơi đừ, trả lời đúng nhưng chậm, vẫn đau đầu và có dấu hiệu gượng cổ nhẹ."
+130,1,merged_sentences,"Chăm sóc sức khỏe tim mạch từ dinh dưỡng mỗi ngày
+Theo các chuyên gia về dinh dưỡng, sức khỏe tim mạch được vun đắp từ nhiều yếu tố.","Chăm sóc sức khỏe tim mạch từ dinh dưỡng mỗi ngày
+Theo các chuyên gia về dinh dưỡng, sức khỏe tim mạch được vun đắp từ nhiều yếu tố."
+130,12,merged_sentences,"Đưa nguồn dinh dưỡng từ đậu nành đến gần hơn với người tiêu dùng
+Với gần ba thập kỷ gắn bó với đậu nành, Vinasoy đã tập trung nghiên cứu nhằm nâng cao giá trị dinh dưỡng của loại hạt này, từng bước làm chủ công nghệ và phát triển đa dạng sản phẩm, đưa nguồn đạm thực vật đến gần hơn với bữa ăn hằng ngày của gia đình Việt.","Đưa nguồn dinh dưỡng từ đậu nành đến gần hơn với người tiêu dùng
+Với gần ba thập kỷ gắn bó với đậu nành, Vinasoy đã tập trung nghiên cứu nhằm nâng cao giá trị dinh dưỡng của loại hạt này, từng bước làm chủ công nghệ và phát triển đa dạng sản phẩm, đưa nguồn đạm thực vật đến gần hơn với bữa ăn hằng ngày của gia đình Việt."
+130,16,merged_sentences,"Chung tay mang cơ hội phẫu thuật tim đến trẻ em khó khăn
+Năm 2026 đánh dấu năm thứ hai liên tiếp Vinasoy đồng hành cùng Run For The Heart với vai trò Nhà tài trợ kim cương.","Chung tay mang cơ hội phẫu thuật tim đến trẻ em khó khăn
+Năm 2026 đánh dấu năm thứ hai liên tiếp Vinasoy đồng hành cùng Run For The Heart với vai trò Nhà tài trợ kim cương."
+130,24,merged_sentences,"com/vinasoycorp
+Quỹ Khuyến học Sữa đậu nành Việt Nam và Công ty Sữa đậu nành Việt Nam Vinasoy, phối hợp cùng Trung ương Hội Chữ thập đỏ Việt Nam, chính thức khởi động Chương trình “Sữa đậu nành học đường” năm học 2026-2027.","com/vinasoycorp
+Quỹ Khuyến học Sữa đậu nành Việt Nam và Công ty Sữa đậu nành Việt Nam Vinasoy, phối hợp cùng Trung ương Hội Chữ thập đỏ Việt Nam, chính thức khởi động Chương trình “Sữa đậu nành học đường” năm học 2026-2027."
+131,1,merged_sentences,"Nguyễn Thu Hằng công bố dự án âm nhạc mới vào tối 2.12, sau khi gây chú ý ở Ca sĩ mặt nạ
+Tối 2.12, ca sĩ Nguyễn Thu Hằng ra mắt MV Nét duyên Việt Nam đồng thời công bố dự án trở lại đường đua âm nhạc 2026.","Nguyễn Thu Hằng công bố dự án âm nhạc mới vào tối 2.12, sau khi gây chú ý ở Ca sĩ mặt nạ
+Tối 2.12, ca sĩ Nguyễn Thu Hằng ra mắt MV Nét duyên Việt Nam đồng thời công bố dự án trở lại đường đua âm nhạc 2026."
+131,4,merged_sentences,"Nữ ca sĩ trong MV Nét duyên Việt Nam
+MV mới nhất của Nguyễn Thu Hằng xoay quanh vẻ đẹp của phụ nữ Việt Nam trong lao động và đời sống.","Nữ ca sĩ trong MV Nét duyên Việt Nam
+MV mới nhất của Nguyễn Thu Hằng xoay quanh vẻ đẹp của phụ nữ Việt Nam trong lao động và đời sống."
+131,5,merged_sentences,"Sở hữu gam màu tươi trong cùng ánh sáng mềm mại, Nét duyên Việt Nam khéo léo đan cài hình ảnh các sản phẩm thủ công từ những làng nghề lâu đời như nón lá làng Chuông, vải lụa Hà Đông, gốm Bát Tràng... hòa quyện cùng khung cảnh thơ mộng tại những danh thắng ở Ninh Bình như đầm Vân Long - núi Mèo Cào, Cố Viên Lầu, chùa Tam Chúc...
+Chia sẻ về việc lựa chọn Nét duyên Việt Nam mở đầu cho dự án âm nhạc năm 2026, nữ ca sĩ cho biết cô muốn gửi gắm tinh thần và vẻ đẹp tự nhiên của người phụ nữ Việt được đúc kết từ chính những trải nghiệm và câu chuyện của bản thân.","Sở hữu gam màu tươi trong cùng ánh sáng mềm mại, Nét duyên Việt Nam khéo léo đan cài hình ảnh các sản phẩm thủ công từ những làng nghề lâu đời như nón lá làng Chuông, vải lụa Hà Đông, gốm Bát Tràng... hòa quyện cùng khung cảnh thơ mộng tại những danh thắng ở Ninh Bình như đầm Vân Long - núi Mèo Cào, Cố Viên Lầu, chùa Tam Chúc...
+Chia sẻ về việc lựa chọn Nét duyên Việt Nam mở đầu cho dự án âm nhạc năm 2026, nữ ca sĩ cho biết cô muốn gửi gắm tinh thần và vẻ đẹp tự nhiên của người phụ nữ Việt được đúc kết từ chính những trải nghiệm và câu chuyện của bản thân."
+131,7,merged_sentences,"MV sử dụng ngôn ngữ nghệ thuật bằng những bảng màu đa sắc kết hợp giữa chất liệu truyền thống với thiết kế đương đại
+Sản phẩm âm nhạc có sự xuất hiện của những ""bóng hồng"" có ý nghĩa trong cuộc sống của Nguyễn Thu Hằng, trong đó có NSND Thu Hiền - cô giáo của nữ ca sĩ
+Về sự trở lại với âm nhạc, Nguyễn Thu Hằng chia sẻ cô không thấy tiếc nuối khi ra sản phẩm chậm hơn so với nhiều đồng nghiệp cũng theo đuổi dòng nhạc dân gian đương đại bởi thời gian qua bản thân vẫn nỗ lực chăm chỉ để hoạt động nghệ thuật bên cạnh việc chăm sóc gia đình.","MV sử dụng ngôn ngữ nghệ thuật bằng những bảng màu đa sắc kết hợp giữa chất liệu truyền thống với thiết kế đương đại
+Sản phẩm âm nhạc có sự xuất hiện của những ""bóng hồng"" có ý nghĩa trong cuộc sống của Nguyễn Thu Hằng, trong đó có NSND Thu Hiền - cô giáo của nữ ca sĩ
+Về sự trở lại với âm nhạc, Nguyễn Thu Hằng chia sẻ cô không thấy tiếc nuối khi ra sản phẩm chậm hơn so với nhiều đồng nghiệp cũng theo đuổi dòng nhạc dân gian đương đại bởi thời gian qua bản thân vẫn nỗ lực chăm chỉ để hoạt động nghệ thuật bên cạnh việc chăm sóc gia đình."
+131,11,merged_sentences,"Sự trở lại lần này của Nguyễn Thu Hằng phản ánh rõ sự đầu tư nghiêm túc, dài hơi về thời gian lẫn tư duy nghề nghiệp
+Bên cạnh MV Nét duyên Việt Nam , Nguyễn Thu Hằng cũng tiết lộ phát hành album Son sắt vào ngày 17.12 tới.","Sự trở lại lần này của Nguyễn Thu Hằng phản ánh rõ sự đầu tư nghiêm túc, dài hơi về thời gian lẫn tư duy nghề nghiệp
+Bên cạnh MV Nét duyên Việt Nam , Nguyễn Thu Hằng cũng tiết lộ phát hành album Son sắt vào ngày 17.12 tới."
+131,16,merged_sentences,"Nguyễn Thu Hằng đẩy mạnh hoạt động âm nhạc sau gần 3 năm vắng bóng
+Nguyễn Thu Hằng sinh năm 1995, được khán giả biết đến khi giành quán quân dòng nhạc dân gian tại Sao Mai 2015.","Nguyễn Thu Hằng đẩy mạnh hoạt động âm nhạc sau gần 3 năm vắng bóng
+Nguyễn Thu Hằng sinh năm 1995, được khán giả biết đến khi giành quán quân dòng nhạc dân gian tại Sao Mai 2015."
+131,19,merged_sentences,"Cô từng tạo được dấu ấn riêng qua các sản phẩm âm nhạc: album đầu tay Trong , album nhạc cách mạng Hằng , album Phật giáo Hương đạo bên cạnh các MV như Nhà em ở lưng đồi, Mơ duyên …
+Gần 3 năm qua, Nguyễn Thu Hằng tạm rời showbiz để tập trung chăm sóc gia đình và công tác giảng dạy.","Cô từng tạo được dấu ấn riêng qua các sản phẩm âm nhạc: album đầu tay Trong , album nhạc cách mạng Hằng , album Phật giáo Hương đạo bên cạnh các MV như Nhà em ở lưng đồi, Mơ duyên …
+Gần 3 năm qua, Nguyễn Thu Hằng tạm rời showbiz để tập trung chăm sóc gia đình và công tác giảng dạy."
+132,1,merged_sentences,"""Kim chỉ nam"" cho giai đoạn tiếp theo của cuộc đời
+Khi quyết định đã đến lúc hoạch định chặng đường tiếp theo của cuộc đời, Laura Walker, cựu CEO lâu năm của Đài Phát thanh Công cộng New York, đã quay trở lại nơi từng gắn bó với mình trong quá khứ: Đại học Yale ở Mỹ, nơi bà lấy bằng quản trị kinh doanh cách đây gần 40 năm.","""Kim chỉ nam"" cho giai đoạn tiếp theo của cuộc đời
+Khi quyết định đã đến lúc hoạch định chặng đường tiếp theo của cuộc đời, Laura Walker, cựu CEO lâu năm của Đài Phát thanh Công cộng New York, đã quay trở lại nơi từng gắn bó với mình trong quá khứ: Đại học Yale ở Mỹ, nơi bà lấy bằng quản trị kinh doanh cách đây gần 40 năm."
+134,5,merged_sentences,"Chuyên gia gợi ý cách bảo dưỡng 9 bộ phận và chức năng cơ thể từ những việc nhỏ mỗi ngày:
+Chuyên gia Gao Minmin khuyên nên duy trì thói quen đi bộ mỗi ngày để bảo vệ tim mạch.","Chuyên gia gợi ý cách bảo dưỡng 9 bộ phận và chức năng cơ thể từ những việc nhỏ mỗi ngày:
+Chuyên gia Gao Minmin khuyên nên duy trì thói quen đi bộ mỗi ngày để bảo vệ tim mạch."
+134,13,merged_sentences,"Hệ thần kinh và sức khỏe tinh thần
+Chuyên gia Gao Minmin gợi ý bổ sung vitamin B12 và magie từ nghêu, trứng gà, hạt bí ngô để duy trì khả năng dẫn truyền tín hiệu thần kinh.","Hệ thần kinh và sức khỏe tinh thần
+Chuyên gia Gao Minmin gợi ý bổ sung vitamin B12 và magie từ nghêu, trứng gà, hạt bí ngô để duy trì khả năng dẫn truyền tín hiệu thần kinh."
+136,8,merged_sentences,"Nguyễn Xuân Son rạng rỡ trong ngày tái xuất ở CLB Nam Định
+Sự xúc động của Marcele cũng là điều dễ hiểu.","Nguyễn Xuân Son rạng rỡ trong ngày tái xuất ở CLB Nam Định
+Sự xúc động của Marcele cũng là điều dễ hiểu."
+139,12,merged_sentences,"Ghi nhận những người thầy không đòi hỏi đền đáp
+Vẫn nắm giữ hơn 182.000 cổ phiếu loại A của Berkshire sau đợt quyên góp tháng 11, Buffett ở tuổi 96 không coi thành công của mình là nỗ lực đơn độc.","Ghi nhận những người thầy không đòi hỏi đền đáp
+Vẫn nắm giữ hơn 182.000 cổ phiếu loại A của Berkshire sau đợt quyên góp tháng 11, Buffett ở tuổi 96 không coi thành công của mình là nỗ lực đơn độc."
+139,17,merged_sentences,"Nâng đỡ người khác trước khi họ có thể trả ơn
+Vế sau trong lời nhắn của Buffett khuyên mỗi người chủ động giúp đỡ xung quanh mà không tính toán được mất.","Nâng đỡ người khác trước khi họ có thể trả ơn
+Vế sau trong lời nhắn của Buffett khuyên mỗi người chủ động giúp đỡ xung quanh mà không tính toán được mất."
+139,21,merged_sentences,"Trao lại chìa khóa bằng niềm tin trọn vẹn
+Khác với nhiều lãnh đạo giữ chặt quyền quyết định đến cuối đời, Buffett dành 18 tháng cuối cùng để hoàn tất lộ trình chuyển giao.","Trao lại chìa khóa bằng niềm tin trọn vẹn
+Khác với nhiều lãnh đạo giữ chặt quyền quyết định đến cuối đời, Buffett dành 18 tháng cuối cùng để hoàn tất lộ trình chuyển giao."
+141,6,merged_sentences,"Ông Thân Nhơn lao vào đường ray cứu người trước mũi tàu
+Không kịp suy nghĩ nhiều, ông Nhơn lập tức điều khiển xe chạy chậm lại để người cháu ngồi phía sau giữ được thăng bằng, tránh bị ngã, rồi ông nhanh chóng bỏ xe, chạy bộ lao đến vị trí nạn nhân.","Ông Thân Nhơn lao vào đường ray cứu người trước mũi tàu
+Không kịp suy nghĩ nhiều, ông Nhơn lập tức điều khiển xe chạy chậm lại để người cháu ngồi phía sau giữ được thăng bằng, tránh bị ngã, rồi ông nhanh chóng bỏ xe, chạy bộ lao đến vị trí nạn nhân."
+141,13,merged_sentences,"Ông Thân Nhơn kể khoảnh khắc lao vào đường ray cứu người trước mũi tàu
+Người được ông Nhơn cứu là ông N.Đ.","Ông Thân Nhơn kể khoảnh khắc lao vào đường ray cứu người trước mũi tàu
+Người được ông Nhơn cứu là ông N.Đ."
+142,5,merged_sentences,"Những chương trình phải kiểm định định kỳ
+Theo quy định mới, ngoài các chương trình thuộc ngành đào tạo giáo viên, lĩnh vực sức khỏe và pháp luật, Thông tư 98 xác định 3 nhóm chương trình phải kiểm định định kỳ.","Những chương trình phải kiểm định định kỳ
+Theo quy định mới, ngoài các chương trình thuộc ngành đào tạo giáo viên, lĩnh vực sức khỏe và pháp luật, Thông tư 98 xác định 3 nhóm chương trình phải kiểm định định kỳ."
+142,18,merged_sentences,"Không kiểm định vẫn phải bảo đảm chất lượng bên trong
+Đối với chương trình không thuộc diện kiểm định định kỳ, cơ sở đào tạo vẫn phải thực hiện bảo đảm chất lượng bên trong, thường xuyên rà soát các điều kiện bảo đảm chất lượng, mức độ đạt chuẩn đầu ra, kết quả đào tạo và ý kiến phản hồi của các bên liên quan để cải tiến chương trình.","Không kiểm định vẫn phải bảo đảm chất lượng bên trong
+Đối với chương trình không thuộc diện kiểm định định kỳ, cơ sở đào tạo vẫn phải thực hiện bảo đảm chất lượng bên trong, thường xuyên rà soát các điều kiện bảo đảm chất lượng, mức độ đạt chuẩn đầu ra, kết quả đào tạo và ý kiến phản hồi của các bên liên quan để cải tiến chương trình."
+146,2,merged_sentences,"Vương tử Harry cùng vợ là bà Meghan tại một sự kiện ở Bỉ vào ngày 10.11
+Kể từ khi trở về Anh, gia đình họ đã giữ kín thông tin về nơi ở và trường học của các con, thậm chí phải chuyển trường cho các con vì những lo ngại về an ninh.","Vương tử Harry cùng vợ là bà Meghan tại một sự kiện ở Bỉ vào ngày 10.11
+Kể từ khi trở về Anh, gia đình họ đã giữ kín thông tin về nơi ở và trường học của các con, thậm chí phải chuyển trường cho các con vì những lo ngại về an ninh."
+146,9,merged_sentences,"Vương tử Harry kể lại giai đoạn trầm cảm khi rời hoàng gia
+Chế độ bảo vệ của cảnh sát dành cho Vương tử Harry đã bị hủy bỏ sau khi ông rút khỏi các nhiệm vụ hoàng gia.","Vương tử Harry kể lại giai đoạn trầm cảm khi rời hoàng gia
+Chế độ bảo vệ của cảnh sát dành cho Vương tử Harry đã bị hủy bỏ sau khi ông rút khỏi các nhiệm vụ hoàng gia."
+147,22,merged_sentences,"Hơn 10,5 triệu người TPHCM đã được khám sức khỏe
+Tính đến hết ngày 30/11, TPHCM đã có hơn 10,5 triệu người được khám sức khỏe, đạt 81,9% dân số.","Hơn 10,5 triệu người TPHCM đã được khám sức khỏe
+Tính đến hết ngày 30/11, TPHCM đã có hơn 10,5 triệu người được khám sức khỏe, đạt 81,9% dân số."
+151,3,merged_sentences,"Hơn 62.500 doanh nghiệp hoàn tất giải thể trong 11 tháng
+Cộng dồn 11 tháng, cả nước có hơn 172.700 doanh nghiệp thành lập mới, tổng vốn đăng ký hơn 2,34 triệu tỉ đồng, tổng lao động đăng ký hơn 854.500 người.","Hơn 62.500 doanh nghiệp hoàn tất giải thể trong 11 tháng
+Cộng dồn 11 tháng, cả nước có hơn 172.700 doanh nghiệp thành lập mới, tổng vốn đăng ký hơn 2,34 triệu tỉ đồng, tổng lao động đăng ký hơn 854.500 người."
+151,11,merged_sentences,"Bất động sản chiếm khoảng 29,4% tổng vốn đăng ký của doanh nghiệp thành lập mới trong 11 tháng
+Ở chiều rút lui, 11 tháng có hơn 93.200 doanh nghiệp tạm ngừng kinh doanh có thời hạn, giảm 15,3%; hơn 39.200 doanh nghiệp ngừng hoạt động chờ làm thủ tục giải thể, giảm 39,2%.","Bất động sản chiếm khoảng 29,4% tổng vốn đăng ký của doanh nghiệp thành lập mới trong 11 tháng
+Ở chiều rút lui, 11 tháng có hơn 93.200 doanh nghiệp tạm ngừng kinh doanh có thời hạn, giảm 15,3%; hơn 39.200 doanh nghiệp ngừng hoạt động chờ làm thủ tục giải thể, giảm 39,2%."
+151,19,merged_sentences,"Doanh nghiệp giải thể trong 11 tháng năm 2026 gấp hơn 2 lần cùng kỳ
+Riêng tháng 11, có 6.268 doanh nghiệp hoàn tất giải thể, tăng 55,8% so với cùng kỳ.","Doanh nghiệp giải thể trong 11 tháng năm 2026 gấp hơn 2 lần cùng kỳ
+Riêng tháng 11, có 6.268 doanh nghiệp hoàn tất giải thể, tăng 55,8% so với cùng kỳ."
+152,5,merged_sentences,"Yêu ngay từ quảng cáo cà phê trên truyền hình
+Chuyện tình của Michael Caine và Shakira Baksh bắt đầu vào năm 1971.","Yêu ngay từ quảng cáo cà phê trên truyền hình
+Chuyện tình của Michael Caine và Shakira Baksh bắt đầu vào năm 1971."
+152,35,merged_sentences,"Người vợ dịu dàng và xinh đẹp của tài tử Michael Caine
+Shakira Caine, tên khai sinh Shakira Baksh, sinh ra tại Guyana trong một gia đình có nguồn gốc Ấn Độ.","Người vợ dịu dàng và xinh đẹp của tài tử Michael Caine
+Shakira Caine, tên khai sinh Shakira Baksh, sinh ra tại Guyana trong một gia đình có nguồn gốc Ấn Độ."
+152,58,merged_sentences,"Người vợ giúp tài tử vượt qua giai đoạn sa ngã
+Đằng sau hình ảnh một tài tử lịch lãm, thành công và giàu có, Michael Caine từng trải qua giai đoạn sống thiếu kiểm soát.","Người vợ giúp tài tử vượt qua giai đoạn sa ngã
+Đằng sau hình ảnh một tài tử lịch lãm, thành công và giàu có, Michael Caine từng trải qua giai đoạn sống thiếu kiểm soát."
+152,79,merged_sentences,"Hạnh phúc bên vợ, con và các cháu đến cuối đời
+Michael Caine và Shakira có một con gái chung là Natasha.","Hạnh phúc bên vợ, con và các cháu đến cuối đời
+Michael Caine và Shakira có một con gái chung là Natasha."
+154,4,merged_sentences,"Video: Sony Pictures Vietnam
+Theo Variety hôm 2/12, Chủ tịch Hội đồng Phê bình Điện ảnh Quốc gia Mỹ (NBR) Annie Schulhof nhận xét tác phẩm kết hợp quy mô hoành tráng với câu chuyện gần gũi, giàu cảm xúc về mối quan hệ giữa nhân vật thầy giáo dạy vật lý Ryland Grace (Ryan Gosling thủ vai) và một sinh vật ngoài hành tinh.","Video: Sony Pictures Vietnam
+Theo Variety hôm 2/12, Chủ tịch Hội đồng Phê bình Điện ảnh Quốc gia Mỹ (NBR) Annie Schulhof nhận xét tác phẩm kết hợp quy mô hoành tráng với câu chuyện gần gũi, giàu cảm xúc về mối quan hệ giữa nhân vật thầy giáo dạy vật lý Ryland Grace (Ryan Gosling thủ vai) và một sinh vật ngoài hành tinh."
+157,1,merged_sentences,"Man Utd thua Newcastle, nguy cơ xuống hạng hiện hữu
+Chiến lược gia người Argentina đã chứng kiến đội bóng của mình thua Newcastle với tỷ số 1-2 tại sân St James Park ở vòng 13 Premier League diễn ra sáng 3/12 (giờ Việt Nam).","Man Utd thua Newcastle, nguy cơ xuống hạng hiện hữu
+Chiến lược gia người Argentina đã chứng kiến đội bóng của mình thua Newcastle với tỷ số 1-2 tại sân St James Park ở vòng 13 Premier League diễn ra sáng 3/12 (giờ Việt Nam)."
