@@ -1,0 +1,25 @@
+{
+  "seed": 42,
+  "ratios": {
+    "train": 0.8,
+    "valid": 0.1,
+    "test": 0.1
+  },
+  "documents": {
+    "train": 128,
+    "valid": 16,
+    "test": 16
+  },
+  "sentences": {
+    "train": 3078,
+    "valid": 358,
+    "test": 364
+  },
+  "tokens": {
+    "train": 90940,
+    "valid": 10443,
+    "test": 11203
+  },
+  "corpus_file": "data\\processed\\corpus_w2v.txt",
+  "split_manifest": "data\\splits\\document_splits.csv"
+}

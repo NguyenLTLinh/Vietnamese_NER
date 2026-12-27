@@ -1,0 +1,26 @@
+{
+  "corpus_file": "data\\processed\\corpus_w2v.txt",
+  "model_file": "models\\word2vec.model",
+  "vectors_file": "models\\word2vec.kv",
+  "corpus_sha256": "dacb5d3a778e70d70e148cdaaccae20bc08ef3af37196a3c802a6bb5d54a7412",
+  "training": {
+    "vector_size": 100,
+    "window": 5,
+    "min_count": 2,
+    "sg": 1,
+    "sg_name": "skip-gram",
+    "epochs": 20,
+    "seed": 42,
+    "workers": 1
+  },
+  "sentences": 3078,
+  "tokens": 90940,
+  "vocabulary_size": 4276,
+  "embedding_dimensions": 100,
+  "gensim_version": "4.4.0",
+  "python_version": "3.12.13",
+  "reload_check": {
+    "word": "và",
+    "vector_retrieved": true
+  }
+}

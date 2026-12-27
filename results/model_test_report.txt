@@ -1,0 +1,26 @@
+BÁO CÁO KIỂM THỬ MÔ HÌNH BiLSTM-CRF
+====================================
+
+Thời điểm chạy: 2026-12-27
+Lệnh: .venv/Scripts/python.exe tests/test_model.py -v
+Kết quả: PASS, 6/6 bài kiểm tra
+PyTorch: 2.16.0+cpu
+
+Artifact được nạp
+- models/vocab.json
+- models/label_mapping.json
+- models/embedding_matrix.npy, shape [4278, 100]
+
+Kiểm tra đã thực hiện
+1. Khởi tạo BiLSTM-CRF từ vocabulary, label mapping và embedding matrix.
+2. Embedding đầu ra [2, 5, 100].
+3. BiLSTM hai chiều đầu ra [2, 5, 32] với hidden_size=16 mỗi chiều.
+4. Linear và emissions đầu ra [2, 5, 7].
+5. Forward pass huấn luyện cho loss hữu hạn, không phải NaN hoặc Inf.
+6. Backpropagation tạo gradient hữu hạn cho các tham số có thể huấn luyện.
+7. Viterbi trả số nhãn đúng bằng độ dài từng câu và tuân thủ ràng buộc BIO.
+8. Vị trí padding không ảnh hưởng emissions của token thật và có emission bằng 0.
+9. Lưu state_dict và tải lại cho kết quả inference giống hệt trước khi lưu.
+
+Nhãn trong kiểm thử là nhãn BIO giả lập, chỉ dùng để kiểm tra tính toán.
+Các kết quả này xác nhận đường chạy kỹ thuật, không đo chất lượng NER trên dữ liệu gán nhãn.
