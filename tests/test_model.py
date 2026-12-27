@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.model import BiLSTMCRF
+from models.model import BiLSTMCRF
 
 
 EMBEDDING_PATH = ROOT / "models" / "embedding_matrix.npy"
