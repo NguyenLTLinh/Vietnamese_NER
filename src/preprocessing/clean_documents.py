@@ -5,23 +5,28 @@ import csv
 import re
 from pathlib import Path
 
+try:
+    from .text_utils import normalize_line, normalize_nfc
+except ImportError:
+    from text_utils import normalize_line, normalize_nfc
 
-PHOTO = re.compile(r'(?:Ảnh(?:\s+minh\s+họa)?|Nguồn\s+ảnh)\s*:', re.I)
+
+PHOTO = re.compile(r'(?:Ảnh(?:\s+minh\s+họa|\s+cắt\s+từ\s+clip)?|Nguồn(?:\s+ảnh)?|Video)\s*:', re.I)
+MEDIA_LINE = re.compile(r'^(?:Ảnh\s+cắt\s+từ\s+(?:clip|video)|Video\s*:.*)$', re.I)
 UI = re.compile(r'(?:Đọc tiếp|Xem thêm|Bình luận|Chia sẻ|Quảng cáo)', re.I)
-SPACES = str.maketrans({'\u00a0': ' ', '\u202f': ' ', '\u200b': '', '\ufeff': ''})
 
 
 def normalize(value):
-    return re.sub(r'[ \t]+', ' ', value.translate(SPACES)).strip()
+    return normalize_line(value)
 
 
 def clean_content(value):
     kept, removed = [], []
-    for number, line in enumerate(re.split(r'\r\n|\r|\n', value.translate(SPACES)), 1):
+    for number, line in enumerate(re.split(r'\r\n|\r|\n', normalize_nfc(value)), 1):
         line = normalize(line)
         if not line:
             continue
-        if PHOTO.search(line) or UI.fullmatch(line):
+        if PHOTO.search(line) or MEDIA_LINE.fullmatch(line) or UI.fullmatch(line):
             removed.append((number, line))
         else:
             kept.append(line)
@@ -72,8 +77,8 @@ def main():
              f'- ID giữ nguyên thứ tự: {original_ids == [r.get("id", "") for r in rows]}',
              f'- Dòng nhiễu đã bỏ: {len(removed)}', f'- ID có content rỗng: {empty}',
              f'- Số sai lệch word_count đáng chú ý: {len(mismatches)}', '',
-             '## Quy tắc', '- Chuẩn hóa khoảng trắng và bỏ dòng rỗng dư.',
-             '- Bỏ dòng có nhãn ảnh/nguồn ảnh hoặc dòng giao diện độc lập.',
+             '## Quy tắc', '- Chuẩn hóa Unicode NFC, chuẩn hóa khoảng trắng và bỏ dòng rỗng dư.',
+             '- Bỏ dòng chú thích ảnh/video/clip hoặc dòng giao diện độc lập.',
              '- Giữ word_count nguồn; đối chiếu với số từ phân cách bằng khoảng trắng.',
              '', '## Dòng đã loại']
     for doc_id, number, line in removed:

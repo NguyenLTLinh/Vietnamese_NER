@@ -1,5 +1,5 @@
+import argparse
 import json
-import os
 import sys
 from pathlib import Path
 
@@ -18,7 +18,7 @@ EPOCHS = 30
 BATCH_SIZE = 32
 LEARNING_RATE = 0.001
 HIDDEN_SIZE = 128
-DROPOUT = 0.3
+DROPOUT = 0.5
 PATIENCE = 5
 SEED = 42
 
@@ -44,13 +44,13 @@ class NERDataset(Dataset):
         }
 
 
-def load_split(data, name, shuffle=False):
+def load_split(data, name, batch_size=BATCH_SIZE, shuffle=False):
     dataset = NERDataset(
         data[name + "_input_ids"],
         data[name + "_label_ids"],
         data[name + "_mask"],
     )
-    return DataLoader(dataset, batch_size=BATCH_SIZE, shuffle=shuffle)
+    return DataLoader(dataset, batch_size=batch_size, shuffle=shuffle)
 
 
 def extract_entities(labels):
@@ -85,13 +85,16 @@ def evaluate(model, loader, id_to_label):
                 gold_all.append(gold)
                 pred_all.append(pred)
 
+    gold_entity_sets = [extract_entities(gold) for gold in gold_all]
+    pred_entity_sets = [extract_entities(pred) for pred in pred_all]
+
     stats = {}
     total_tp = total_fp = total_fn = 0
     for ent_type in ["PER", "ORG", "LOC"]:
         tp = fp = fn = 0
-        for gold, pred in zip(gold_all, pred_all):
-            gold_set = {e for e in extract_entities(gold) if e[0] == ent_type}
-            pred_set = {e for e in extract_entities(pred) if e[0] == ent_type}
+        for gold_entities, pred_entities in zip(gold_entity_sets, pred_entity_sets):
+            gold_set = {e for e in gold_entities if e[0] == ent_type}
+            pred_set = {e for e in pred_entities if e[0] == ent_type}
             tp += len(gold_set & pred_set)
             fp += len(pred_set - gold_set)
             fn += len(gold_set - pred_set)
@@ -122,8 +125,24 @@ def print_stats(title, stats):
 
 
 def main():
-    torch.manual_seed(SEED)
-    np.random.seed(SEED)
+    parser = argparse.ArgumentParser(description="Train and evaluate BiLSTM-CRF for Vietnamese NER.")
+    parser.add_argument("--epochs", type=int, default=EPOCHS)
+    parser.add_argument("--batch-size", type=int, default=BATCH_SIZE)
+    parser.add_argument("--lr", type=float, default=LEARNING_RATE)
+    parser.add_argument("--hidden-size", type=int, default=HIDDEN_SIZE)
+    parser.add_argument("--dropout", type=float, default=DROPOUT)
+    parser.add_argument("--patience", type=int, default=PATIENCE)
+    parser.add_argument("--seed", type=int, default=SEED)
+    parser.add_argument("--output-model", type=Path, default=ROOT / "models" / "best_model.pt")
+    parser.add_argument("--output-results", type=Path, default=ROOT / "results" / "train_results.json")
+    parser.add_argument("--eval-only", action="store_true",
+                        help="Only evaluate the saved checkpoint without retraining.")
+    args = parser.parse_args()
+
+    torch.manual_seed(args.seed)
+    np.random.seed(args.seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(args.seed)
     print("Thiet bi train:", DEVICE)
 
 
@@ -132,9 +151,9 @@ def main():
         label_to_id = json.load(f)
     id_to_label = {i: label for label, i in label_to_id.items()}
 
-    train_loader = load_split(data, "train", shuffle=True)
-    valid_loader = load_split(data, "valid")
-    test_loader = load_split(data, "test")
+    train_loader = load_split(data, "train", batch_size=args.batch_size, shuffle=True)
+    valid_loader = load_split(data, "valid", batch_size=args.batch_size)
+    test_loader = load_split(data, "test", batch_size=args.batch_size)
     for name in ("train", "valid", "test"):
         print(f"{name}: {data[name + '_input_ids'].shape[0]} cau, "
               f"do dai padding {data[name + '_input_ids'].shape[1]}")
@@ -143,16 +162,29 @@ def main():
     model = BiLSTMCRF(
         embedding_matrix=embedding_matrix,
         label_to_id=label_to_id,
-        hidden_dim=HIDDEN_SIZE,
-        dropout=DROPOUT,
+        hidden_size=args.hidden_size,
+        dropout=args.dropout,
     ).to(DEVICE)
-    optimizer = torch.optim.Adam(model.parameters(), lr=LEARNING_RATE)
 
+    best_path = args.output_model if args.output_model.is_absolute() else ROOT / args.output_model
+    results_path = args.output_results if args.output_results.is_absolute() else ROOT / args.output_results
+
+    if args.eval_only:
+        if not best_path.is_file():
+            raise FileNotFoundError(f"Khong tim thay checkpoint: {best_path}")
+        model.load_state_dict(torch.load(best_path, map_location=DEVICE, weights_only=True))
+        valid_stats = evaluate(model, valid_loader, id_to_label)
+        test_stats = evaluate(model, test_loader, id_to_label)
+        print_stats("Ket qua tren tap Valid:", valid_stats)
+        print_stats("Ket qua tren tap Test:", test_stats)
+        return
+
+    optimizer = torch.optim.Adam(model.parameters(), lr=args.lr)
 
     best_val_f1, best_epoch, wait = -1.0, -1, 0
     history = []
-    best_path = ROOT / "models" / "best_model.pt"
-    for epoch in range(1, EPOCHS + 1):
+    best_path.parent.mkdir(parents=True, exist_ok=True)
+    for epoch in range(1, args.epochs + 1):
         model.train()
         total_loss, n_batches = 0.0, 0
         for batch in train_loader:
@@ -180,23 +212,38 @@ def main():
             torch.save(model.state_dict(), best_path)
         else:
             wait += 1
-            if wait >= PATIENCE:
+            if wait >= args.patience:
                 print(f"Dung som o epoch {epoch}, tot nhat la epoch {best_epoch}.")
                 break
 
     print(f"Mo hinh tot nhat: epoch {best_epoch}, Valid F1 = {best_val_f1:.4f}")
 
 
-    model.load_state_dict(torch.load(best_path, map_location=DEVICE))
+    model.load_state_dict(torch.load(best_path, map_location=DEVICE, weights_only=True))
     test_stats = evaluate(model, test_loader, id_to_label)
     print_stats("Ket qua tren tap Test:", test_stats)
 
-    results = {"best_epoch": best_epoch, "best_valid_f1": best_val_f1,
-               "history": history, "test": test_stats}
-    os.makedirs(ROOT / "results", exist_ok=True)
-    with open(ROOT / "results" / "train_results.json", "w", encoding="utf-8") as f:
+    config = {
+        "lr": args.lr,
+        "hidden_size": args.hidden_size,
+        "dropout": args.dropout,
+        "batch_size": args.batch_size,
+        "epochs": args.epochs,
+        "patience": args.patience,
+        "seed": args.seed,
+        "device": DEVICE,
+    }
+    results = {
+        "config": config,
+        "best_epoch": best_epoch,
+        "best_valid_f1": best_val_f1,
+        "history": history,
+        "test": test_stats,
+    }
+    results_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(results_path, "w", encoding="utf-8") as f:
         json.dump(results, f, ensure_ascii=False, indent=2)
-    print("Da luu models/best_model.pt va results/train_results.json")
+    print(f"Da luu {best_path} va {results_path}")
 
 
 if __name__ == "__main__":

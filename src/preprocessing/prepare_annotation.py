@@ -1,4 +1,4 @@
-"""Create an annotation table with punctuation separated from words."""
+"""Create an annotation table using the shared NFC punctuation-aware tokenizer."""
 
 import argparse
 import csv
@@ -6,8 +6,12 @@ import json
 import os
 import sys
 import tempfile
-import unicodedata
 from pathlib import Path
+
+try:
+    from .text_utils import tokenize_text
+except ImportError:
+    from text_utils import tokenize_text
 
 
 def read_csv(path):
@@ -19,24 +23,8 @@ def read_csv(path):
 
 
 def split_punctuation(token):
-    """Separate Unicode punctuation, preserving underscores used in word segmentation."""
-    parts = []
-    word = []
-    for char in token:
-        if char != "_" and unicodedata.category(char).startswith("P"):
-            if word:
-                parts.append("".join(word))
-                word = []
-            parts.append(char)
-        elif char.isspace():
-            if word:
-                parts.append("".join(word))
-                word = []
-        else:
-            word.append(char)
-    if word:
-        parts.append("".join(word))
-    return parts
+    """Tokenize a string with the shared NFC, punctuation-aware tokenizer."""
+    return tokenize_text(token)
 
 
 def main():

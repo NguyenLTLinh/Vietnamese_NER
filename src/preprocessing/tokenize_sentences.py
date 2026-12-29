@@ -1,9 +1,14 @@
-"""Convert segmented sentences to whitespace-split token JSON."""
+"""Convert segmented sentences to NFC-normalized, punctuation-aware token JSON."""
 
 import argparse
 import csv
 import json
 from pathlib import Path
+
+try:
+    from .text_utils import tokenize_text
+except ImportError:
+    from text_utils import tokenize_text
 
 
 def main():
@@ -29,7 +34,7 @@ def main():
         writer = csv.DictWriter(target, fieldnames=["document_id", "sentence_id", "tokens"])
         writer.writeheader()
         for row in rows:
-            tokens = row["sentence"].split()
+            tokens = tokenize_text(row["sentence"])
             writer.writerow({
                 "document_id": row["document_id"],
                 "sentence_id": row["sentence_id"],

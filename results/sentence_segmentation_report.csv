@@ -4,5 +4,6 @@ sentence_count,PASS,total=3800
 sentence_id_continuous,PASS,PASS
 sentence_order,PASS,PASS
 content_preserved,PASS,PASS
-audited_boundaries_resolved,PASS,PASS
-validation,PASS,sentence segmentation validation
+audited_boundaries_resolved,PASS,"PASS (checked=189, remaining=0)"
+broken_url_fragments,FAIL,found=7
+validation,FAIL,sentence segmentation validation

@@ -127,9 +127,7 @@ class CRF(nn.Module):
             transitions = transitions.masked_fill(~self.allowed_transitions, negative_infinity)
         return starts, transitions, self.end_transitions
 
-    def sequence_score(self, emissions: Tensor, tags: Tensor, mask: Optional[Tensor] = None) -> Tensor:
-        """Return the score of each supplied path, shaped [batch]."""
-        mask, lengths, tags = self._validate_inputs(emissions, tags, mask)
+    def _sequence_score_validated(self, emissions: Tensor, tags: Tensor, mask: Tensor, lengths: Tensor) -> Tensor:
         start_scores, transition_scores, end_scores = self._effective_scores()
         batch_indices = torch.arange(emissions.shape[0], device=emissions.device)
         score = start_scores[tags[:, 0]] + emissions[batch_indices, 0, tags[:, 0]]
@@ -140,9 +138,7 @@ class CRF(nn.Module):
         last_tags = tags[batch_indices, lengths - 1]
         return score + end_scores[last_tags]
 
-    def log_partition(self, emissions: Tensor, mask: Optional[Tensor] = None) -> Tensor:
-        """Compute log-sum-exp of all valid path scores, shaped [batch]."""
-        mask, _, _ = self._validate_inputs(emissions, tags=None, mask=mask)
+    def _log_partition_validated(self, emissions: Tensor, mask: Tensor) -> Tensor:
         start_scores, transition_scores, end_scores = self._effective_scores()
         score = start_scores.unsqueeze(0) + emissions[:, 0]
 
@@ -152,6 +148,16 @@ class CRF(nn.Module):
             score = torch.where(mask[:, time].unsqueeze(1), next_score, score)
         return torch.logsumexp(score + end_scores.unsqueeze(0), dim=1)
 
+    def sequence_score(self, emissions: Tensor, tags: Tensor, mask: Optional[Tensor] = None) -> Tensor:
+        """Return the score of each supplied path, shaped [batch]."""
+        mask, lengths, tags = self._validate_inputs(emissions, tags, mask)
+        return self._sequence_score_validated(emissions, tags, mask, lengths)
+
+    def log_partition(self, emissions: Tensor, mask: Optional[Tensor] = None) -> Tensor:
+        """Compute log-sum-exp of all valid path scores, shaped [batch]."""
+        mask, _, _ = self._validate_inputs(emissions, tags=None, mask=mask)
+        return self._log_partition_validated(emissions, mask)
+
     def log_likelihood(
         self,
         emissions: Tensor,
@@ -160,8 +166,11 @@ class CRF(nn.Module):
         reduction: str = "none",
     ) -> Tensor:
         """Return sequence log-likelihood, optionally reduced over the batch."""
-        mask, _, tags = self._validate_inputs(emissions, tags, mask)
-        likelihood = self.sequence_score(emissions, tags, mask) - self.log_partition(emissions, mask)
+        mask, lengths, tags = self._validate_inputs(emissions, tags, mask)
+        likelihood = (
+            self._sequence_score_validated(emissions, tags, mask, lengths)
+            - self._log_partition_validated(emissions, mask)
+        )
         return self._reduce(likelihood, mask, reduction)
 
     def neg_log_likelihood(

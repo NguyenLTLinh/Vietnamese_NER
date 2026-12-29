@@ -24,6 +24,13 @@ def resolve(path):
     return path if path.is_absolute() else ROOT / path
 
 
+def display_path(path):
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return str(path)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--corpus", type=Path, default=Path("data/processed/corpus_w2v.txt"))
@@ -81,8 +88,8 @@ def main():
         "special_tokens": {PAD_TOKEN: token_to_id[PAD_TOKEN], UNK_TOKEN: token_to_id[UNK_TOKEN]},
         "corpus_types_mapped_to_UNK": len(missing_from_word2vec),
         "labels": LABEL_TO_ID,
-        "vocab_file": str(vocab_path.relative_to(ROOT)),
-        "label_file": str(labels_path.relative_to(ROOT)),
+        "vocab_file": display_path(vocab_path),
+        "label_file": display_path(labels_path),
     }, ensure_ascii=False, indent=2))
 
 

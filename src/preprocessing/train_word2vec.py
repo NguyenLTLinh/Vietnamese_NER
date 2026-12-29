@@ -7,7 +7,14 @@ import sys
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def display_path(path):
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return str(path)
 
 
 def read_corpus(path):
@@ -89,9 +96,9 @@ def main():
         raise RuntimeError("Saved Word2Vec files failed the reload and vector lookup check.")
 
     config = {
-        "corpus_file": str(corpus_path.relative_to(ROOT)),
-        "model_file": str(model_path.relative_to(ROOT)),
-        "vectors_file": str(vectors_path.relative_to(ROOT)),
+        "corpus_file": display_path(corpus_path),
+        "model_file": display_path(model_path),
+        "vectors_file": display_path(vectors_path),
         "corpus_sha256": hashlib.sha256(corpus_path.read_bytes()).hexdigest(),
         "training": {
             "vector_size": args.vector_size,

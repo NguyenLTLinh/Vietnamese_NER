@@ -13,6 +13,13 @@ def resolve(path):
     return path if path.is_absolute() else ROOT / path
 
 
+def display_path(path):
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return str(path)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--vocab", type=Path, default=Path("models/vocab.json"))
@@ -49,7 +56,7 @@ def main():
     output_path.parent.mkdir(parents=True, exist_ok=True)
     np.save(output_path, matrix, allow_pickle=False)
     print(json.dumps({
-        "matrix_file": str(output_path.relative_to(ROOT)),
+        "matrix_file": display_path(output_path),
         "shape": list(matrix.shape),
         "dtype": str(matrix.dtype),
         "pad_vector_is_zero": bool(np.all(matrix[vocab["<PAD>"]] == 0)),

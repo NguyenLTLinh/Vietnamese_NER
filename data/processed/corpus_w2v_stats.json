@@ -16,9 +16,9 @@
     "test": 364
   },
   "tokens": {
-    "train": 90940,
-    "valid": 10443,
-    "test": 11203
+    "train": 100695,
+    "valid": 11565,
+    "test": 12423
   },
   "corpus_file": "data\\processed\\corpus_w2v.txt",
   "split_manifest": "data\\splits\\document_splits.csv"

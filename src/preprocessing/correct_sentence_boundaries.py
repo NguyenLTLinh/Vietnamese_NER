@@ -192,6 +192,7 @@ def main():
         ):
             applied += 1
     split_known_quote_boundary(rows)
+    merge_initial_adjacency(rows)
 
     by_document = {}
     for row in rows:

@@ -1,47 +1,112 @@
-# Vietnamese NER - Word2Vec + BiLSTM-CRF
+# Vietnamese NER — Word2Vec + BiLSTM-CRF
 
-Repository xu ly du lieu tieng Viet va pipeline nhan dang thuc the theo nhan BIO. Lop mo hinh chinh gom pretrained embedding, BiLSTM hai chieu va linear-chain CRF.
+Hệ thống nhận dạng thực thể có tên tiếng Việt (Named Entity Recognition) cho 3 lớp thực thể: **`PER`** (người), **`ORG`** (tổ chức), **`LOC`** (địa điểm) theo lược đồ gán nhãn **BIO** (`O`, `B-PER`, `I-PER`, `B-ORG`, `I-ORG`, `B-LOC`, `I-LOC`), sử dụng **Word2Vec (Skip-gram)** kết hợp **BiLSTM hai chiều + Linear-chain CRF**.
 
-## Du lieu
+---
 
-- `data/processed/segmented_documents.csv`: cac cau da tach.
-- `data/annotation/ner_annotation_labeled.csv`: annotation token va nhan BIO.
-- `data/splits/document_splits.csv`: manifest train/valid/test theo `document_id`.
-- `models/vocab.json`, `models/label_mapping.json`, `models/embedding_matrix.npy`: vocabulary, nhan va embedding.
+## Cấu trúc dự án
 
-## Chuan bi du lieu NER (buoc 1-5)
-
-```powershell
-py -3 src\models\prepare_ner_data.py
+```text
+Vietnamese_NER-main/
+├── data/
+│   ├── raw/raw_documents.csv                  # 160 bài báo gốc
+│   ├── processed/                             # Dữ liệu làm sạch, tách câu, tách token, corpus W2V, NPZ
+│   ├── annotation/ner_annotation_labeled.csv  # 124.980 dòng token có nhãn BIO (3.773 câu)
+│   └── splits/document_splits.csv             # Chia train/valid/test theo document_id (128/16/16)
+├── models/
+│   ├── word2vec.model, word2vec.kv            # Word2Vec Skip-gram (100 chiều, min_count=2)
+│   ├── vocab.json                             # 3.202 token (<PAD>=0, <UNK>=1 + 3.200 từ NFC)
+│   ├── label_mapping.json                     # 7 nhãn BIO cố định (0..6)
+│   ├── embedding_matrix.npy                   # Ma trận embedding [3202, 100], float32
+│   └── best_model.pt                          # Checkpoint BiLSTM-CRF tốt nhất theo Valid F1
+├── src/
+│   ├── preprocessing/
+│   │   ├── text_utils.py                      # Chuẩn hóa Unicode NFC & tokenizer dùng chung
+│   │   ├── clean_documents.py                 # Làm sạch văn bản & lọc chú thích ảnh/video/UI
+│   │   ├── split_sentences.py                 # Tách câu tiếng Việt (Underthesea)
+│   │   ├── audit_sentence_boundaries.py       # Rà soát biên câu nghi lỗi
+│   │   ├── correct_sentence_boundaries.py     # Sửa biên câu đã kiểm toán
+│   │   ├── validate_segmentation.py           # Kiểm định tách câu, kiểm tra lỗi & mảnh URL
+│   │   ├── tokenize_sentences.py              # Tách token thống nhất (NFC + tách dấu câu)
+│   │   ├── prepare_annotation.py              # Xuất bảng gán nhãn CSV
+│   │   ├── prepare_w2v_corpus.py              # Chia split & xuất corpus Word2Vec (chỉ tập train)
+│   │   ├── train_word2vec.py                  # Huấn luyện Word2Vec
+│   │   └── evaluate_word2vec.py               # Đánh giá định tính Word2Vec
+│   ├── models/
+│   │   ├── build_vocab.py                     # Xây dựng vocab.json & label_mapping.json
+│   │   ├── build_embedding_matrix.py          # Tạo embedding_matrix.npy
+│   │   ├── prepare_ner_data.py                # Đóng gói ner_sequences.npz & thống kê OOV
+│   │   ├── crf.py                             # Linear-chain CRF có ràng buộc BIO & Viterbi
+│   │   ├── model.py                           # BiLSTMTagger & BiLSTMCRF
+│   │   ├── train.py                           # Huấn luyện / đánh giá (--eval-only)
+│   │   ├── compare_baselines.py               # Đối chứng BiLSTM (no CRF) vs BiLSTM-CRF
+│   │   └── error_analysis.py                  # Phân tích lỗi & ma trận nhầm lẫn BIO
+│   └── predict.py                             # Suy luận NER trên câu/file văn bản mới
+├── demo/run_demo.py                           # Demo nhanh với câu tin tức tiếng Việt
+├── report/summary_report.md                   # Báo cáo tổng kết kỹ thuật & thực nghiệm
+├── results/                                   # Log kết quả, báo cáo W2V, audit, ablation, phân tích lỗi
+├── tests/                                     # Unit test (prepare_ner_data, model, predict)
+└── requirements.txt
 ```
 
-Script:
+---
 
-1. doc va kiem tra annotation da giam nhan voi `segmented_documents.csv`;
-2. ap dung manifest split theo `document_id`;
-3. xay dung so ID tu vocabulary va label mapping hien co;
-4. chuyen token/nhan thanh mang so, padding ben phai va tao mask/length;
-5. kiem tra embedding matrix co cung vocabulary size.
-
-Ket qua mac dinh:
-
-- `data/processed/ner_sequences.npz`;
-- `data/processed/ner_sequences.json`.
-
-NPZ gom cac mang `train_input_ids`, `train_label_ids`, `train_mask`, `train_lengths` va tuong ung cho `valid`, `test`. Neu split manifest khong ton tai, dung `--create-splits`. Mac dinh cac sentence key annotation khong co trong segmented chi duoc canh bao; dung `--strict-segmented` de coi day la loi.
-
-Khi dung `.venv`, thay `py -3` bang `.venv\Scripts\python.exe`.
-
-## Vocabulary va embedding
+## Cài đặt
 
 ```powershell
-py -3 src\models\build_vocab.py
-py -3 src\models\build_embedding_matrix.py
+python -m pip install -r requirements.txt
 ```
 
-## Kiem thu
+*(Các phiên bản đã kiểm thử: Python 3.12, PyTorch 2.14.1+cu130, NumPy 2.5.3, Gensim 4.4.0, Underthesea 9.5.0.)*
 
+---
+
+## Hướng dẫn chạy
+
+### 1. Chạy toàn bộ unit test
 ```powershell
-py -3 tests\test_prepare_ner_data.py -v
-py -3 tests\test_model.py -v
+python tests\test_prepare_ner_data.py -v
+python tests\test_model.py -v
+python tests\test_predict.py -v
 ```
+
+### 2. Chạy demo & suy luận văn bản mới
+```powershell
+python demo\run_demo.py
+python src\predict.py --text "Ông Nguyễn Văn Ngọc làm việc với UBND TP.HCM tại Phú Quốc."
+python src\predict.py --text "Đội tuyển Việt Nam gặp Hàn Quốc." --json
+```
+
+### 3. Đánh giá checkpoint hiện có / Huấn luyện lại
+```powershell
+python src\models\train.py --eval-only
+python src\models\train.py --epochs 30 --batch-size 32 --lr 0.001 --hidden-size 128 --dropout 0.5
+```
+
+### 4. Phân tích lỗi & so sánh baseline
+```powershell
+python src\models\error_analysis.py
+python src\models\compare_baselines.py
+```
+
+### 5. Tái tạo pipeline Word2Vec → dữ liệu NER
+```powershell
+python src\preprocessing\tokenize_sentences.py
+python src\preprocessing\prepare_w2v_corpus.py
+python src\preprocessing\train_word2vec.py
+python src\preprocessing\evaluate_word2vec.py
+python src\models\build_vocab.py
+python src\models\build_embedding_matrix.py
+python src\models\prepare_ner_data.py
+```
+
+---
+
+## Kết quả chính (tập `test`: 361 câu, 560 thực thể)
+
+| Mô hình | Valid F1 | Test F1 | PER F1 | ORG F1 | LOC F1 | Lỗi BIO |
+|---|---:|---:|---:|---:|---:|---:|
+| Word2Vec + BiLSTM (không CRF) | 0.4986 | 0.6288 | 0.5914 | 0.5280 | 0.7262 | 53 |
+| **Word2Vec + BiLSTM-CRF** | **0.5844** | **0.7086** | **0.6912** | **0.5879** | **0.8017** | **0** |
+
+Chi tiết đầy đủ xem tại [report/summary_report.md](report/summary_report.md), [results/error_analysis.md](results/error_analysis.md) và [results/priority3_data_audit.md](results/priority3_data_audit.md).

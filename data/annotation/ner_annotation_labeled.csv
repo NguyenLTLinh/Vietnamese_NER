@@ -1,4 +1,4 @@
-document_id,sentence_id,token_id,token,label
+﻿document_id,sentence_id,token_id,token,label
 1,1,1,An,B-LOC
 1,1,2,Giang,I-LOC
 1,1,3,Ba,O
@@ -15297,7 +15297,7 @@ document_id,sentence_id,token_id,token,label
 22,15,5,hình,O
 22,15,6,ảnh,O
 22,15,7,",",O
-22,15,8,Bernard,B-PER
+22,15,8,Bernard,B-ORG
 22,15,9,phối,O
 22,15,10,hợp,O
 22,15,11,với,O
@@ -18771,7 +18771,7 @@ document_id,sentence_id,token_id,token,label
 26,18,11,khuẩn,O
 26,18,12,tại,O
 26,18,13,nhà,O
-26,18,14,H.,B-LOC
+26,18,14,H.,B-PER
 26,18,15,và,O
 26,18,16,10,O
 26,18,17,phòng,O
@@ -23312,7 +23312,7 @@ document_id,sentence_id,token_id,token,label
 31,18,4,lâu,O
 31,18,5,đời,O
 31,18,6,của,O
-31,18,7,Oscar,B-PER
+31,18,7,Oscar,O
 31,18,8,đứng,O
 31,18,9,trước,O
 31,18,10,khả,O
@@ -25913,8 +25913,8 @@ document_id,sentence_id,token_id,token,label
 36,5,7,thất,O
 36,5,8,bại,O
 36,5,9,của,O
-36,5,10,Svay,B-LOC
-36,5,11,Rieng,I-LOC
+36,5,10,Svay,B-ORG
+36,5,11,Rieng,I-ORG
 36,5,12,.,O
 36,6,1,Trước,O
 36,6,2,đó,O
@@ -26258,8 +26258,8 @@ document_id,sentence_id,token_id,token,label
 36,16,1,Do,O
 36,16,2,đó,O
 36,16,3,việc,O
-36,16,4,Svay,B-LOC
-36,16,5,Rieng,I-LOC
+36,16,4,Svay,B-ORG
+36,16,5,Rieng,I-ORG
 36,16,6,phải,O
 36,16,7,dừng,O
 36,16,8,bước,O
@@ -26305,9 +26305,9 @@ document_id,sentence_id,token_id,token,label
 36,18,9,",",O
 36,18,10,trong,O
 36,18,11,khi,O
-36,18,12,Phnom,B-LOC
-36,18,13,Penh,I-LOC
-36,18,14,Crown,I-LOC
+36,18,12,Phnom,B-ORG
+36,18,13,Penh,I-ORG
+36,18,14,Crown,I-ORG
 36,18,15,cũng,O
 36,18,16,có,O
 36,18,17,màn,O
@@ -27349,8 +27349,8 @@ document_id,sentence_id,token_id,token,label
 38,11,7,vững,O
 38,11,8,chắc,O
 38,11,9,của,O
-38,11,10,Xuân,B-ORG
-38,11,11,Son,I-ORG
+38,11,10,Xuân,B-PER
+38,11,11,Son,I-PER
 38,11,12,trong,O
 38,11,13,những,O
 38,11,14,giai,O
@@ -27719,7 +27719,7 @@ document_id,sentence_id,token_id,token,label
 39,6,4,tin,O
 39,6,5,",",O
 39,6,6,nhóm,O
-39,6,7,Bình,B-ORG
+39,6,7,Bình,B-PER
 39,6,8,cam,O
 39,6,9,kết,O
 39,6,10,bao,O
@@ -35352,7 +35352,7 @@ document_id,sentence_id,token_id,token,label
 47,28,4,của,O
 47,28,5,Changi,B-LOC
 47,28,6,và,O
-47,28,7,Vanderlande,B-LOC
+47,28,7,Vanderlande,B-ORG
 47,28,8,cho,O
 47,28,9,thấy,O
 47,28,10,quá,O
@@ -35932,7 +35932,7 @@ document_id,sentence_id,token_id,token,label
 47,44,29,tỉnh,O
 47,44,30,ĐT,B-LOC
 47,44,31,.,O
-47,45,1,975,B-LOC
+47,45,1,975,O
 47,45,2,",",O
 47,45,3,Đại,B-LOC
 47,45,4,lộ,I-LOC
@@ -37392,7 +37392,7 @@ document_id,sentence_id,token_id,token,label
 50,6,29,ý,O
 50,6,30,"""",O
 50,6,31,.,O
-50,7,1,England,B-ORG
+50,7,1,England,B-PER
 50,7,2,sau,O
 50,7,3,đó,O
 50,7,4,xác,O
@@ -37681,7 +37681,7 @@ document_id,sentence_id,token_id,token,label
 50,15,17,tình,O
 50,15,18,huống,O
 50,15,19,của,O
-50,15,20,Gyokeres,B-ORG
+50,15,20,Gyokeres,B-PER
 50,15,21,",",O
 50,15,22,đồng,O
 50,15,23,thời,O
@@ -37933,7 +37933,7 @@ document_id,sentence_id,token_id,token,label
 50,24,4,đội,O
 50,24,5,bóng,O
 50,24,6,của,O
-50,24,7,Maresca,B-ORG
+50,24,7,Maresca,B-PER
 50,24,8,phải,O
 50,24,9,chờ,O
 50,24,10,đến,O
@@ -37950,7 +37950,7 @@ document_id,sentence_id,token_id,token,label
 50,24,21,.,O
 50,25,1,Trọng,O
 50,25,2,tài,O
-50,25,3,England,B-LOC
+50,25,3,England,B-PER
 50,25,4,từng,O
 50,25,5,bị,O
 50,25,6,rút,O
@@ -45663,7 +45663,7 @@ document_id,sentence_id,token_id,token,label
 62,5,28,Atlantis,O
 62,5,29,",",O
 62,5,30,Vortex,B-LOC
-62,5,31,360,B-ORG
+62,5,31,360,O
 62,5,32,",",O
 62,5,33,Ghost,O
 62,5,34,Ship,O
@@ -49210,7 +49210,7 @@ document_id,sentence_id,token_id,token,label
 67,14,13,ở,O
 67,14,14,AFC,B-ORG
 67,14,15,Women,B-LOC
-67,14,16,',B-ORG
+67,14,16,',O
 67,14,17,s,B-LOC
 67,14,18,Champions,I-LOC
 67,14,19,League,I-LOC
@@ -49312,7 +49312,7 @@ document_id,sentence_id,token_id,token,label
 67,18,18,em,O
 67,18,19,trở,O
 67,18,20,lại,O
-67,18,21,"""",B-LOC
+67,18,21,"""",O
 67,18,22,.,O
 68,1,1,Bệnh,O
 68,1,2,gan,O
@@ -51867,10 +51867,10 @@ document_id,sentence_id,token_id,token,label
 71,2,1,Trong,O
 71,2,2,khi,O
 71,2,3,đó,O
-71,2,4,Dangrangto,B-ORG
+71,2,4,Dangrangto,B-PER
 71,2,5,vượt,O
 71,2,6,qua,O
-71,2,7,HIEUTHUHAI,B-ORG
+71,2,7,HIEUTHUHAI,B-PER
 71,2,8,để,O
 71,2,9,đứng,O
 71,2,10,đầu,O
@@ -51879,9 +51879,9 @@ document_id,sentence_id,token_id,token,label
 71,2,13,sĩ,O
 71,2,14,",",O
 71,2,15,còn,O
-71,2,16,MCK,B-ORG
+71,2,16,MCK,B-PER
 71,2,17,và,O
-71,2,18,HIEUTHUHAI,B-ORG
+71,2,18,HIEUTHUHAI,B-PER
 71,2,19,ghi,O
 71,2,20,dấu,O
 71,2,21,ấn,O
@@ -52068,7 +52068,7 @@ document_id,sentence_id,token_id,token,label
 71,8,11,đâu,O
 71,8,12,đó,O
 71,8,13,của,O
-71,8,14,HIEUTHUHAI,B-ORG
+71,8,14,HIEUTHUHAI,B-PER
 71,8,15,.,O
 71,9,1,Vị,O
 71,9,2,trí,O
@@ -52078,7 +52078,7 @@ document_id,sentence_id,token_id,token,label
 71,9,6,về,O
 71,9,7,HVL,B-ORG
 71,9,8,của,O
-71,9,9,MCK,B-ORG
+71,9,9,MCK,B-PER
 71,9,10,",",O
 71,9,11,một,O
 71,9,12,trong,O
@@ -52112,7 +52112,7 @@ document_id,sentence_id,token_id,token,label
 71,10,17,trở,O
 71,10,18,lại,O
 71,10,19,của,O
-71,10,20,MCK,B-ORG
+71,10,20,MCK,B-PER
 71,10,21,sau,O
 71,10,22,khoảng,O
 71,10,23,ba,O
@@ -52225,7 +52225,7 @@ document_id,sentence_id,token_id,token,label
 71,14,22,mắt,O
 71,14,23,mở,O
 71,14,24,của,O
-71,14,25,HIEUTHUHAI,B-ORG
+71,14,25,HIEUTHUHAI,B-PER
 71,14,26,.,O
 71,15,1,Như,O
 71,15,2,vậy,O
@@ -52287,7 +52287,7 @@ document_id,sentence_id,token_id,token,label
 71,17,9,chú,O
 71,17,10,ý,O
 71,17,11,với,O
-71,17,12,Dangrangto,B-ORG
+71,17,12,Dangrangto,B-PER
 71,17,13,sau,O
 71,17,14,một,O
 71,17,15,năm,O
@@ -52375,7 +52375,7 @@ document_id,sentence_id,token_id,token,label
 71,20,25,ấn,O
 71,20,26,riêng,O
 71,20,27,cho,O
-71,20,28,Dangrangto,B-ORG
+71,20,28,Dangrangto,B-PER
 71,20,29,.,O
 71,21,1,Ở,O
 71,21,2,bảng,O
@@ -52480,7 +52480,7 @@ document_id,sentence_id,token_id,token,label
 71,25,1,Trong,O
 71,25,2,khi,O
 71,25,3,đó,O
-71,25,4,Dangrangto,B-ORG
+71,25,4,Dangrangto,B-PER
 71,25,5,vươn,O
 71,25,6,lên,O
 71,25,7,vị,O
@@ -52492,7 +52492,7 @@ document_id,sentence_id,token_id,token,label
 71,25,13,sĩ,O
 71,25,14,",",O
 71,25,15,còn,O
-71,25,16,MCK,B-ORG
+71,25,16,MCK,B-PER
 71,25,17,tạo,O
 71,25,18,dấu,O
 71,25,19,ấn,O
@@ -52536,7 +52536,7 @@ document_id,sentence_id,token_id,token,label
 71,26,20,sánh,O
 71,26,21,với,O
 71,26,22,cách,O
-71,26,23,HIEUTHUHAI,B-ORG
+71,26,23,HIEUTHUHAI,B-PER
 71,26,24,từng,O
 71,26,25,thực,O
 71,26,26,hiện,O
@@ -54581,7 +54581,7 @@ document_id,sentence_id,token_id,token,label
 74,11,2,ông,O
 74,11,3,Dương,B-PER
 74,11,4,Huy,I-PER
-74,11,5,Toàn,B-LOC
+74,11,5,Toàn,I-PER
 74,11,6,",",O
 74,11,7,khu,O
 74,11,8,vực,O
@@ -56321,7 +56321,7 @@ document_id,sentence_id,token_id,token,label
 78,5,11,địch,O
 78,5,12,Asian,B-LOC
 78,5,13,Cup,I-LOC
-78,5,14,2027,B-LOC
+78,5,14,2027,O
 78,5,15,.,O
 78,6,1,KFA,B-ORG
 78,6,2,giải,O
@@ -68140,7 +68140,7 @@ document_id,sentence_id,token_id,token,label
 90,12,20,qua,O
 90,12,21,cao,O
 90,12,22,tốc,O
-90,12,23,101,B-LOC
+90,12,23,101,O
 90,12,24,.,O
 90,13,1,Theo,O
 90,13,2,các,O
@@ -68699,8 +68699,8 @@ document_id,sentence_id,token_id,token,label
 91,13,1,Theo,O
 91,13,2,đại,O
 91,13,3,diện,O
-91,13,4,Phong,B-PER
-91,13,5,Thảo,I-PER
+91,13,4,Phong,B-ORG
+91,13,5,Thảo,I-ORG
 91,13,6,",",O
 91,13,7,với,O
 91,13,8,thời,O
@@ -68887,8 +68887,8 @@ document_id,sentence_id,token_id,token,label
 91,18,34,Úc,B-LOC
 91,18,35,.,O
 91,19,1,Hiện,O
-91,19,2,Phong,B-LOC
-91,19,3,Thảo,I-LOC
+91,19,2,Phong,B-ORG
+91,19,3,Thảo,I-ORG
 91,19,4,có,O
 91,19,5,các,O
 91,19,6,sản,O
@@ -68918,8 +68918,8 @@ document_id,sentence_id,token_id,token,label
 91,20,1,Tại,O
 91,20,2,gian,O
 91,20,3,hàng,O
-91,20,4,Dotha,B-LOC
-91,20,5,Lotus,I-LOC
+91,20,4,Dotha,B-ORG
+91,20,5,Lotus,I-ORG
 91,20,6,(,O
 91,20,7,Đồng,B-LOC
 91,20,8,Tháp,I-LOC
@@ -70649,7 +70649,7 @@ document_id,sentence_id,token_id,token,label
 93,23,15,vị,O
 93,23,16,trí,O
 93,23,17,của,O
-93,23,18,AFU,B-LOC
+93,23,18,AFU,B-ORG
 93,23,19,tại,O
 93,23,20,những,O
 93,23,21,khu,O
@@ -71126,7 +71126,7 @@ document_id,sentence_id,token_id,token,label
 93,40,17,chiến,I-LOC
 93,40,18,phương,I-LOC
 93,40,19,Bắc,I-LOC
-93,40,20,RFAF,B-LOC
+93,40,20,RFAF,B-ORG
 93,40,21,tại,O
 93,40,22,tuyến,O
 93,40,23,đầu,O
@@ -72895,7 +72895,7 @@ document_id,sentence_id,token_id,token,label
 94,20,14,sản,O
 94,20,15,cho,O
 94,20,16,phía,O
-94,20,17,Shark,B-ORG
+94,20,17,Shark,B-PER
 94,20,18,Thủy,B-PER
 94,20,19,",",O
 94,20,20,bị,O
@@ -74393,8 +74393,8 @@ document_id,sentence_id,token_id,token,label
 95,34,16,đầu,O
 95,34,17,tiên,O
 95,34,18,do,O
-95,34,19,người,B-ORG
-95,34,20,Việt,I-ORG
+95,34,19,người,O
+95,34,20,Việt,O
 95,34,21,làm,O
 95,34,22,chủ,O
 95,34,23,",",O
@@ -80315,7 +80315,7 @@ document_id,sentence_id,token_id,token,label
 101,23,23,-,O
 101,23,24,Khởi,O
 101,23,25,nghiệp,O
-101,23,26,HUFLIT,B-LOC
+101,23,26,HUFLIT,B-ORG
 101,23,27,2026,O
 101,23,28,”,O
 101,23,29,đã,O
@@ -81777,7 +81777,7 @@ document_id,sentence_id,token_id,token,label
 104,6,14,",",O
 104,6,15,nhóm,O
 104,6,16,của,O
-104,6,17,Shark,B-ORG
+104,6,17,Shark,B-PER
 104,6,18,Bình,B-PER
 104,6,19,đã,O
 104,6,20,bán,O
@@ -93340,7 +93340,7 @@ document_id,sentence_id,token_id,token,label
 118,9,12,chấp,O
 118,9,13,giữa,O
 118,9,14,phía,O
-118,9,15,Shark,B-LOC
+118,9,15,Shark,B-PER
 118,9,16,Thủy,B-PER
 118,9,17,và,O
 118,9,18,ngân,O
@@ -94183,9 +94183,9 @@ document_id,sentence_id,token_id,token,label
 119,8,50,.,O
 119,9,1,Theo,O
 119,9,2,ông,O
-119,9,3,Lê,B-LOC
-119,9,4,Quốc,I-LOC
-119,9,5,Phong,I-LOC
+119,9,3,Lê,B-PER
+119,9,4,Quốc,I-PER
+119,9,5,Phong,I-PER
 119,9,6,",",O
 119,9,7,Chủ,O
 119,9,8,tịch,O
@@ -97229,7 +97229,7 @@ document_id,sentence_id,token_id,token,label
 122,26,12,tác,O
 122,26,13,phẩm,O
 122,26,14,.,O
-122,27,1,Tôn,B-ORG
+122,27,1,Tôn,B-PER
 122,27,2,cũng,O
 122,27,3,từng,O
 122,27,4,chi,O
@@ -113821,7 +113821,7 @@ document_id,sentence_id,token_id,token,label
 148,24,12,lược,O
 148,24,13,với,O
 148,24,14,phía,O
-148,24,15,Shark,B-ORG
+148,24,15,Shark,B-PER
 148,24,16,Thủy,B-PER
 148,24,17,",",O
 148,24,18,được,O
@@ -114986,8 +114986,8 @@ document_id,sentence_id,token_id,token,label
 150,2,55,đời,O
 150,2,56,thường,O
 150,2,57,của,O
-150,2,58,người,B-LOC
-150,2,59,Việt,I-LOC
+150,2,58,người,O
+150,2,59,Việt,O
 150,2,60,.,O
 150,3,1,Mới,O
 150,3,2,đây,O
@@ -119429,7 +119429,7 @@ document_id,sentence_id,token_id,token,label
 154,10,1,Chiến,O
 154,10,2,thắng,O
 154,10,3,ở,O
-154,10,4,NBR,B-LOC
+154,10,4,NBR,B-ORG
 154,10,5,giúp,O
 154,10,6,dự,O
 154,10,7,án,O
@@ -119440,7 +119440,7 @@ document_id,sentence_id,token_id,token,label
 154,10,12,trong,O
 154,10,13,đường,O
 154,10,14,đua,O
-154,10,15,Oscar,B-LOC
+154,10,15,Oscar,O
 154,10,16,.,O
 154,11,1,Theo,O
 154,11,2,thống,O
@@ -122984,7 +122984,7 @@ document_id,sentence_id,token_id,token,label
 159,23,10,giây,O
 159,23,11,",",O
 159,23,12,còn,O
-159,23,13,Lan,B-LOC
+159,23,13,Lan,B-PER
 159,23,14,là,O
 159,23,15,"55,3",O
 159,23,16,giây,O
@@ -123081,7 +123081,7 @@ document_id,sentence_id,token_id,token,label
 159,28,23,doping,O
 159,28,24,",",O
 159,28,25,giúp,O
-159,28,26,Lan,B-LOC
+159,28,26,Lan,B-PER
 159,28,27,được,O
 159,28,28,đôn,O
 159,28,29,lên,O

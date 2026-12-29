@@ -5,6 +5,7 @@ import csv
 import hashlib
 import json
 import sys
+import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
@@ -70,7 +71,7 @@ def group_annotations(rows):
     for row in rows:
         document_id = (row.get("document_id") or "").strip()
         sentence_id = (row.get("sentence_id") or "").strip()
-        token = (row.get("token") or "").strip()
+        token = unicodedata.normalize("NFC", (row.get("token") or "").strip())
         label = (row.get("label") or "").strip()
         token_id = (row.get("token_id") or "").strip()
         if not document_id or not sentence_id or not token or not label:
@@ -187,15 +188,32 @@ def prepare(args):
         for split in split_sentences
     }
 
+    lowercase_fallback = getattr(args, "lowercase_fallback", False)
+
+    def lookup_token_id(token):
+        if token in vocab:
+            return vocab[token]
+        if lowercase_fallback:
+            lower = token.lower()
+            if lower in vocab:
+                return vocab[lower]
+        return unk_id
+
     npz_data = {}
     lengths = {}
+    oov_tokens = {}
+    total_tokens = {}
     pad_id = vocab["<PAD>"]
     unk_id = vocab["<UNK>"]
     for split, items in split_sentences.items():
         token_sequences = [
-            [vocab.get(token, unk_id) for token in tokens]
+            [lookup_token_id(token) for token in tokens]
             for tokens, _ in items
         ]
+        oov_tokens[split] = sum(
+            1 for sequence in token_sequences for token_id in sequence if token_id == unk_id
+        )
+        total_tokens[split] = sum(len(sequence) for sequence in token_sequences)
         label_sequences = [
             [label_to_id[label] for label in labels]
             for _, labels in items
@@ -227,6 +245,12 @@ def prepare(args):
             split: sum(lengths[split])
             for split in split_sentences
         },
+        "unk_tokens": oov_tokens,
+        "unk_rate": {
+            split: round(oov_tokens[split] / total_tokens[split], 6) if total_tokens[split] else 0.0
+            for split in split_sentences
+        },
+        "lowercase_fallback": lowercase_fallback,
         "missing_segmented_annotation_sentences": len(missing_segmented),
         "split_manifest_documents_not_in_annotation": unknown_split_documents,
         "padding_id": pad_id,
@@ -252,6 +276,8 @@ def main():
     parser.add_argument("--valid-ratio", type=float, default=0.1)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--strict-segmented", action="store_true")
+    parser.add_argument("--lowercase-fallback", action="store_true",
+                        help="Fall back to lowercased token lookup in vocab before mapping to <UNK>.")
     args = parser.parse_args()
     try:
         prepare(args)

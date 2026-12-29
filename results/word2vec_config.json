@@ -2,7 +2,7 @@
   "corpus_file": "data\\processed\\corpus_w2v.txt",
   "model_file": "models\\word2vec.model",
   "vectors_file": "models\\word2vec.kv",
-  "corpus_sha256": "dacb5d3a778e70d70e148cdaaccae20bc08ef3af37196a3c802a6bb5d54a7412",
+  "corpus_sha256": "041932c93a776d0b760f2719f7575144d4534d3321889c9753e10fe704104668",
   "training": {
     "vector_size": 100,
     "window": 5,
@@ -14,13 +14,13 @@
     "workers": 1
   },
   "sentences": 3078,
-  "tokens": 90940,
-  "vocabulary_size": 4276,
+  "tokens": 100695,
+  "vocabulary_size": 3200,
   "embedding_dimensions": 100,
   "gensim_version": "4.4.0",
-  "python_version": "3.12.13",
+  "python_version": "3.12.10",
   "reload_check": {
-    "word": "và",
+    "word": ",",
     "vector_retrieved": true
   }
 }

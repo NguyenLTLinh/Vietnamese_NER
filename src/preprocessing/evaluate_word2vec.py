@@ -7,11 +7,18 @@ from collections import Counter
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def resolve(path):
     return path if path.is_absolute() else ROOT / path
+
+
+def display_path(path):
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return str(path)
 
 
 def read_corpus(path):
@@ -110,7 +117,7 @@ def main():
     lines = [
         "BÁO CÁO KIỂM TRA WORD2VEC",
         "=" * 30,
-        f"Corpus: {corpus_path.relative_to(ROOT)}",
+        f"Corpus: {display_path(corpus_path)}",
         f"Số câu huấn luyện: {sentence_count:,}",
         f"Tổng số token: {token_count:,}",
         f"Kích thước vocabulary: {vocabulary_size:,}",

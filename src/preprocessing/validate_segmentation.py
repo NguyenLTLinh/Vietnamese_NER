@@ -3,6 +3,7 @@
 import argparse
 import csv
 import re
+import unicodedata
 from pathlib import Path
 
 
@@ -15,7 +16,8 @@ def read_csv(path):
 
 
 def normalize(text):
-    value = re.sub(r"\s+", " ", text).strip()
+    value = unicodedata.normalize("NFC", text)
+    value = re.sub(r"\s+", " ", value).strip()
     value = re.sub(r"\s*([,.;:!?])\s*", r"\1 ", value)
     return re.sub(r"\s+", " ", value).strip()
 
@@ -45,7 +47,6 @@ def main():
     sentence_count = len(segments)
     ids_continuous = True
     order_ok = True
-    previous_docs = set()
     by_doc = {}
     for row in segments:
         by_doc.setdefault(row["document_id"], []).append(row)
@@ -67,10 +68,44 @@ def main():
             mismatch_details.append(doc_id)
 
     boundary_ok = True
+    unresolved_errors = 0
     for row in segments:
         if "\n" in row["sentence"] or "\r" in row["sentence"]:
             boundary_ok = False
-            break
+            unresolved_errors += 1
+
+    error_report_note = "no --errors file provided"
+    if args.errors.is_file():
+        _, error_rows = read_csv(args.errors)
+        high_conf = [
+            row for row in error_rows
+            if row.get("error_type", "").strip() not in {"entity_token_sticking", "manual_review"}
+        ]
+        seg_texts_by_doc = {
+            doc_id: [item["sentence"].strip() for item in doc_rows]
+            for doc_id, doc_rows in by_doc.items()
+        }
+        remaining = 0
+        for row in high_conf:
+            orig = (row.get("original_text") or "").strip()
+            parts = [part.strip() for part in orig.split(" ||| ") if part.strip()]
+            doc_sents = seg_texts_by_doc.get(row.get("document_id", "").strip(), [])
+            if len(parts) > 1:
+                for idx in range(len(doc_sents) - len(parts) + 1):
+                    if doc_sents[idx:idx + len(parts)] == parts:
+                        remaining += 1
+                        break
+            elif orig and any("\n" in s or "\r" in s for s in doc_sents):
+                remaining += 1
+        if remaining > 0:
+            boundary_ok = False
+            unresolved_errors += remaining
+        error_report_note = f"checked={len(high_conf)}, remaining={remaining}"
+
+    broken_url_fragments = sum(
+        1 for row in segments
+        if re.fullmatch(r"(?:com\.?|vn|org\.?|net\.?|facebook\.|fptplay\.|com/\S+|vn/\S+)", row["sentence"].strip(), re.I)
+    )
 
     checks = [
         ("document_count", id_ok, f"cleaned={len(cleaned_ids)}, segmented={len(segment_ids)}"),
@@ -78,7 +113,8 @@ def main():
         ("sentence_id_continuous", ids_continuous, "PASS" if ids_continuous else "FAIL"),
         ("sentence_order", order_ok, "PASS" if order_ok else "FAIL"),
         ("content_preserved", content_ok, "PASS" if content_ok else f"mismatches={mismatch_details}"),
-        ("audited_boundaries_resolved", boundary_ok, "PASS" if boundary_ok else "Unchecked high-confidence boundary errors remain"),
+        ("audited_boundaries_resolved", boundary_ok, f"PASS ({error_report_note})" if boundary_ok else f"unresolved={unresolved_errors} ({error_report_note})"),
+        ("broken_url_fragments", broken_url_fragments == 0, f"found={broken_url_fragments}"),
     ]
     passed = all(status for _, status, _ in checks)
 
