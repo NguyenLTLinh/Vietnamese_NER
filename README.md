@@ -21,17 +21,8 @@ Vietnamese_NER-main/
 │   └── best_model.pt                          # Checkpoint BiLSTM-CRF tốt nhất theo Valid F1
 ├── src/
 │   ├── preprocessing/
-│   │   ├── text_utils.py                      # Chuẩn hóa Unicode NFC & tokenizer dùng chung
-│   │   ├── clean_documents.py                 # Làm sạch văn bản & lọc chú thích ảnh/video/UI
-│   │   ├── split_sentences.py                 # Tách câu tiếng Việt (Underthesea)
-│   │   ├── audit_sentence_boundaries.py       # Rà soát biên câu nghi lỗi
-│   │   ├── correct_sentence_boundaries.py     # Sửa biên câu đã kiểm toán
-│   │   ├── validate_segmentation.py           # Kiểm định tách câu, kiểm tra lỗi & mảnh URL
-│   │   ├── tokenize_sentences.py              # Tách token thống nhất (NFC + tách dấu câu)
-│   │   ├── prepare_annotation.py              # Xuất bảng gán nhãn CSV
-│   │   ├── prepare_w2v_corpus.py              # Chia split & xuất corpus Word2Vec (chỉ tập train)
-│   │   ├── train_word2vec.py                  # Huấn luyện Word2Vec
-│   │   └── evaluate_word2vec.py               # Đánh giá định tính Word2Vec
+│   │   ├── preprocess.py                      # Pipeline xử lý dữ liệu thô: NFC, clean, segment, tokenize, annotation, split/corpus
+│   │   └── word2vec.py                        # Huấn luyện & đánh giá định tính Word2Vec (Skip-gram/CBOW)
 │   ├── models/
 │   │   ├── build_vocab.py                     # Xây dựng vocab.json & label_mapping.json
 │   │   ├── build_embedding_matrix.py          # Tạo embedding_matrix.npy
@@ -65,6 +56,7 @@ python -m pip install -r requirements.txt
 
 ### 1. Chạy toàn bộ unit test
 ```powershell
+python tests\test_preprocessing.py -v
 python tests\test_prepare_ner_data.py -v
 python tests\test_model.py -v
 python tests\test_predict.py -v
@@ -89,12 +81,18 @@ python src\models\error_analysis.py
 python src\models\compare_baselines.py
 ```
 
-### 5. Tái tạo pipeline Word2Vec → dữ liệu NER
+### 5. Tái tạo pipeline tiền xử lý → Word2Vec → dữ liệu NER
 ```powershell
-python src\preprocessing\tokenize_sentences.py
-python src\preprocessing\prepare_w2v_corpus.py
-python src\preprocessing\train_word2vec.py
-python src\preprocessing\evaluate_word2vec.py
+# Chạy từ đầu trên dữ liệu thô (clean -> segment -> tokenize -> annotation -> corpus)
+python src\preprocessing\preprocess.py all
+
+# Hoặc giữ nguyên segmented_documents.csv đã gán nhãn và chỉ chạy tokenize + split/corpus
+python src\preprocessing\preprocess.py all --from-segmented
+
+# Huấn luyện và đánh giá Word2Vec trong 1 lệnh (hoặc dùng --train-only / --eval-only)
+python src\preprocessing\word2vec.py
+
+# Xây dựng vocab, embedding matrix và tensor dữ liệu NER
 python src\models\build_vocab.py
 python src\models\build_embedding_matrix.py
 python src\models\prepare_ner_data.py

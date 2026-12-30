@@ -1,16 +1,24 @@
 BÁO CÁO KIỂM THỬ MÔ HÌNH & HỆ THỐNG NER
 =======================================
 
-Thời điểm cập nhật: 2026-12-29
+Thời điểm cập nhật: 2026-12-30
 PyTorch: 2.14.1+cu130 | NumPy: 2.5.3 | Gensim: 4.4.0 | Underthesea: 9.5.0
 
-Kết quả kiểm thử tự động: PASS (10/10 bài kiểm tra)
+Kết quả kiểm thử tự động: PASS (14/14 bài kiểm tra)
+- tests/test_preprocessing.py -v: PASS (4/4)
 - tests/test_prepare_ner_data.py -v: PASS (1/1)
 - tests/test_model.py -v: PASS (6/6)
 - tests/test_predict.py -v: PASS (3/3)
 
 Biên dịch mã nguồn:
 - python -m compileall -q src tests demo: PASS (exit 0)
+
+Tối ưu thư mục src/preprocessing/:
+- Hợp nhất từ 11 file (~60.6 KB) còn 2 file gọn gàng:
+  1. src/preprocessing/preprocess.py (NFC, làm sạch, tách câu + bảo vệ URL/viết tắt + kiểm định, tách token, xuất bảng gán nhãn, chia split & corpus Word2Vec)
+  2. src/preprocessing/word2vec.py (huấn luyện & đánh giá Word2Vec)
+- Kiểm thử end-to-end từ raw_documents.csv: PASS (160 tài liệu, 3.735 câu, 0 lỗi nội dung, 0 lỗi xuống dòng, 0 mảnh vỡ URL)
+- Kiểm thử --from-segmented trên dữ liệu hiện có: khớp 100% từng dòng corpus_w2v.txt và document_splits.csv
 
 Artifact đã xác minh:
 - models/vocab.json: 3,202 token (0 token NFD)
@@ -20,6 +28,8 @@ Artifact đã xác minh:
 - data/processed/ner_sequences.npz: train=(3055,109), valid=(357,79), test=(361,86)
 
 Kiểm tra CLI:
+- python src/preprocessing/preprocess.py all: PASS
+- python src/preprocessing/word2vec.py --eval-only: PASS
 - python src/models/train.py --eval-only: PASS
 - python demo/run_demo.py: PASS
 - python src/predict.py --text "..." --json: PASS
