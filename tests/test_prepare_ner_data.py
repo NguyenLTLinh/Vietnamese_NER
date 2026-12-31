@@ -12,10 +12,35 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.models.prepare_ner_data import prepare
+from src.models.prepare_ner_data import create_fixed_splits, prepare
+from src.preprocessing.prepare_w2v_corpus import read_split_manifest
 
 
 class PrepareNERDataTests(unittest.TestCase):
+    def test_fixed_split_supports_50_test_documents(self):
+        document_ids = {str(document_id) for document_id in range(1, 195)}
+        splits = create_fixed_splits(document_ids, 128, 16, 50, 42)
+        counts = {
+            split: sum(1 for assigned_split in splits.values() if assigned_split == split)
+            for split in ("train", "valid", "test")
+        }
+        self.assertEqual(counts, {"train": 128, "valid": 16, "test": 50})
+
+    def test_read_split_manifest_preserves_fixed_50_test_documents(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            manifest = Path(temporary_directory) / "document_splits.csv"
+            known_ids = {str(i) for i in range(1, 195)}
+            rows = []
+            for i in range(1, 195):
+                sp = "train" if i <= 128 else "valid" if i <= 144 else "test"
+                rows.append({"document_id": str(i), "split": sp})
+            with manifest.open("w", encoding="utf-8", newline="") as handle:
+                writer = csv.DictWriter(handle, fieldnames=["document_id", "split"])
+                writer.writeheader()
+                writer.writerows(rows)
+            splits, _ = read_split_manifest(manifest, known_ids, expected_test_count=50)
+            self.assertEqual({k: len(v) for k, v in splits.items()}, {"train": 128, "valid": 16, "test": 50})
+
     def test_prepares_padded_sequences_and_masks(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
             root = Path(temporary_directory)
@@ -61,8 +86,6 @@ class PrepareNERDataTests(unittest.TestCase):
                 embedding=embedding,
                 output=output,
                 create_splits=False,
-                train_ratio=0.8,
-                valid_ratio=0.1,
                 seed=42,
                 strict_segmented=False,
             ))

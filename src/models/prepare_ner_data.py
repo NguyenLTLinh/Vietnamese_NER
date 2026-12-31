@@ -112,18 +112,22 @@ def read_splits(path):
     return result
 
 
-def create_splits(document_ids, train_ratio, valid_ratio, seed):
-    shuffled = sorted(
+def create_fixed_splits(document_ids, train_count, valid_count, test_count, seed):
+    unique_ids = sorted(
         set(document_ids),
         key=lambda document_id: hashlib.sha256(
             f"{seed}:{document_id}".encode("utf-8")
         ).digest(),
     )
-    train_end = int(len(shuffled) * train_ratio)
-    valid_end = train_end + int(len(shuffled) * valid_ratio)
+    if len(unique_ids) != train_count + valid_count + test_count:
+        raise ValueError(
+            f"Fixed split counts sum to {train_count + valid_count + test_count}, "
+            f"but there are {len(unique_ids)} documents."
+        )
+    valid_end = train_count + valid_count
     return {
-        document_id: "train" if index < train_end else "valid" if index < valid_end else "test"
-        for index, document_id in enumerate(shuffled)
+        document_id: "train" if index < train_count else "valid" if index < valid_end else "test"
+        for index, document_id in enumerate(unique_ids)
     }
 
 
@@ -220,12 +224,14 @@ def prepare(args):
     else:
         if not args.create_splits:
             raise FileNotFoundError(f"Cannot find split manifest: {split_path}")
-        if args.train_ratio <= 0 or args.valid_ratio < 0 or args.train_ratio + args.valid_ratio >= 1:
-            raise ValueError("train_ratio must be positive and train_ratio + valid_ratio must be less than 1.")
-        document_splits = create_splits(
+        train_count = getattr(args, "train_document_count", 128)
+        valid_count = getattr(args, "valid_document_count", 16)
+        test_count = getattr(args, "test_document_count", 50)
+        document_splits = create_fixed_splits(
             {document_id for document_id, _ in sentences},
-            args.train_ratio,
-            args.valid_ratio,
+            train_count,
+            valid_count,
+            test_count,
             args.seed,
         )
         split_path.parent.mkdir(parents=True, exist_ok=True)
@@ -332,7 +338,7 @@ def prepare(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--annotation", type=Path, default=Path("data/annotation/ner_annotation_labeled.csv"))
+    parser.add_argument("--annotation", type=Path, default=Path("data/annotation/ner_annotation_prelabeled_electra.csv"))
     parser.add_argument("--segmented", type=Path, default=Path("data/processed/segmented_documents.csv"))
     parser.add_argument("--splits", type=Path, default=Path("data/splits/document_splits.csv"))
     parser.add_argument("--corpus", type=Path, default=Path("data/processed/corpus_w2v.txt"))
@@ -346,8 +352,9 @@ def main():
     parser.add_argument("--build-embeddings", action="store_true",
                         help="Force rebuild vocab.json, label_mapping.json, and embedding_matrix.npy from Word2Vec.")
     parser.add_argument("--create-splits", action="store_true")
-    parser.add_argument("--train-ratio", type=float, default=0.8)
-    parser.add_argument("--valid-ratio", type=float, default=0.1)
+    parser.add_argument("--train-document-count", type=int, default=128)
+    parser.add_argument("--valid-document-count", type=int, default=16)
+    parser.add_argument("--test-document-count", type=int, default=50)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--strict-segmented", action="store_true")
     parser.add_argument("--lowercase-fallback", action="store_true",

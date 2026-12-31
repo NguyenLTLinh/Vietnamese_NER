@@ -1,8 +1,9 @@
-"""Evaluate BiLSTM-CRF: error analysis (BIO confusion matrix & OOV impact) and BiLSTM baseline comparison.
+"""Evaluate BiLSTM-CRF: label distribution stats, error analysis (BIO confusion matrix & OOV impact), and BiLSTM baseline comparison.
 
 Run:
     python src/models/evaluate.py                 # run both error analysis and BiLSTM (no CRF) baseline comparison
-    python src/models/evaluate.py --error-only    # only generate results/error_analysis.md
+    python src/models/evaluate.py --stats-only    # print per-split (train/valid/test) entity & BIO label statistics only
+    python src/models/evaluate.py --error-only    # only generate results/error_analysis.md (includes label stats)
     python src/models/evaluate.py --baseline-only # only generate results/baseline_comparison.json
 """
 
@@ -159,8 +160,96 @@ def analyze_split(model, loader, id_to_label, id_to_token, unk_id, device, split
     }
 
 
-def render_markdown(report):
+def compute_split_label_stats(data, id_to_label, splits_csv_path: Path):
+    """Compute per-split BIO token counts and entity counts for train, valid, test, and ALL."""
+    label_names = [id_to_label[i] for i in range(len(id_to_label))]
+    doc_counts = {}
+    if splits_csv_path.is_file():
+        import csv
+        with splits_csv_path.open(encoding="utf-8-sig", newline="") as f:
+            doc_counts = Counter(r["split"].strip() for r in csv.DictReader(f))
+
+    stats = {}
+    for split in ("train", "valid", "test"):
+        labels_arr = data[f"{split}_label_ids"]
+        mask_arr = data[f"{split}_mask"]
+        bio_counts = {name: 0 for name in label_names}
+        ent_counts = {"PER": 0, "ORG": 0, "LOC": 0}
+        for i in range(labels_arr.shape[0]):
+            n = int(mask_arr[i].sum())
+            seq = [id_to_label[int(x)] for x in labels_arr[i, :n]]
+            for lbl in seq:
+                bio_counts[lbl] += 1
+            for et, _, _ in extract_entities(seq):
+                if et in ent_counts:
+                    ent_counts[et] += 1
+        total_tokens = sum(bio_counts.values())
+        total_ents = sum(ent_counts.values())
+        stats[split] = {
+            "documents": int(doc_counts.get(split, 0)),
+            "sentences": int(labels_arr.shape[0]),
+            "tokens": total_tokens,
+            "bio_counts": bio_counts,
+            "entity_counts": ent_counts,
+            "total_entities": total_ents,
+            "entity_token_ratio": round((total_tokens - bio_counts.get("O", 0)) / total_tokens, 4) if total_tokens else 0.0,
+        }
+
+    # Aggregate ALL
+    all_bio = {name: sum(stats[s]["bio_counts"][name] for s in ("train", "valid", "test")) for name in label_names}
+    all_ent = {et: sum(stats[s]["entity_counts"][et] for s in ("train", "valid", "test")) for et in ("PER", "ORG", "LOC")}
+    all_tok = sum(all_bio.values())
+    stats["ALL"] = {
+        "documents": sum(stats[s]["documents"] for s in ("train", "valid", "test")),
+        "sentences": sum(stats[s]["sentences"] for s in ("train", "valid", "test")),
+        "tokens": all_tok,
+        "bio_counts": all_bio,
+        "entity_counts": all_ent,
+        "total_entities": sum(all_ent.values()),
+        "entity_token_ratio": round((all_tok - all_bio.get("O", 0)) / all_tok, 4) if all_tok else 0.0,
+    }
+    return stats
+
+
+def render_split_stats_markdown(split_stats):
+    lines = [
+        "## Thống kê loại nhãn theo từng tập (`train` / `valid` / `test`)",
+        "",
+        "### 1. Thống kê mức thực thể (Entity-level)",
+        "",
+        "| Tập | Số bài | Số câu | PER | ORG | LOC | Tổng thực thể | % PER | % ORG | % LOC |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for sp in ("train", "valid", "test", "ALL"):
+        st = split_stats[sp]
+        ec = st["entity_counts"]
+        tot = max(1, st["total_entities"])
+        name = "**Tổng**" if sp == "ALL" else f"`{sp}`"
+        lines.append(
+            f"| {name} | {st['documents']} | {st['sentences']} | {ec['PER']} | {ec['ORG']} | {ec['LOC']} | "
+            f"{st['total_entities']} | {ec['PER']/tot*100:.1f}% | {ec['ORG']/tot*100:.1f}% | {ec['LOC']/tot*100:.1f}% |"
+        )
+    bio_cols = list(split_stats["ALL"]["bio_counts"].keys())
+    lines.extend([
+        "",
+        "### 2. Thống kê mức token BIO (Token-level)",
+        "",
+        "| Tập | " + " | ".join(bio_cols) + " | Tổng token | Tỷ lệ token thực thể |",
+        "|---|" + "|".join(["---:"] * (len(bio_cols) + 2)) + "|",
+    ])
+    for sp in ("train", "valid", "test", "ALL"):
+        st = split_stats[sp]
+        name = "**Tổng**" if sp == "ALL" else f"`{sp}`"
+        vals = " | ".join(str(st["bio_counts"][c]) for c in bio_cols)
+        lines.append(f"| {name} | {vals} | {st['tokens']} | {st['entity_token_ratio']*100:.2f}% |")
+    return lines
+
+
+def render_markdown(report, split_stats=None):
     lines = ["# Báo cáo phân tích lỗi mô hình BiLSTM-CRF", ""]
+    if split_stats:
+        lines.extend(render_split_stats_markdown(split_stats))
+        lines.append("")
     for split_name in ("valid", "test"):
         s = report[split_name]
         lines.extend([
@@ -212,7 +301,7 @@ def render_markdown(report):
     return "\n".join(lines) + "\n"
 
 
-def run_error_analysis(data, model_path, vocab_path, label_path, emb_path, md_out, json_out, device):
+def run_error_analysis(data, model_path, vocab_path, label_path, emb_path, splits_path, md_out, json_out, device):
     vocab = json.loads(vocab_path.read_text(encoding="utf-8"))
     id_to_token = {i: t for t, i in vocab.items()}
     label_to_id = json.loads(label_path.read_text(encoding="utf-8"))
@@ -230,12 +319,14 @@ def run_error_analysis(data, model_path, vocab_path, label_path, emb_path, md_ou
     ).to(device)
     model.load_state_dict(state_dict)
 
+    split_stats = compute_split_label_stats(data, id_to_label, splits_path)
     report = {
+        "split_label_stats": split_stats,
         "valid": analyze_split(model, load_split(data, "valid"), id_to_label, id_to_token, vocab["<UNK>"], device, "valid"),
         "test": analyze_split(model, load_split(data, "test"), id_to_label, id_to_token, vocab["<UNK>"], device, "test"),
     }
     md_out.parent.mkdir(parents=True, exist_ok=True)
-    md_out.write_text(render_markdown(report), encoding="utf-8")
+    md_out.write_text(render_markdown(report, split_stats=split_stats), encoding="utf-8")
     if json_out is not None:
         json_out.parent.mkdir(parents=True, exist_ok=True)
         json_out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -386,6 +477,7 @@ def main():
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=Path("data/processed/ner_sequences.npz"))
+    parser.add_argument("--splits", type=Path, default=Path("data/splits/document_splits.csv"))
     parser.add_argument("--model", type=Path, default=Path("models/best_model.pt"))
     parser.add_argument("--vocab", type=Path, default=Path("models/vocab.json"))
     parser.add_argument("--label-mapping", type=Path, default=Path("models/label_mapping.json"))
@@ -396,12 +488,27 @@ def main():
                         help="Optional path to also write raw JSON error analysis.")
     parser.add_argument("--baseline-out", type=Path, default=Path("results/baseline_comparison.json"))
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--stats-only", action="store_true",
+                      help="Print per-split entity & BIO label statistics without loading the model.")
     mode.add_argument("--error-only", action="store_true")
     mode.add_argument("--baseline-only", action="store_true")
     args = parser.parse_args()
 
-    device = "cuda" if torch.cuda.is_available() else "cpu"
     data = np.load(resolve(args.data))
+
+    if args.stats_only:
+        label_to_id = json.loads(resolve(args.label_mapping).read_text(encoding="utf-8"))
+        id_to_label = {i: l for l, i in label_to_id.items()}
+        split_stats = compute_split_label_stats(data, id_to_label, resolve(args.splits))
+        print("\n".join(render_split_stats_markdown(split_stats)))
+        if args.json_out is not None:
+            json_path = resolve(args.json_out)
+            json_path.parent.mkdir(parents=True, exist_ok=True)
+            json_path.write_text(json.dumps(split_stats, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print(f"\nWrote {json_path}")
+        return
+
+    device = "cuda" if torch.cuda.is_available() else "cpu"
 
     if not args.baseline_only:
         run_error_analysis(
@@ -410,6 +517,7 @@ def main():
             resolve(args.vocab),
             resolve(args.label_mapping),
             resolve(args.embedding),
+            resolve(args.splits),
             resolve(args.md_out),
             resolve(args.json_out) if args.json_out else None,
             device,

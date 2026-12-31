@@ -39,18 +39,60 @@ def write_csv(path, fieldnames, rows):
         writer.writerows(rows)
 
 
-def split_document_ids(document_ids, train_ratio, valid_ratio, seed):
+def split_fixed_document_counts(document_ids, train_count, valid_count, test_count, seed):
+    """Split documents by fixed document counts, preserving a 50-document test set."""
+    if train_count < 0 or valid_count < 0 or test_count < 0:
+        raise ValueError("Document counts must be non-negative.")
+    if len(document_ids) != train_count + valid_count + test_count:
+        raise ValueError(
+            f"Fixed split counts sum to {train_count + valid_count + test_count}, "
+            f"but there are {len(document_ids)} documents."
+        )
     shuffled = sorted(
         document_ids,
         key=lambda document_id: hashlib.sha256(f"{seed}:{document_id}".encode("utf-8")).digest(),
     )
-    train_end = int(len(shuffled) * train_ratio)
-    valid_end = train_end + int(len(shuffled) * valid_ratio)
+    train_end = train_count
+    valid_end = train_end + valid_count
     return {
         "train": shuffled[:train_end],
         "valid": shuffled[train_end:valid_end],
         "test": shuffled[valid_end:],
     }
+
+
+def read_split_manifest(path, known_ids, expected_test_count=50):
+    """Load and validate an existing document_splits.csv manifest without overwriting it."""
+    fields, rows = read_csv(path)
+    if not {"document_id", "split"}.issubset(fields):
+        raise ValueError("Split manifest must contain document_id and split.")
+    assignment = {}
+    for row in rows:
+        document_id = row["document_id"].strip()
+        split = row["split"].strip()
+        if not document_id or split not in {"train", "valid", "test"}:
+            raise ValueError(f"Invalid split row: {row}")
+        if document_id in assignment:
+            raise ValueError(f"Duplicate document_id in split manifest: {document_id}")
+        assignment[document_id] = split
+    manifest_ids = set(assignment)
+    if manifest_ids != known_ids:
+        missing = sorted(known_ids - manifest_ids)
+        extra = sorted(manifest_ids - known_ids)
+        raise ValueError(
+            f"Split manifest does not match documents; missing={missing[:20]}, extra={extra[:20]}"
+        )
+    splits = {
+        split: [document_id for document_id in sorted(known_ids, key=lambda x: (len(x), x))
+                if assignment[document_id] == split]
+        for split in ("train", "valid", "test")
+    }
+    if expected_test_count is not None and len(splits["test"]) != expected_test_count:
+        raise ValueError(
+            f"Fixed test split must contain {expected_test_count} documents, "
+            f"but manifest contains {len(splits['test'])}."
+        )
+    return splits, assignment
 
 
 def main():
@@ -60,8 +102,11 @@ def main():
     parser.add_argument("--tokenized", type=Path, default=Path("data/processed/tokenized_sentences.csv"))
     parser.add_argument("--output-dir", type=Path, default=Path("data/processed"))
     parser.add_argument("--split-dir", type=Path, default=Path("data/splits"))
-    parser.add_argument("--train-ratio", type=float, default=0.8)
-    parser.add_argument("--valid-ratio", type=float, default=0.1)
+    parser.add_argument("--recreate-splits", action="store_true",
+                        help="Recreate splits instead of preserving the existing split manifest.")
+    parser.add_argument("--train-document-count", type=int, default=128)
+    parser.add_argument("--valid-document-count", type=int, default=16)
+    parser.add_argument("--test-document-count", type=int, default=50)
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
 
@@ -71,8 +116,13 @@ def main():
     output_dir = args.output_dir if args.output_dir.is_absolute() else ROOT / args.output_dir
     split_dir = args.split_dir if args.split_dir.is_absolute() else ROOT / args.split_dir
 
-    if args.train_ratio <= 0 or args.valid_ratio < 0 or args.train_ratio + args.valid_ratio >= 1:
-        parser.error("Ratios must be non-negative and sum to less than 1, with train_ratio > 0.")
+    if not args.recreate_splits:
+        manifest_path = split_dir / "document_splits.csv"
+        if not manifest_path.is_file():
+            parser.error(
+                "Cannot find data/splits/document_splits.csv. "
+                "Use --recreate-splits to create a fixed split manifest."
+            )
     for path in paths:
         if not path.is_file():
             parser.error(f"Cannot find input CSV: {path}")
@@ -101,10 +151,23 @@ def main():
     if segmented_keys != tokenized_keys:
         raise ValueError("Segmented and tokenized CSV sentence rows or order do not match.")
 
-    splits = split_document_ids(document_ids, args.train_ratio, args.valid_ratio, args.seed)
-    assignment = {document_id: split for split, ids in splits.items() for document_id in ids}
-    manifest_rows = [{"document_id": document_id, "split": assignment[document_id]} for document_id in document_ids]
-    write_csv(split_dir / "document_splits.csv", ["document_id", "split"], manifest_rows)
+    if args.recreate_splits:
+        splits = split_fixed_document_counts(
+            document_ids,
+            args.train_document_count,
+            args.valid_document_count,
+            args.test_document_count,
+            args.seed,
+        )
+        assignment = {document_id: split for split, ids in splits.items() for document_id in ids}
+        manifest_rows = [{"document_id": document_id, "split": assignment[document_id]} for document_id in document_ids]
+        write_csv(split_dir / "document_splits.csv", ["document_id", "split"], manifest_rows)
+    else:
+        splits, assignment = read_split_manifest(
+            split_dir / "document_splits.csv",
+            known_ids,
+            expected_test_count=args.test_document_count,
+        )
 
     for split, ids in splits.items():
         write_id_list(split_dir / f"{split}_document_ids.txt", ids)
@@ -124,10 +187,14 @@ def main():
     corpus_path = output_dir / "corpus_w2v.txt"
     with corpus_path.open("w", encoding="utf-8", newline="\n") as handle:
         handle.write("".join(" ".join(tokens) + "\n" for tokens in corpus))
+    total_documents = len(document_ids)
+    actual_ratios = {
+        split: round(len(splits[split]) / total_documents, 6)
+        for split in ("train", "valid", "test")
+    }
     stats = {
         "seed": args.seed,
-        "ratios": {"train": args.train_ratio, "valid": args.valid_ratio,
-                   "test": round(1 - args.train_ratio - args.valid_ratio, 10)},
+        "ratios": actual_ratios,
         "documents": {split: len(ids) for split, ids in splits.items()},
         "sentences": {split: sum(1 for row in tokenized_rows if assignment[row["document_id"]] == split)
                       for split in splits},

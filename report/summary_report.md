@@ -5,61 +5,75 @@
 - 3 loại thực thể mục tiêu: **`PER`** (người), **`ORG`** (tổ chức), **`LOC`** (địa điểm) — tổng cộng 7 nhãn (`O`, `B-PER`, `I-PER`, `B-ORG`, `I-ORG`, `B-LOC`, `I-LOC`).
 - Kiến trúc chính: **Word2Vec (Skip-gram, 100 chiều)** + **BiLSTM hai chiều (`hidden_size=128`)** + **Linear-chain CRF** (có ràng buộc BIO hợp lệ và giải mã Viterbi).
 
-## 2. Dữ liệu và tiền xử lý
-- Nguồn dữ liệu: `160` bài báo tiếng Việt (`160` URL duy nhất) thu thập từ 5 báo điện tử (`VnExpress`, `Tuoi Tre`, `Thanh Nien`, `Dan Tri`, `VietnamNet`) thuộc 13 chuyên mục qua `src/crawl.py` → `data/raw/raw_documents.csv` (9 cột: `id, title, url, source, category, published_date, description, content, word_count`), sau đó làm sạch và tách thành `3.800` câu trong `segmented_documents.csv`.
-- Quy trình gán nhãn BIO: kết hợp gán nhãn tay theo guideline và hỗ trợ gán nhãn bán tự động (pre-labeling) bằng `src/finetune_electra.py` (fine-tune `NlpHUST/ner-vietnamese-electra-base` trên các bài đã gán tay, sau đó rà soát và kiểm toán thủ công toàn bộ 160 bài thành `data/annotation/ner_annotation_labeled.csv`).
-- Chia tập theo `document_id` (tỷ lệ 80/10/10, `seed=42`, **0 câu trùng chéo tập**):
-  - `train`: 128 bài (`3.055` câu có nhãn, `100.936` token)
-  - `valid`: 16 bài (`357` câu có nhãn, `11.580` token, `519` thực thể)
-  - `test`: 16 bài (`361` câu có nhãn, `12.464` token, `560` thực thể)
+## 2. Dữ liệu, mở rộng tập test lên 50 bài và tiền xử lý
+- Nguồn dữ liệu: `194` bài báo tiếng Việt (`194` URL duy nhất, gồm `160` bài ban đầu + `34` bài báo mới ID `161..194` thu thập bổ sung qua `src/preprocessing/crawl.py` từ Thanh Niên và Tuổi Trẻ trên 9 chuyên mục, 0 trùng URL/tiêu đề) → `4.131` câu trong `segmented_documents.csv`.
+- Quy trình gán nhãn BIO (`data/annotation/`):
+  - `40` bài gán tay chuẩn (`1..40`, lưu tại `ner_annotation_gold.csv`).
+  - Fine-tune `NlpHUST/ner-vietnamese-electra-base` bằng `src/annotated/finetune_electra.py` trên 40 bài chuẩn (`F1 dev = 0.918`: PER `1.000`, LOC `0.905`, ORG `0.852`) để gán nhãn bán tự động, sau đó rà soát cờ `review_flags` và kiểm toán lỗi BIO (`0` lỗi trên toàn bộ 194 bài trong `ner_annotation_prelabeled_electra.csv`).
+- Chia tập theo `document_id` (giữ nguyên `128 train / 16 valid`, bổ sung `34` bài mới vào `test` → **`50` bài test**, **0 câu trùng chéo tập** và **0 rò rỉ dữ liệu**; `prepare_w2v_corpus.py` mặc định đọc và khóa bảo toàn `data/splits/document_splits.csv` để tránh vô tình ghi đè):
+  - `train`: 128 bài (`3.055` câu, `100.936` token, `3.849` thực thể)
+  - `valid`: 16 bài (`357` câu, `11.580` token, `463` thực thể)
+  - `test`: 50 bài (`692` câu, `24.125` token, `1.018` thực thể)
 - Chuẩn hóa & tách token thống nhất (`src/preprocessing/tokenize_sentences.py`):
-  - Chuẩn hóa **Unicode NFC** toàn bộ dữ liệu (loại bỏ hoàn toàn 121 token NFD trong vocab).
-  - Tách rời dấu câu xung quanh nhưng giữ nguyên ngày tháng (`3/12`, `12-13/12`), số thập phân/hàng nghìn (`186.000`, `1,5`), viết tắt có dấu chấm (`TP.HCM`, `TS.BS`), chữ cái đầu tên người (`H.`, `Đ.`), viết tắt có gạch nối (`PGS-TS-BS`) và đơn vị (`đồng/lượng`).
-  - Vocabulary Word2Vec huấn luyện **chỉ trên tập `train`** (`100.695` token, `min_count=2`, `vector_size=100`, `window=5`, `epochs=20`, `sg=1`): **3.200 từ** (+ `<PAD>=0`, `<UNK>=1`).
+  - Chuẩn hóa **Unicode NFC** toàn bộ dữ liệu (0 token NFD trong vocab).
+  - Tách rời dấu câu xung quanh nhưng giữ nguyên ngày tháng (`3/12`, `12-13/12`), số (`186.000`, `1,5`), viết tắt có dấu chấm (`TP.HCM`, `TS.BS`), chữ cái đầu tên người (`H.`, `Đ.`), viết tắt có gạch nối (`PGS-TS-BS`) và đơn vị (`đồng/lượng`).
+  - Vocabulary Word2Vec huấn luyện **chỉ trên 128 bài `train`** (`100.695` token, `min_count=2`, `vector_size=100`, `window=5`, `epochs=20`, `sg=1`): **3.200 từ** (+ `<PAD>=0`, `<UNK>=1`).
 
-## 3. Quá trình rà soát và cải thiện (Ưu tiên 1 → 4)
-1. **Ưu tiên 1 — Sửa lỗi chạy lại & tái lập**:
-   - Sửa crash `hidden_dim` → `hidden_size` trong `src/models/train.py`, đồng bộ `dropout=0.5`, ghi `"config"` vào `train_results.json`, thêm `weights_only=True` cho `torch.load` và cờ `--eval-only`.
-   - Sửa import trong `tests/test_model.py` (`from src.models.model import BiLSTMCRF`).
-   - Tinh gọn thư mục `src/preprocessing/` từ **11 file xuống 5 file theo đúng 5 bước** (`clean_documents.py`, `split_sentences.py`, `tokenize_sentences.py`, `prepare_w2v_corpus.py`, `train_word2vec.py`), tích hợp bảo vệ URL/viết tắt + tự kiểm định ngay trong `split_sentences.py` và loại bỏ 2 file trung gian thừa (`sentences.csv`, `sentence_boundary_errors.csv`).
-   - Tối ưu `crf.py` để `log_likelihood()` chỉ validate đường BIO 1 lần/batch thay vì 3 lần.
-2. **Ưu tiên 2 — Đồng nhất NFC, tokenize & giảm OOV**:
-   - Loại bỏ 121 token NFD và ~1.270 token rác dính dấu câu khỏi vocab (`4.276` → `3.200` từ sạch).
-   - Giảm OOV tổng thể trên `test` từ `6.08%` → **`4.36%`** (`valid`: `7.46%` → `6.16%`).
-   - Chọn cấu hình `min_count=2`, không lowercase fallback theo **Valid F1** (tránh chọn siêu tham số theo Test).
-3. **Ưu tiên 3 — Kiểm toán nhãn & quy tắc kiểm định**:
-   - Sửa **63 token sai nhãn khách quan** (`train: 40`, `valid: 20`, `test: 3`), giữ nguyên các trường hợp hoán dụ/đa nghĩa đúng ngữ cảnh, bảo toàn **0 lỗi chuyển tiếp BIO**.
-   - Mở rộng regex lọc `Video:` / `Ảnh cắt từ clip`, kích hoạt `merge_initial_adjacency`, và nâng cấp `validate_segmentation.py` (kiểm tra thật `--errors` và báo cáo trung thực `broken_url_fragments=7`).
-4. **Ưu tiên 4 — Hoàn thiện suy luận, phân tích lỗi & đối chứng**:
-   - Bổ sung `requirements.txt`, `src/predict.py`, `demo/run_demo.py`, `tests/test_predict.py`.
-   - Bổ sung `src/models/evaluate.py` (tích hợp phân tích lỗi `results/error_analysis.md` và đối chứng baseline `results/baseline_comparison.json`), và gộp bước dựng `vocab`/`embedding_matrix` trực tiếp vào `src/models/prepare_ner_data.py`.
+## 3. Thống kê phân bố loại nhãn theo từng tập
 
-## 4. Kết quả thực nghiệm
+*(Xác minh nhanh bằng code: `python src/models/evaluate.py --stats-only` hoặc tái tạo toàn bộ báo cáo bằng `python src/models/evaluate.py --error-only`.)*
 
-### 4.1. Tiến triển qua các phiên bản (cùng split, `seed=42`)
-| Phiên bản | Vocab | Token NFD | Sửa nhãn | Valid F1 | ORG Valid | Test F1 | PER Test | ORG Test | LOC Test |
+### 3.1. Mức thực thể (Entity-level)
+| Tập | Số bài | Số câu | PER | ORG | LOC | Tổng thực thể | % PER | % ORG | % LOC |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Gốc (ban đầu) | 4.276 | 121 | 0 | 0.5808 | 0.4775 | 0.6981 | 0.6714 | 0.5908 | 0.7881 |
-| Sau Ưu tiên 2 (NFC + tokenize) | 3.200 | 0 | 0 | 0.5787 | 0.4749 | **0.7176** | 0.6909 | **0.5976** | **0.8140** |
-| **Sau Ưu tiên 3 (+ audit nhãn)** | **3.200** | **0** | **63** | **0.5844** | **0.5018** | **0.7086** | **0.6912** | 0.5879 | 0.8017 |
+| `train` | 128 | 3.055 | 1.288 | 1.161 | 1.400 | 3.849 | 33.5% | 30.2% | 36.4% |
+| `valid` | 16 | 357 | 182 | 165 | 116 | 463 | 39.3% | 35.6% | 25.1% |
+| `test` | 50 | 692 | 263 | 375 | 380 | 1.018 | 25.8% | 36.8% | 37.3% |
+| **Tổng** | **194** | **4.104** | **1.733** | **1.701** | **1.896** | **5.330** | **32.5%** | **31.9%** | **35.6%** |
 
-### 4.2. Đối chứng BiLSTM (không CRF) vs BiLSTM-CRF
-| Mô hình | Epoch tốt nhất | Valid F1 | Test F1 | PER F1 | ORG F1 | LOC F1 | Lỗi BIO (test) |
+### 3.2. Mức token BIO (Token-level)
+| Tập | O | B-PER | I-PER | B-ORG | I-ORG | B-LOC | I-LOC | Tổng token | Tỷ lệ token thực thể |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `train` | 91.312 | 1.288 | 1.203 | 1.161 | 3.139 | 1.400 | 1.433 | 100.936 | 9.53% |
+| `valid` | 10.513 | 182 | 158 | 165 | 340 | 116 | 106 | 11.580 | 9.21% |
+| `test` | 21.548 | 263 | 263 | 375 | 884 | 380 | 412 | 24.125 | 10.68% |
+| **Tổng** | **123.373** | **1.733** | **1.624** | **1.701** | **4.363** | **1.896** | **1.951** | **136.641** | **9.71%** |
+
+## 4. Quá trình hoàn thiện kỹ thuật
+1. **Sửa lỗi tái lập & kiểm thử**: sửa `hidden_dim` → `hidden_size` trong `train.py`, đồng bộ `dropout=0.5`, lưu `"config"`, thêm `weights_only=True`, sửa import trong `tests/test_model.py`, tối ưu `crf.py` chỉ validate đường BIO 1 lần/batch.
+2. **Chuẩn hóa NFC & giảm OOV**: thống nhất tokenizer NFC cho cả Word2Vec, dữ liệu NER và `predict.py`; loại bỏ hoàn toàn 121 token NFD và ~1.270 token rác dính dấu câu khỏi vocab (`4.276` → `3.200` từ sạch).
+3. **Tinh gọn kiến trúc repo & khóa bảo toàn split**:
+   - `src/preprocessing/`: thu gọn 11 file → 5 file chính (`clean_documents.py`, `split_sentences.py`, `tokenize_sentences.py`, `prepare_w2v_corpus.py`, `train_word2vec.py`) + `crawl.py`; khóa bảo toàn `document_splits.csv` (128/16/50) kèm unit test.
+   - `src/models/`: thu gọn 8 file → 5 file (`crf.py`, `model.py`, `prepare_ner_data.py`, `train.py`, `evaluate.py` có cờ `--stats-only`).
+   - `data/processed/`: giữ đúng 5 file cốt lõi; `results/`: giữ đúng 4 file đánh giá cốt lõi.
+4. **Mở rộng tập test 16 → 50 bài**: thu thập thêm 34 bài báo sạch (ID `161..194`), tách câu đạt Validation PASS (`331` câu, `0` mảnh vỡ URL), gán nhãn bằng ELECTRA fine-tune trên 40 bài gold + rà soát `review_flags` và kiểm toán NLP toàn diện (sửa 100% lỗi biên/nhãn khách quan, `0` lỗi BIO) rồi đánh giá lại toàn bộ trên tập test 50 bài (1.018 thực thể).
+
+## 5. Kết quả thực nghiệm trên tập `test` 50 bài (692 câu, 1.018 thực thể)
+
+### 5.1. Chi tiết theo từng loại thực thể (`BiLSTM-CRF`, epoch tốt nhất = 9)
+| Loại thực thể | Precision | Recall | F1 | Support |
+|---|---:|---:|---:|---:|
+| `PER` | 0.6602 | 0.6426 | 0.6513 | 263 |
+| `ORG` | 0.6396 | 0.5680 | 0.6017 | 375 |
+| `LOC` | 0.7659 | 0.7921 | 0.7788 | 380 |
+| **ALL** | **0.6955** | **0.6709** | **0.6830** | **1.018** |
+
+### 5.2. Đối chứng BiLSTM (không CRF) vs BiLSTM-CRF (`seed=42`, cùng split 128/16/50)
+| Mô hình | Epoch tốt nhất | Valid F1 (16 bài) | Test F1 (50 bài) | PER F1 | ORG F1 | LOC F1 | Lỗi BIO (test) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Word2Vec + BiLSTM (Softmax) | 13 | 0.4986 | 0.6288 | 0.5914 | 0.5280 | 0.7262 | 53 |
-| **Word2Vec + BiLSTM-CRF** | **9** | **0.5844** | **0.7086** | **0.6912** | **0.5879** | **0.8017** | **0** |
+| Word2Vec + BiLSTM (Softmax) | 18 | 0.5235 | 0.5979 | 0.6008 | 0.4858 | 0.7015 | 120 |
+| **Word2Vec + BiLSTM-CRF** | **9** | **0.6016** | **0.6830** | **0.6513** | **0.6017** | **0.7788** | **0** |
 
-Tầng CRF cải thiện **+8.58 F1 trên `valid`**, **+7.98 F1 trên `test`**, và loại bỏ hoàn toàn **53 lỗi chuyển tiếp BIO**.
+Tầng CRF cải thiện **+7.81 F1 trên `valid`**, **+8.51 F1 trên `test`**, và loại bỏ hoàn toàn **120 lỗi chuyển tiếp BIO**.
 
-## 5. Phân tích lỗi trọng yếu
+## 6. Phân tích lỗi trọng yếu
 - **Nút thắt lớn nhất là từ ngoài từ điển (OOV / `<UNK>`)**:
-  - Tập `valid`: Recall thực thể có `<UNK>` chỉ **`0.3694`** (268 thực thể) vs **`0.7371`** khi in-vocab (251 thực thể).
-  - Tập `test`: Recall thực thể có `<UNK>` là **`0.4813`** (187 thực thể) vs **`0.7855`** khi in-vocab (373 thực thể).
-- **Cơ cấu lỗi trên `test`**: `missed_fn=71`, `boundary_error=45`, `spurious_fp=44`, `type_confusion=40`, `boundary_and_type_error=21`.
-- **Nhầm lẫn nhãn phổ biến**: `ORG->LOC` và `ORG->PER` (do tổ chức nhiều từ, tên viết tắt hiếm hoặc chứa địa danh/tên người bên trong).
+  - Tập `valid`: Recall thực thể có `<UNK>` chỉ **`0.3846`** (247 thực thể) vs **`0.7870`** khi in-vocab (216 thực thể).
+  - Tập `test` (50 bài): Recall thực thể có `<UNK>` là **`0.4711`** (363 thực thể) vs **`0.7817`** khi in-vocab (655 thực thể).
+- **Cơ cấu lỗi trên tập `test` 50 bài**: `missed_fn=141`, `spurious_fp=125`, `boundary_error=97`, `type_confusion=54`, `boundary_and_type_error=43`.
+- **Nhầm lẫn nhãn phổ biến**: `PER->LOC` (14), `ORG->PER` (12), `ORG->LOC` (11) — chủ yếu xảy ra trên các tên riêng nước ngoài hoặc tổ chức chưa từng xuất hiện trong 128 bài train.
 
-## 6. Hạn chế và hướng phát triển tiếp
-1. **Giảm OOV thực thể**: bổ sung đặc trưng mức ký tự (Char-CNN/Char-BiLSTM) hoặc đặc trưng hình thái (viết hoa, chữ số, tiền tố/hậu tố) và dùng pretrained Word2Vec/FastText tiếng Việt huấn luyện trên kho văn bản lớn hơn.
-2. **Đánh giá ổn định hơn**: tập `valid`/`test` hiện chỉ có 16 bài báo/tập nên dao động mạnh giữa các seed; nên mở rộng dữ liệu gán nhãn hoặc dùng K-fold cross-validation theo `document_id`.
-3. **Đồng bộ dữ liệu gốc**: gán nhãn bổ sung 25 câu tin tức thật còn thiếu trong `ner_annotation_labeled.csv`, loại 7 mảnh vỡ URL khỏi `segmented_documents.csv`, và căn chỉnh lại phiên bản `sentence_id` của 4 tài liệu (`37, 57, 61, 122`).
-4. **Kiến trúc hiện đại hơn (so sánh mở rộng)**: fine-tune PhoBERT / XLM-RoBERTa cho NER tiếng Việt để đặt mốc tham chiếu trên cùng bộ dữ liệu.
+## 7. Hướng phát triển tiếp
+1. **Bổ sung đặc trưng mức ký tự (Char-CNN / Char-BiLSTM) hoặc đặc trưng viết hoa** để cải thiện recall của thực thể OOV (hiện chênh lệch >30 điểm recall giữa in-vocab và OOV).
+2. **Pretrained Word2Vec/FastText tiếng Việt lớn hơn** (giảm tỷ lệ `<UNK>` trên tên riêng hiếm).
+3. **So sánh mở rộng với PhoBERT / ELECTRA** đánh giá trực tiếp trên cùng tập `test` 50 bài (`document_splits.csv`).

@@ -19,9 +19,9 @@ Quy trình
 
 Ví dụ
 -----
-  python src/finetune_electra.py --input data/annotation/ner_annotation.csv --epochs 1 --limit-docs 1   # chạy thử
-  python src/finetune_electra.py --input data/annotation/ner_annotation.csv                           # chạy đầy đủ
-  python src/finetune_electra.py --input data/annotation/ner_annotation.csv --load-dir electra_ner_ft # dùng model đã lưu, không train lại
+  python src/annotated/finetune_electra.py --input data/annotation/ner_annotation.csv --epochs 1 --limit-docs 1   # chạy thử
+  python src/annotated/finetune_electra.py --input data/annotation/ner_annotation.csv                           # chạy đầy đủ
+  python src/annotated/finetune_electra.py --input data/annotation/ner_annotation.csv --load-dir electra_ner_ft # dùng model đã lưu, không train lại
 """
 from __future__ import annotations
 
@@ -162,7 +162,15 @@ class NerModel:
         self.max_subwords = max_subwords
         print(f"[model] Đang tải '{name_or_dir}'...")
         self.tokenizer = AutoTokenizer.from_pretrained(name_or_dir)
-        self.model = AutoModelForTokenClassification.from_pretrained(name_or_dir)
+        try:
+            self.model = AutoModelForTokenClassification.from_pretrained(name_or_dir, use_kernels=False)
+        except TypeError:
+            self.model = AutoModelForTokenClassification.from_pretrained(name_or_dir)
+        if hasattr(self.model, "set_use_kernels"):
+            try:
+                self.model.set_use_kernels(False)
+            except Exception:
+                pass
         if device == "auto":
             device = "cuda" if torch.cuda.is_available() else ("mps" if getattr(torch.backends, "mps", None) and torch.backends.mps.is_available() else "cpu")
         self.device = torch.device(device)

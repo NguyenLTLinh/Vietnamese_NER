@@ -1,9 +1,9 @@
-"""Collect Vietnamese news articles (RSS + full article content) into data/raw/raw_documents.csv.
+"""Collect Vietnamese news articles (RSS + full article content) into CSV.
 
 Matches the 9-column schema used by the preprocessing pipeline:
     id, title, url, source, category, published_date, description, content, word_count
 
-Supported sources (5 outlets, 13 category slugs):
+Supported sources (5 outlets):
     - VnExpress   (vnexpress.net)
     - Tuoi Tre    (tuoitre.vn)
     - Thanh Nien  (thanhnien.vn)
@@ -11,8 +11,8 @@ Supported sources (5 outlets, 13 category slugs):
     - VietnamNet  (vietnamnet.vn)
 
 Examples:
-    python src/crawl.py --source all --max-per-source 32
-    python src/crawl.py --source vnexpress --max-per-source 10 --output data/raw/sample.csv
+    python src/preprocessing/crawl.py --source all --max-per-source 32
+    python src/preprocessing/crawl.py --existing data/raw/raw_documents.csv --output data/raw/new_34.csv --target-new 34
 
 Requires: pip install requests
 """
@@ -35,7 +35,7 @@ from urllib.parse import urlsplit, urlunsplit
 import requests
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 COLUMNS = [
     "id",
     "title",
@@ -117,14 +117,27 @@ SOURCE_CONFIG = {
         "content_classes": ("maincontent", "main-content"),
         "feeds": {
             "thoi-su": "https://vietnamnet.vn/rss/thoi-su.rss",
+            "the-gioi": "https://vietnamnet.vn/rss/the-gioi.rss",
+            "kinh-doanh": "https://vietnamnet.vn/rss/kinh-doanh.rss",
+            "phap-luat": "https://vietnamnet.vn/rss/phap-luat.rss",
+            "giao-duc": "https://vietnamnet.vn/rss/giao-duc.rss",
+            "suc-khoe": "https://vietnamnet.vn/rss/suc-khoe.rss",
+            "giai-tri": "https://vietnamnet.vn/rss/giai-tri.rss",
+            "the-thao": "https://vietnamnet.vn/rss/the-thao.rss",
         },
     },
 }
 
-USER_AGENT = "VietnameseNERCrawler/1.0 (+https://github.com/NguyenLTLinh/Vietnamese_NER)"
+USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 TAG_RE = re.compile(r"<[^>]+>")
 SPACE_RE = re.compile(r"[ \t\r\f\v]+")
 SKIP_TAGS = {"script", "style", "noscript", "figure", "figcaption", "table", "aside", "nav", "footer", "header"}
+VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
+SKIP_CLASS_TOKENS = ("box-star", "give-star", "modal", "popup", "box-comment", "box-relate")
+BOILERPLATE_RE = re.compile(
+    r"(?:Tặng sao|Chuyển sao|Bạn đang có:\s*\d+\s*sao|Số sao không đủ|Nạp thêm|Đăng nhập để|Bình luận của bạn)",
+    re.I,
+)
 
 
 def resolve(path: Path) -> Path:
@@ -140,6 +153,10 @@ def clean_inline(text: str) -> str:
 def normalize_url(url: str) -> str:
     parsed = urlsplit((url or "").strip())
     return urlunsplit((parsed.scheme, parsed.netloc.lower(), parsed.path.rstrip("/"), "", ""))
+
+
+def normalize_title(title: str) -> str:
+    return clean_inline(title).lower()
 
 
 def xml_field(node: ET.Element, name: str) -> str:
@@ -182,10 +199,13 @@ class ArticleBodyExtractor(HTMLParser):
 
     def handle_starttag(self, tag: str, attrs: List[Tuple[str, Optional[str]]]) -> None:
         tag = tag.lower()
+        if tag in VOID_TAGS:
+            return
         attr_map = dict(attrs)
-        classes = set((attr_map.get("class") or "").split())
+        raw_class = (attr_map.get("class") or "").lower()
+        classes = set(raw_class.split())
 
-        if self.skip_depth > 0 or tag in SKIP_TAGS:
+        if self.skip_depth > 0 or tag in SKIP_TAGS or any(tok in raw_class for tok in SKIP_CLASS_TOKENS):
             self.skip_depth += 1
             return
 
@@ -205,13 +225,15 @@ class ArticleBodyExtractor(HTMLParser):
 
     def handle_endtag(self, tag: str) -> None:
         tag = tag.lower()
+        if tag in VOID_TAGS:
+            return
         if self.skip_depth > 0:
             self.skip_depth -= 1
             return
 
         if tag == "p" and self.in_p:
             para = clean_inline(" ".join(self.buf))
-            if para:
+            if para and not BOILERPLATE_RE.search(para):
                 if self.target_depth > 0:
                     self.target_paragraphs.append(para)
                 elif self.article_depth > 0:
@@ -242,7 +264,7 @@ def fetch_article_content(
     session: requests.Session,
     url: str,
     content_classes: Tuple[str, ...],
-    timeout: int = 15,
+    timeout: int = 8,
 ) -> str:
     response = session.get(url, timeout=timeout)
     response.raise_for_status()
@@ -254,8 +276,7 @@ def read_existing_csv(path: Path) -> List[Dict[str, str]]:
     if not path.is_file():
         return []
     with path.open(encoding="utf-8-sig", newline="") as handle:
-        reader = csv.DictReader(handle)
-        return list(reader)
+        return list(csv.DictReader(handle))
 
 
 def write_csv_atomic(path: Path, rows: List[Dict[str, object]]) -> None:
@@ -279,46 +300,82 @@ def write_csv_atomic(path: Path, rows: List[Dict[str, object]]) -> None:
 def crawl_sources(
     sources: List[str],
     output_path: Path,
+    existing_path: Optional[Path] = None,
     max_per_source: int = 32,
-    min_words: int = 80,
-    delay: float = 0.5,
+    target_new: Optional[int] = None,
+    min_words: int = 100,
+    delay: float = 0.4,
     overwrite: bool = False,
 ) -> List[Dict[str, object]]:
-    existing = [] if overwrite else read_existing_csv(output_path)
-    seen_urls = {normalize_url(row.get("url", "")) for row in existing if row.get("url")}
-    next_id = max((int(r["id"]) for r in existing if str(r.get("id", "")).isdigit()), default=0) + 1
-    all_rows: List[Dict[str, object]] = list(existing)
+    ref_rows = read_existing_csv(existing_path) if existing_path else ([] if overwrite else read_existing_csv(output_path))
+    out_existing = [] if (overwrite or (existing_path and existing_path.resolve() != output_path.resolve())) else list(ref_rows)
+    seen_urls = {normalize_url(row.get("url", "")) for row in ref_rows + out_existing if row.get("url")}
+    seen_titles = {normalize_title(row.get("title", "")) for row in ref_rows + out_existing if row.get("title")}
+    next_id = max((int(r["id"]) for r in ref_rows + out_existing if str(r.get("id", "")).isdigit()), default=0) + 1
+    all_rows: List[Dict[str, object]] = list(out_existing)
+
+    # Distribute target_new evenly across sources when requested
+    per_source_new_targets: Dict[str, int] = {}
+    if target_new is not None:
+        base, rem = divmod(target_new, len(sources))
+        for idx, s in enumerate(sources):
+            per_source_new_targets[s] = base + (1 if idx < rem else 0)
 
     session = requests.Session()
     session.headers.update({"User-Agent": USER_AGENT})
+    total_new_added = 0
 
     for src_key in sources:
+        if target_new is not None and total_new_added >= target_new:
+            break
         cfg = SOURCE_CONFIG[src_key]
         display_name = cfg["display_name"]
         domain = cfg["domain"]
         feeds = cfg["feeds"]
-        per_feed_quota = max(1, (max_per_source + len(feeds) - 1) // len(feeds))
-        collected_for_source = sum(1 for r in all_rows if r.get("source") == display_name)
-        print(f"\n[{display_name}] existing={collected_for_source}/{max_per_source}", flush=True)
 
+        if target_new is not None:
+            want_new = min(per_source_new_targets[src_key], target_new - total_new_added)
+            source_new = 0
+            per_feed_quota = max(1, (want_new + len(feeds) - 1) // len(feeds))
+            print(f"\n[{display_name}] target_new={want_new}", flush=True)
+        else:
+            collected_for_source = sum(1 for r in all_rows if r.get("source") == display_name)
+            want_new = max(0, max_per_source - collected_for_source)
+            source_new = 0
+            per_feed_quota = max(1, (max_per_source + len(feeds) - 1) // len(feeds))
+            print(f"\n[{display_name}] existing={collected_for_source}/{max_per_source}", flush=True)
+
+        consecutive_rss_errors = 0
         for category, rss_url in feeds.items():
-            if collected_for_source >= max_per_source:
+            if source_new >= want_new:
                 break
             try:
-                rss_resp = session.get(rss_url, timeout=15)
+                rss_resp = session.get(rss_url, timeout=8)
                 rss_resp.raise_for_status()
                 items = list(parse_rss(rss_resp.content))
+                consecutive_rss_errors = 0
             except (requests.RequestException, ET.ParseError) as exc:
                 print(f"  {category}: RSS error ({exc})", flush=True)
+                consecutive_rss_errors += 1
+                if consecutive_rss_errors >= 2:
+                    print(f"  Skipping remaining feeds for {display_name} after repeated RSS errors.", flush=True)
+                    break
                 continue
 
             added_in_cat = 0
+            attempts = 0
             for title, url, published_date, description in items:
-                if collected_for_source >= max_per_source or added_in_cat >= per_feed_quota:
+                if source_new >= want_new or added_in_cat >= per_feed_quota or attempts >= 10:
                     break
                 host = urlsplit(url).hostname or ""
-                if url in seen_urls or (host != domain and not host.endswith("." + domain)):
+                norm_t = normalize_title(title)
+                if (
+                    url in seen_urls
+                    or norm_t in seen_titles
+                    or (host != domain and not host.endswith("." + domain))
+                ):
                     continue
+                attempts += 1
                 try:
                     content = fetch_article_content(session, url, cfg["content_classes"])
                 except requests.RequestException:
@@ -344,16 +401,75 @@ def crawl_sources(
                     "word_count": str(word_count),
                 })
                 seen_urls.add(url)
+                seen_titles.add(norm_t)
                 next_id += 1
-                collected_for_source += 1
+                source_new += 1
+                total_new_added += 1
                 added_in_cat += 1
                 if delay > 0:
                     time.sleep(delay)
 
-            print(f"  {category}: +{added_in_cat} (source total: {collected_for_source}/{max_per_source})", flush=True)
+            print(f"  {category}: +{added_in_cat} (added for {display_name}: {source_new}/{want_new})", flush=True)
+
+    # Top-up pass if any source fell short of its share when target_new is set
+    if target_new is not None and total_new_added < target_new:
+        print(f"\n[Top-up] Need {target_new - total_new_added} more articles...", flush=True)
+        for src_key in sources:
+            if total_new_added >= target_new:
+                break
+            cfg = SOURCE_CONFIG[src_key]
+            display_name, domain = cfg["display_name"], cfg["domain"]
+            consec_err = 0
+            for category, rss_url in cfg["feeds"].items():
+                if total_new_added >= target_new:
+                    break
+                try:
+                    rss_resp = session.get(rss_url, timeout=8)
+                    rss_resp.raise_for_status()
+                    items = list(parse_rss(rss_resp.content))
+                    consec_err = 0
+                except (requests.RequestException, ET.ParseError):
+                    consec_err += 1
+                    if consec_err >= 2:
+                        break
+                    continue
+                attempts = 0
+                for title, url, published_date, description in items:
+                    if total_new_added >= target_new or attempts >= 15:
+                        break
+                    host = urlsplit(url).hostname or ""
+                    norm_t = normalize_title(title)
+                    if url in seen_urls or norm_t in seen_titles or (host != domain and not host.endswith("." + domain)):
+                        continue
+                    attempts += 1
+                    try:
+                        content = fetch_article_content(session, url, cfg["content_classes"])
+                    except requests.RequestException:
+                        continue
+                    full_content = f"{description}\n{content}" if (src_key == "vnexpress" and description and content and not content.startswith(description[:30])) else content
+                    word_count = len(full_content.split())
+                    if word_count < min_words:
+                        continue
+                    all_rows.append({
+                        "id": str(next_id),
+                        "title": title,
+                        "url": url,
+                        "source": display_name,
+                        "category": category,
+                        "published_date": published_date,
+                        "description": description,
+                        "content": full_content,
+                        "word_count": str(word_count),
+                    })
+                    seen_urls.add(url)
+                    seen_titles.add(norm_t)
+                    next_id += 1
+                    total_new_added += 1
+                    if delay > 0:
+                        time.sleep(delay)
 
     write_csv_atomic(output_path, all_rows)
-    print(f"\nSaved {len(all_rows)} documents to {output_path}", flush=True)
+    print(f"\nAdded {total_new_added} new articles. Saved {len(all_rows)} rows to {output_path}", flush=True)
     return all_rows
 
 
@@ -364,10 +480,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", choices=["all", *SOURCE_CONFIG], default="all")
     parser.add_argument("--max-per-source", type=int, default=32,
-                        help="Target number of articles per news outlet (default: 32, total 160 across 5 outlets).")
-    parser.add_argument("--min-words", type=int, default=80,
+                        help="Target total articles per outlet when --target-new is not set (default: 32).")
+    parser.add_argument("--target-new", type=int, default=None,
+                        help="Collect exactly N new articles balanced across selected sources.")
+    parser.add_argument("--existing", type=Path, default=None,
+                        help="Existing raw CSV used to deduplicate URLs/titles and continue IDs.")
+    parser.add_argument("--min-words", type=int, default=100,
                         help="Skip articles shorter than this word count.")
-    parser.add_argument("--delay", type=float, default=0.5,
+    parser.add_argument("--delay", type=float, default=0.4,
                         help="Delay in seconds between article requests.")
     parser.add_argument("--output", type=Path, default=Path("data/raw/raw_documents.csv"))
     parser.add_argument("--overwrite", action="store_true",
@@ -376,11 +496,15 @@ def main():
 
     if args.max_per_source < 1:
         parser.error("--max-per-source must be positive.")
+    if args.target_new is not None and args.target_new < 1:
+        parser.error("--target-new must be positive.")
     sources = list(SOURCE_CONFIG) if args.source == "all" else [args.source]
     crawl_sources(
         sources=sources,
         output_path=resolve(args.output),
+        existing_path=resolve(args.existing) if args.existing else None,
         max_per_source=args.max_per_source,
+        target_new=args.target_new,
         min_words=args.min_words,
         delay=args.delay,
         overwrite=args.overwrite,
