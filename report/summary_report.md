@@ -12,7 +12,7 @@
   - `train`: 128 bài (`3.055` câu có nhãn, `100.936` token)
   - `valid`: 16 bài (`357` câu có nhãn, `11.580` token, `519` thực thể)
   - `test`: 16 bài (`361` câu có nhãn, `12.464` token, `560` thực thể)
-- Chuẩn hóa & tách token thống nhất (`src/preprocessing/text_utils.py`):
+- Chuẩn hóa & tách token thống nhất (`src/preprocessing/tokenize_sentences.py`):
   - Chuẩn hóa **Unicode NFC** toàn bộ dữ liệu (loại bỏ hoàn toàn 121 token NFD trong vocab).
   - Tách rời dấu câu xung quanh nhưng giữ nguyên ngày tháng (`3/12`, `12-13/12`), số thập phân/hàng nghìn (`186.000`, `1,5`), viết tắt có dấu chấm (`TP.HCM`, `TS.BS`), chữ cái đầu tên người (`H.`, `Đ.`), viết tắt có gạch nối (`PGS-TS-BS`) và đơn vị (`đồng/lượng`).
   - Vocabulary Word2Vec huấn luyện **chỉ trên tập `train`** (`100.695` token, `min_count=2`, `vector_size=100`, `window=5`, `epochs=20`, `sg=1`): **3.200 từ** (+ `<PAD>=0`, `<UNK>=1`).
@@ -21,7 +21,7 @@
 1. **Ưu tiên 1 — Sửa lỗi chạy lại & tái lập**:
    - Sửa crash `hidden_dim` → `hidden_size` trong `src/models/train.py`, đồng bộ `dropout=0.5`, ghi `"config"` vào `train_results.json`, thêm `weights_only=True` cho `torch.load` và cờ `--eval-only`.
    - Sửa import trong `tests/test_model.py` (`from src.models.model import BiLSTMCRF`).
-   - Sửa `ROOT` (`parents[1]` → `parents[2]`) trong `prepare_w2v_corpus.py`, `train_word2vec.py`, `evaluate_word2vec.py`.
+   - Tinh gọn thư mục `src/preprocessing/` từ **11 file xuống 5 file theo đúng 5 bước** (`clean_documents.py`, `split_sentences.py`, `tokenize_sentences.py`, `prepare_w2v_corpus.py`, `train_word2vec.py`), tích hợp bảo vệ URL/viết tắt + tự kiểm định ngay trong `split_sentences.py` và loại bỏ 2 file trung gian thừa (`sentences.csv`, `sentence_boundary_errors.csv`).
    - Tối ưu `crf.py` để `log_likelihood()` chỉ validate đường BIO 1 lần/batch thay vì 3 lần.
 2. **Ưu tiên 2 — Đồng nhất NFC, tokenize & giảm OOV**:
    - Loại bỏ 121 token NFD và ~1.270 token rác dính dấu câu khỏi vocab (`4.276` → `3.200` từ sạch).

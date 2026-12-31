@@ -13,7 +13,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from src.models.model import BiLSTMCRF, load_embedding_matrix
-from src.preprocessing.text_utils import tokenize_text
+from src.preprocessing.tokenize_sentences import tokenize_text
 
 
 def resolve_path(path: Path) -> Path:

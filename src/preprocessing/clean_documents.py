@@ -6,9 +6,9 @@ import re
 from pathlib import Path
 
 try:
-    from .text_utils import normalize_line, normalize_nfc
+    from .tokenize_sentences import normalize_line, normalize_nfc
 except ImportError:
-    from text_utils import normalize_line, normalize_nfc
+    from tokenize_sentences import normalize_line, normalize_nfc
 
 
 PHOTO = re.compile(r'(?:Ảnh(?:\s+minh\s+họa|\s+cắt\s+từ\s+clip)?|Nguồn(?:\s+ảnh)?|Video)\s*:', re.I)

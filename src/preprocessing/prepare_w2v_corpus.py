@@ -11,6 +11,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def display_path(path):
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return str(path)
+
+
 def read_csv(path):
     with path.open(encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle)
@@ -118,7 +125,8 @@ def main():
 
     output_dir.mkdir(parents=True, exist_ok=True)
     corpus_path = output_dir / "corpus_w2v.txt"
-    corpus_path.write_text("".join(" ".join(tokens) + "\n" for tokens in corpus), encoding="utf-8")
+    with corpus_path.open("w", encoding="utf-8", newline="\n") as handle:
+        handle.write("".join(" ".join(tokens) + "\n" for tokens in corpus))
     stats = {
         "seed": args.seed,
         "ratios": {"train": args.train_ratio, "valid": args.valid_ratio,
@@ -134,8 +142,8 @@ def main():
             )
             for split in splits
         },
-        "corpus_file": str(corpus_path.relative_to(ROOT)),
-        "split_manifest": str((split_dir / "document_splits.csv").relative_to(ROOT)),
+        "corpus_file": display_path(corpus_path),
+        "split_manifest": display_path(split_dir / "document_splits.csv"),
     }
     (output_dir / "corpus_w2v_stats.json").write_text(
         json.dumps(stats, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"

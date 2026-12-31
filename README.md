@@ -23,17 +23,11 @@ Vietnamese_NER-main/
 │   ├── crawl.py                               # Thu thập bài báo từ 5 trang tin (RSS + nội dung) ra raw_documents.csv
 │   ├── finetune_electra.py                    # Hỗ trợ gán nhãn bán tự động (fine-tune ELECTRA trên bài đã gán tay)
 │   ├── preprocessing/
-│   │   ├── text_utils.py                      # Chuẩn hóa Unicode NFC & tokenizer dùng chung
-│   │   ├── clean_documents.py                 # Làm sạch văn bản & lọc chú thích ảnh/video/UI
-│   │   ├── split_sentences.py                 # Tách câu tiếng Việt (Underthesea)
-│   │   ├── audit_sentence_boundaries.py       # Rà soát biên câu nghi lỗi
-│   │   ├── correct_sentence_boundaries.py     # Sửa biên câu đã kiểm toán
-│   │   ├── validate_segmentation.py           # Kiểm định tách câu, kiểm tra lỗi & mảnh URL
-│   │   ├── tokenize_sentences.py              # Tách token thống nhất (NFC + tách dấu câu)
-│   │   ├── prepare_annotation.py              # Xuất bảng gán nhãn CSV
-│   │   ├── prepare_w2v_corpus.py              # Chia split & xuất corpus Word2Vec (chỉ tập train)
-│   │   ├── train_word2vec.py                  # Huấn luyện Word2Vec
-│   │   └── evaluate_word2vec.py               # Đánh giá định tính Word2Vec
+│   │   ├── clean_documents.py                 # Bước 1: Làm sạch văn bản thô & chuẩn hóa Unicode NFC
+│   │   ├── split_sentences.py                 # Bước 2: Tách câu (Underthesea) + bảo vệ URL/viết tắt + kiểm định
+│   │   ├── tokenize_sentences.py              # Bước 3: Tách token thống nhất (NFC) & xuất bảng gán nhãn BIO
+│   │   ├── prepare_w2v_corpus.py              # Bước 4: Chia split theo document_id & xuất corpus W2V (chỉ train)
+│   │   └── train_word2vec.py                  # Bước 5: Huấn luyện Word2Vec & xuất báo cáo đánh giá
 │   ├── models/
 │   │   ├── build_vocab.py                     # Xây dựng vocab.json & label_mapping.json
 │   │   ├── build_embedding_matrix.py          # Tạo embedding_matrix.npy
@@ -96,6 +90,11 @@ python src\models\compare_baselines.py
 # (Tùy chọn) Thu thập bài báo từ 5 nguồn tin (VnExpress, Tuoi Tre, Thanh Nien, Dan Tri, VietnamNet)
 python src\crawl.py --source all --max-per-source 32 --output data\raw\raw_documents.csv
 
+# (Tùy chọn) Tiền xử lý từ raw_documents.csv -> segmented -> tokenized (+ xuất bảng gán nhãn)
+python src\preprocessing\clean_documents.py data\raw\raw_documents.csv --output-dir data\processed
+python src\preprocessing\split_sentences.py
+python src\preprocessing\tokenize_sentences.py --annotation-output data\annotation\ner_annotation.csv
+
 # (Tùy chọn) Hỗ trợ gán nhãn bán tự động bằng ELECTRA cho các bài chưa có nhãn trong CSV
 python src\finetune_electra.py --input data\annotation\ner_annotation.csv
 
@@ -103,7 +102,6 @@ python src\finetune_electra.py --input data\annotation\ner_annotation.csv
 python src\preprocessing\tokenize_sentences.py
 python src\preprocessing\prepare_w2v_corpus.py
 python src\preprocessing\train_word2vec.py
-python src\preprocessing\evaluate_word2vec.py
 python src\models\build_vocab.py
 python src\models\build_embedding_matrix.py
 python src\models\prepare_ner_data.py
