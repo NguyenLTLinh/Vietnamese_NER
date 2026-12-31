@@ -1,0 +1,40 @@
+{
+  "annotation_file": "data\\annotation\\ner_annotation_labeled.csv",
+  "segmented_file": "data\\processed\\segmented_documents.csv",
+  "split_manifest": "data\\splits\\document_splits.csv",
+  "output_file": "data\\processed\\ner_sequences.npz",
+  "documents": {
+    "train": 128,
+    "valid": 16,
+    "test": 50
+  },
+  "sentences": {
+    "train": 3055,
+    "valid": 357,
+    "test": 1217
+  },
+  "tokens": {
+    "train": 100936,
+    "valid": 11580,
+    "test": 48197
+  },
+  "unk_tokens": {
+    "train": 2045,
+    "valid": 713,
+    "test": 2150
+  },
+  "unk_rate": {
+    "train": 0.02026,
+    "valid": 0.061572,
+    "test": 0.044609
+  },
+  "lowercase_fallback": false,
+  "missing_segmented_annotation_sentences": 43,
+  "split_manifest_documents_not_in_annotation": [],
+  "padding_id": 0,
+  "unknown_id": 1,
+  "embedding_shape": [
+    3202,
+    100
+  ]
+}

@@ -1,0 +1,8 @@
+﻿check,status,details
+document_count,PASS,"cleaned=194, segmented=194"
+sentence_count,PASS,total=4590
+sentence_id_continuous,PASS,PASS
+content_preserved,PASS,PASS
+no_embedded_newlines,PASS,found=0
+broken_url_fragments,PASS,found=0
+validation,PASS,sentence segmentation validation
