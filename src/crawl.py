@@ -3,12 +3,13 @@
 Matches the 9-column schema used by the preprocessing pipeline:
     id, title, url, source, category, published_date, description, content, word_count
 
-Supported sources (5 outlets, 13 category slugs):
+Supported sources (6 outlets):
     - VnExpress   (vnexpress.net)
     - Tuoi Tre    (tuoitre.vn)
     - Thanh Nien  (thanhnien.vn)
     - Dan Tri     (dantri.com.vn)
     - VietnamNet  (vietnamnet.vn)
+    - VietnamPlus (vietnamplus.vn)
 
 Examples:
     python src/crawl.py --source all --max-per-source 32
@@ -117,6 +118,22 @@ SOURCE_CONFIG = {
         "content_classes": ("maincontent", "main-content"),
         "feeds": {
             "thoi-su": "https://vietnamnet.vn/rss/thoi-su.rss",
+        },
+    },
+    "vietnamplus": {
+        "display_name": "VietnamPlus",
+        "domain": "vietnamplus.vn",
+        "content_classes": ("article__body", "cms-body"),
+        "feeds": {
+            "thoi-su": "https://www.vietnamplus.vn/rss/thoi-su.rss",
+            "the-gioi": "https://www.vietnamplus.vn/rss/the-gioi.rss",
+            "kinh-te": "https://www.vietnamplus.vn/rss/kinh-te.rss",
+            "van-hoa": "https://www.vietnamplus.vn/rss/van-hoa.rss",
+            "the-thao": "https://www.vietnamplus.vn/rss/the-thao.rss",
+            "suc-khoe": "https://www.vietnamplus.vn/rss/suc-khoe.rss",
+            "phap-luat": "https://www.vietnamplus.vn/rss/phap-luat.rss",
+            "doi-song": "https://www.vietnamplus.vn/rss/doi-song.rss",
+            "giao-duc": "https://www.vietnamplus.vn/rss/giao-duc.rss",
         },
     },
 }
