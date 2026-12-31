@@ -1,0 +1,228 @@
+# Báo cáo làm sạch dữ liệu
+
+- Nguồn: `data\raw\raw_documents.csv`
+- Số tài liệu: 194
+- Cột: id, title, url, source, category, published_date, description, content, word_count
+- ID giữ nguyên thứ tự: True
+- Dòng nhiễu đã bỏ: 204
+- ID có content rỗng: []
+- Số sai lệch word_count đáng chú ý: 6
+
+## Quy tắc
+- Chuẩn hóa Unicode NFC, chuẩn hóa khoảng trắng và bỏ dòng rỗng dư.
+- Bỏ dòng chú thích ảnh/video/clip hoặc dòng giao diện độc lập.
+- Giữ word_count nguồn; đối chiếu với số từ phân cách bằng khoảng trắng.
+
+## Dòng đã loại
+- ID 1, dòng 5: Đường dây 220 kV Kiên Bình - Phú Quốc đưa điện ra đặc khu Phú Quốc. Ảnh: Đình Hoàng
+- ID 2, dòng 1: Quang cảnh buổi làm việc - Ảnh: TTXVN
+- ID 4, dòng 5: Sở An toàn thực phẩm TPHCM tăng cường công tác kiểm tra tại các lễ hội dịp cao điểm cuối năm (Ảnh minh họa: Cộng tác viên).
+- ID 4, dòng 11: Thực phẩm kinh doanh dịch vụ ăn uống tại các lễ hội sẽ được cơ quan chức năng tập trung kiểm soát (Ảnh: Mỹ Trâm).
+- ID 4, dòng 15: Ban tổ chức cho biết, công tác an toàn thực phẩm tại chương trình Ngày của Phở sẽ được đặc biệt chú trọng (Ảnh: Quang Định).
+- ID 6, dòng 6: Video cảnh sát khống chế người mẹ hôm 30/11. Nguồn: X/@Mappy6984
+- ID 7, dòng 1: Công an xã Óc Eo xử phạt 12,5 triệu đồng đối với anh A. (30 tuổi, ở xã Óc Eo, An Giang) vì đăng tải nội dung sai sự thật trên không gian mạng xã hội - Ảnh: CACC
+- ID 9, dòng 5: Các sản phẩm tinh dầu từ quế, hồi, gừng... của Vinasamex trưng bày tại một triển lãm ở TPHCM mới đây (Ảnh: DN).
+- ID 9, dòng 19: Chế biến sầu riêng xuất khẩu tại nhà máy Chánh Thu (Ảnh: DN).
+- ID 11, dòng 4: Công nhân làm việc tại một nhà máy sản xuất bông tại TP HCM, tháng 4/2025. Ảnh: Quỳnh Trần
+- ID 12, dòng 1: SHB là ngân hàng Việt Nam đầu tiên phát hành trái phiếu bằng đồng đô la Singapore - Ảnh: SHB
+- ID 12, dòng 7: Tổng giám đốc SHB Ngô Thu Hà phát biểu tại SGX - Ảnh: SHB
+- ID 12, dòng 10: Ông Pol de Win, đại diện cấp cao SGX Group, chia sẻ tại sự kiện - Ảnh: SHB
+- ID 12, dòng 18: Việc phát hành và niêm yết trái phiếu tại Singapore giúp SHB có thêm kênh huy động vốn trung và dài hạn bằng ngoại tệ - Ảnh: SHB
+- ID 14, dòng 1: Thủ tướng Đan Mạch Mette Frederiksen (Ảnh: Reuters).
+- ID 16, dòng 7: Công an tống đạt quyết định với chị Huyền. Ảnh: Công an Sơn La
+- ID 17, dòng 1: Người phát ngôn Điện Kremlin Dmitry Peskov - Ảnh: TASS
+- ID 17, dòng 12: Nhân viên y tế đưa một người bị thương ra khỏi trung tâm thương mại để chuyển lên xe cấp cứu, sau vụ tấn công bằng drone khiến ít nhất 4 người thiệt mạng và nhiều người khác bị thương tại Kiev, Ukraine ngày 3-12-2026 - Ảnh: AFP
+- ID 19, dòng 7: Hai đối tượng cướp ngân hàng ở Gia Lai (Ảnh: Công an tỉnh Gia Lai).
+- ID 21, dòng 1: Ông Lý Quảng Đào chia sẻ tại buổi làm việc - Ảnh: TRỌNG NHÂN
+- ID 21, dòng 9: Nhiều ngành nghề mới liên quan đến đường sắt đô thị và đường sắt tốc độ cao đã được đưa vào danh sách đào tạo nghề bậc cao đẳng từ đầu tháng 12-2026 - Ảnh: TRỌNG NHÂN
+- ID 21, dòng 14: Học viên học các nghề dịch vụ phục vụ đường sắt tốc độ cao tại Trường Kỹ thuật công nghệ và thương mại cao cấp Quảng Tây (Trung Quốc) - Ảnh: TRỌNG NHÂN
+- ID 23, dòng 1: Học sinh lớp 5, lớp 9 và 12 tại TPHCM sẽ làm bài kiểm tra cuối học kỳ 1 theo đề chung của Sở GD&ĐT TPHCM trong 2 ngày 21 và 22/12 (Ảnh: Huyên Nguyễn).
+- ID 23, dòng 21: Học sinh TPHCM dự thi lớp 10 (Ảnh: Bảo Quyên).
+- ID 23, dòng 30: Đề kiểm tra chung lớp 5, 9, 12 ở TPHCM sẽ đánh giá năng lực tư duy (Ảnh: Bảo Quyên).
+- ID 25, dòng 3: Một bệnh nhi mắc bệnh hô hấp nằm điều trị tại Bệnh viện Nhi Trung ương. Ảnh: Lê Nga
+- ID 25, dòng 12: Bệnh nhi đang thở khí rung tại Bệnh viện Nhi Trung ương. Ảnh: Lê Nga
+- ID 26, dòng 1: H. có địa chỉ nhà ở xã Lương Thế Trân, tỉnh Cà Mau - Ảnh: THANH HUYỀN
+- ID 28, dòng 7: Giáo sư Alain Carpentier qua đời ở tuổi 93 (Ảnh: Viện Tim TPHCM).
+- ID 28, dòng 20: Giáo sư Alain Carpentier là người đặt nền móng Viện Tim TPHCM (Ảnh: Viện Tim TPHCM).
+- ID 30, dòng 5: Shi Song, 40 tuổi, ở Hồ Bắc lên video kể về tình cảnh khó khăn của bản thân sau khi tốt nghiệp. Ảnh: City Express
+- ID 30, dòng 17: Shi Song (giữa) và người thân khi nhận tin báo đạt 658 điểm - đứng đầu khối khoa học xã hội trong kỳ thi đại học tỉnh Hồ Bắc, năm 2004. Ảnh: 163
+- ID 31, dòng 1: Với chiến thắng Phim hay nhất của Hội đồng Phê bình điện ảnh quốc gia Mỹ, đường đến đề cử Oscar của Project Hail Mary gần hơn bao giờ hết - Ảnh: Amazon
+- ID 31, dòng 6: Ryan Gosling có màn diễn xuất đầy ấn tượng trong Project Hail Mary - Ảnh: Amazon
+- ID 31, dòng 13: Chủ tịch Hội đồng Phê bình điện ảnh quốc gia Mỹ Annie Schulhof đánh giá cao phim nhờ câu chuyện giàu cảm xúc và mối quan hệ đặc biệt giữa con người với người bạn đồng hành ngoài hành tinh - Ảnh: Amazon
+- ID 33, dòng 3: Trương Bá Chi vừa mua xế hộp tặng con trai 19 tuổi, Lucas (Ảnh: Instagram).
+- ID 33, dòng 10: Tạ Đình Phong và Trương Bá Chi từng có cuộc hôn nhân ngắn ngủi (Ảnh: Sina).
+- ID 33, dòng 16: Lucas thừa hưởng nhiều nét đẹp của cha và mẹ (Ảnh: 8days).
+- ID 33, dòng 21: Lucas có năng khiếu nghệ thuật, ngoại hình đẹp và học giỏi (Ảnh: Sina).
+- ID 35, dòng 5: Thực khách ăn gần 100 con cua lông trong bữa buffet hải sản ở Duy Phường. Ảnh: HK01
+- ID 36, dòng 1: Svay Rieng (trái) thất bại là kết quả có lợi cho bóng đá Việt Nam - Ảnh: SVAY RIENG
+- ID 38, dòng 2: Vợ Xuân Son viết tâm thư trên trang cá nhân (Ảnh: Instagram).
+- ID 38, dòng 7: Xuân Son sắp tái xuất sân cỏ (Ảnh: Thành Đông).
+- ID 40, dòng 6: GS.TS Nguyễn Xuân Thắng, Chủ tịch Hội đồng Lý luận Trung ương, phát biểu tại Hội nghị quốc tế về Đổi mới sáng tạo mở. Ảnh: Nam Nguyễn
+- ID 40, dòng 13: Ông Mitsuru Izumo phát biểu tại sự kiện. Ảnh: Nam Nguyễn
+- ID 40, dòng 18: Các nhóm trưng bày kết quả nghiên cứu tại triển lãm poster bên lề sự kiện, chiều 3/12. Ảnh: Nam Nguyễn
+- ID 41, dòng 1: Cầu đi bộ qua sông Sài Gòn do Nutifood tài trợ - Ảnh: Nutifood
+- ID 41, dòng 5: Theo Nutifood, hệ vật liệu được bổ sung phụ gia chuyên dụng, giúp tăng khả năng ổn định ở nhiệt độ lên đến 80°C - Ảnh: Nutifood
+- ID 41, dòng 11: Mỗi lựa chọn về vật liệu, công nghệ hay giải pháp thi công đều được Nutifood tham khảo từ nhiều nguồn cung cấp chất lượng trên thế giới - Ảnh: Nutifood
+- ID 41, dòng 12: Chỉ với 3cm bê tông nhựa trên kết cấu thép, mặt cầu đi bộ qua sông Sài Gòn đặt ra những yêu cầu khắt khe về độ bám dính, khả năng chịu nhiệt và chống trơn trượt - Ảnh: Nutifood
+- ID 41, dòng 13: Công nhân tiến hành phủ các lớp vật liệu chuyên dụng lên bề mặt kết cấu thép của cầu đi bộ - Ảnh: Nutifood
+- ID 41, dòng 14: Cầu đi bộ qua sông Sài Gòn lung linh về đêm - Ảnh: HỮU DUY
+- ID 43, dòng 5: Trẻ mắc bệnh hô hấp điều trị tại Bệnh viện Nhi Trung ương (Ảnh: Tú Anh).
+- ID 45, dòng 2: Người đẹp 45 tuổi giới thiệu phim mới Tantara (tên khác: Slowly And Intensely ) tại Seoul ngày 3/12. P him ra mắt từ ngày 11/12. Video: TV Daily
+- ID 46, dòng 1: Công ty BMC thế chấp toàn bộ dự án khi đã bán cho người dân, nên không thể làm thủ tục cấp giấy chứng nhận cho người mua căn hộ - Ảnh: TUYẾT MAI
+- ID 46, dòng 11: Ông Nguyễn Văn Ngọc, cựu Chủ tịch HĐQT Công ty MTV Vật liệu xây dựng - Xây lắp thương mại BMC - Ảnh: Tư liệu
+- ID 48, dòng 11: Thông báo về việc sẽ tạm hoãn xuất cảnh (Ảnh: Nhân vật cung cấp).
+- ID 50, dòng 3: Josko Gvardiol đánh đầu trúng tay Viktor Gyokeres trong trận Man City hòa Arsenal 2-2 ở vòng 12 Ngoại hạng Anh trên sân Emirates, London, Anh ngày 29/11/2026. Ảnh: Reuters
+- ID 50, dòng 10: Erling Haaland trao đổi với trọng tài John Brooks sau trận hòa Arsenal ở vòng 12 Ngoại hạng Anh trên sân Emirates, London ngày 29/11/2026. Ảnh: Reuters
+- ID 51, dòng 1: Phó thủ tướng Hồ Quốc Dũng đến thăm các gian hàng tại Triển lãm ngành công nghiệp bán dẫn Việt Nam (SEMIEXPO Việt Nam 2026) ngày 3-12 - Ảnh: THẾ KIỆT
+- ID 51, dòng 12: Bà Beth Keser, Phó Chủ tịch Hiệp hội Bán dẫn Toàn cầu (SEMI), cho biết thông qua mạng lưới toàn cầu, SEMI mong muốn thúc đẩy hợp tác, chia sẻ tri thức và mở rộng cơ hội để doanh nghiệp Việt Nam tham gia sâu hơn vào hệ sinh thái bán dẫn quốc tế - Ảnh: BTC
+- ID 53, dòng 1: Lũ quét ở biên giới Nepal hồi tháng 8 (Ảnh: AFP).
+- ID 55, dòng 7: Phương tiện lưu thông trên cao tốc Hà Nội - Hải Phòng. Ảnh: Phạm Chiểu
+- ID 56, dòng 1: Tổng thống Indonesia Prabowo Subianto theo dõi lễ trình danh sách hai ứng viên Phó tổng thống tại trụ sở Quốc hội ở Jakarta, Indonesia, ngày 23-11 - Ảnh: REUTERS
+- ID 57, dòng 3: ẢNH MINH HỌA: N.Quý tạo từ ChatGPT
+- ID 58, dòng 3: Tài xế bị người đàn ông mặc áo trắng liên tục hành hung (Ảnh: Cắt từ clip Fanpage Otofun Thanh Hóa).
+- ID 60, dòng 5: Quyền Bộ trưởng Hải quân Mỹ Hùng Cao tại Đồi Capitol ngày 17/11. Ảnh: Reuters
+- ID 61, dòng 1: Một tiết dạy của giáo viên Trường THCS Nguyễn Du, phường Bến Thành. Sở Nội vụ TP.HCM yêu cầu hiệu trưởng các trường công khai tiêu chuẩn xét thăng hạng giáo viên, không để kiến nghị vượt cấp kéo dài - Ảnh: THANH HIỆP
+- ID 63, dòng 5: Phụ huynh phản ảnh việc giáo viên dùng bút chì đâm vào tay học sinh (Ảnh: Chụp màn hình).
+- ID 66, dòng 1: Trung tâm Y tế khu vực Phú Mỹ sẽ trở thành cơ sở 3 của Bệnh viện Nhân dân Gia Định (TP.HCM) từ ngày 1-1-2027, mở rộng mạng lưới khám chữa bệnh của bệnh viện đến khu vực xa trung tâm TP.HCM - Ảnh: NGỌC LÂN
+- ID 66, dòng 12: Từ sáng sớm, các bác sĩ tại Bệnh viện Nhân dân Gia Định (TP.HCM) đã di chuyển đến Trung tâm Y tế khu vực Phú Mỹ để trực tiếp hướng dẫn, tập huấn cho nhân viên y tế cơ sở - Ảnh: NGỌC LÂN
+- ID 66, dòng 13: Nhân viên y tế thuộc các trạm y tế Phú Mỹ, Tân Hải, Tân Phước, Tân Thành và Châu Pha có mặt tại Trung tâm Y tế khu vực Phú Mỹ để tham gia lớp tập huấn của bệnh viện - Ảnh: NGỌC LÂN
+- ID 66, dòng 19: Nhiều người dân khu vực tìm đến Trung tâm Y tế khu vực Phú Mỹ để thăm khám trong sáng 3-12 - Ảnh: NGỌC LÂN
+- ID 66, dòng 20: Với đặc thù tập trung nhiều khu công nghiệp, cảng biển và hoạt động logistics, Phú Mỹ có nhu cầu lớn về chăm sóc sức khỏe công nhân, người lao động, đặc biệt là cấp cứu tai nạn lao động và tai nạn giao thông - Ảnh: NGỌC LÂN
+- ID 66, dòng 21: Trong giai đoạn đầu, Bệnh viện Nhân dân Gia Định bố trí luân phiên 2 bác sĩ và 1 điều dưỡng cho mỗi khoa tại cơ sở Phú Mỹ, nhằm tăng cường nhân lực và duy trì hoạt động khám chữa bệnh - Ảnh: NGỌC LÂN
+- ID 66, dòng 22: Ông Đầu Khắc Bản (69 tuổi, ngụ phường Phú Mỹ) bày tỏ việc Bệnh viện Nhân dân Gia Định mở cơ sở 3 tại địa phương sẽ giúp người dân thuận tiện hơn trong khám chữa bệnh, không phải chuẩn bị đi xa lên khu vực trung tâm thành phố như trước - Ảnh: NGỌC LÂN
+- ID 68, dòng 5: Hầu hết các trường hợp bị gan nhiễm mỡ không có triệu chứng (Ảnh:Healthline).
+- ID 70, dòng 11: 6 bị can trong vụ án. Ảnh: Công an cung cấp
+- ID 71, dòng 1: Sơn Tùng M-TP, HIEUTHUHAI, MCK... là những cái tên nổi bật trong Spotify Wrapped 2026 - Ảnh: FBNV
+- ID 71, dòng 7: m-tp M-TP phát hành năm 2017 vẫn giúp Sơn Tùng M-TP dẫn đầu top 5 album Việt Nam trên Spotify Wrapped 2026 - Ảnh: FBNV
+- ID 71, dòng 10: HIEUTHUHAI là nghệ sĩ duy nhất có hai album góp mặt trong top 5 Spotify Việt Nam năm 2026 - Ảnh: FBNV
+- ID 71, dòng 16: Dangrangto lần đầu vươn lên vị trí dẫn đầu top 5 nghệ sĩ Việt Nam trên Spotify Wrapped 2026 - Ảnh: FBNV
+- ID 71, dòng 17: Hai sản phẩm Không buông và Tìm em giúp Hngle ghi dấu ấn trên bảng xếp hạng Spotify năm nay - Ảnh: FBNV
+- ID 73, dòng 4: Ca sĩ Cody Nam Võ (Ảnh: Facebook nhân vật).
+- ID 73, dòng 16: Cody Nam Võ cùng các khán giả tại concert "Tinh hà say hi" tổ chức hôm 14/11 ở TPHCM (Ảnh: Facebook nhân vật).
+- ID 74, dòng 1: XEM VIDEO: 8 hài cốt liệt sĩ đã được quy tập về Nghĩa trang liệt sĩ Đắk Nông
+- ID 75, dòng 8: Hình ảnh vết thương của học sinh. Ảnh: Chụp màn hình
+- ID 76, dòng 1: MMA có lần đầu tiên ra mắt ở Đại hội Thể thao toàn quốc - Ảnh: THANH ĐỊNH
+- ID 76, dòng 6: Nhà thi đấu Quân khu 7 tổ chức môn MMA - Ảnh: THANH ĐỊNH
+- ID 78, dòng 2: HLV Roberto Moreno chính thức dẫn dắt đội tuyển Hàn Quốc (Ảnh: Yonhap).
+- ID 78, dòng 7: Đội tuyển Hàn Quốc chung bảng với đội tuyển Việt Nam tại Asian Cup 2027 (Ảnh: Yonhap).
+- ID 80, dòng 4: Nhân viên y tế truyền dịch cho bệnh nhân. Ảnh: Quỳnh Trần
+- ID 81, dòng 1: Thủ tướng Lê Minh Hưng và Thủ tướng Singapore Lawrence Wong đến dự lễ kỷ niệm 30 năm hình thành và phát triển liên doanh khu công nghiệp Việt Nam - Singapore (VSIP) tại TP.HCM chiều 3-12 - Ảnh: THANH HIỆP
+- ID 81, dòng 7: Thủ tướng Lê Minh Hưng phát biểu tại buổi lễ - Ảnh: THANH HIỆP
+- ID 81, dòng 13: Lãnh đạo Tập đoàn Becamex và liên doanh khu công nghiệp Việt Nam - Singapore (VSIP) giới thiệu về các mô hình khu công nghiệp thế hệ mới - Ảnh: THANH HIỆP
+- ID 81, dòng 20: Thủ tướng Singapore Lawrence Wong phát biểu - Ảnh: THANH HIỆP
+- ID 81, dòng 24: Các lãnh đạo, đại biểu hai nước thực hiện nghi thức đánh dấu kỷ niệm 30 năm hình thành và phát triển VSIP - Ảnh: THANH HIỆP
+- ID 81, dòng 27: Ông Lee Ark Boon - đồng Chủ tịch VSIP - Ảnh: THANH HIỆP
+- ID 81, dòng 31: Chủ tịch UBND TP.HCM Lê Quốc Phong phát biểu - Ảnh: THANH HIỆP
+- ID 81, dòng 34: Lãnh đạo, các đại biểu hai nước cùng các doanh nghiệp chụp ảnh lưu niệm - Ảnh: THANH HIỆP
+- ID 81, dòng 37: Tổng quan tình hình đầu tư các khu công nghiệp VSIP tại Việt Nam - Đồ họa: TUẤN ANH, Dữ liệu: BÁ SƠN, Nguồn: VSIP
+- ID 83, dòng 7: Bàn chân của bệnh nhân bị rắn cắn sưng nề, bầm tím nhưng không chảy máu (Ảnh: Bệnh viện cung cấp).
+- ID 85, dòng 5: Một đứa trẻ che mặt giữa lớp bụi dày đặc tại New Delhi vào ngày 9/11. Ảnh: PTI//Salman Ali
+- ID 85, dòng 17: Tình trạng ô nhiễm không khí tại Prembari Pul, New Delhi hôm 13/11. Ảnh: Amit Mehra/Express
+- ID 86, dòng 1: Bệnh nhân Nguyễn Thị Phương Ch. (40 tuổi, 1 trong 3 nạn nhân vụ nổ súng xảy ra tại ngõ 303 Chợ Hàng, phường Lê Chân vào chiều tối 1-12) được phẫu thuật gắp viên đạn ra khỏi ổ bụng - Ảnh: Bệnh viện Hữu nghị Việt Tiệp Hải Phòng
+- ID 88, dòng 8: Ông Nguyễn Trọng Khang - Chủ tịch HĐQT kiêm Tổng giám đốc MK Group (Ảnh: BTC).
+- ID 88, dòng 26: PGS.TS Lê Kỳ Nam, Phó Chủ tịch kiêm Tổng thư ký Hiệp hội Doanh nghiệp cơ khí Việt Nam chia sẻ tại tọa đàm (Ảnh: Nhật Minh).
+- ID 88, dòng 29: TSKH Nguyễn Quang Bắc (Ảnh: Nhật Cao).
+- ID 90, dòng 4: Cầu vượt động vật hoang dã Wallis Annenberg nhìn từ trên cao, bắc qua đường cao tốc 101 tại Agoura Hills, bang California. Ảnh: AP
+- ID 91, dòng 1: Festival OCOP Việt Nam 2026 đón nhận nhiều sự ủng hộ của nhiều người dân tới tham quan, mua sắm chiều 3-12 - Ảnh: DUYÊN PHAN
+- ID 91, dòng 7: Từ trái nhàu quen thuộc, doanh nghiệp sản xuất ra các sản phẩm có giá trị cao và xuất khẩu ra nước ngoài - Ảnh: CÔNG TRUNG
+- ID 91, dòng 12: Các dòng cao thảo dược từ trái nhàu được bán với giá 250.000 - 450.000 đồng/sản phẩm - Ảnh: CÔNG TRUNG
+- ID 91, dòng 18: Trà lá sen, trà hoa sen và các sản phẩm chế biến từ cây sen Đồng Tháp của Dotha Lotus tại festival, diễn ra từ 3 đến 6-12 trên phố đi bộ Nguyễn Huệ - Ảnh: CÔNG TRUNG
+- ID 93, dòng 1: Chiến sự Ukraine liên tiếp có diễn biến mới (Ảnh minh họa: Skynews).
+- ID 93, dòng 7: Nga tập kích UAV vào thủ đô Kiev của Ukraine, xóa sổ một số mục tiêu (Ảnh: Military Summary).
+- ID 93, dòng 14: Thế trận giằng co giữa Nga và Ukraine tiếp diễn ở vùng Dnipropetrovsk và khu vực giáp ranh với tỉnh Zaporizhia. Lợi thế nghiêng một chút về phía lực lượng Kiev (Ảnh: Rybar).
+- ID 93, dòng 20: Quân đội Nga phát động tấn công dữ dội ở phía bắc Kharkov, dần dần mở rộng địa bàn kiểm soát (Ảnh: Front Bird).
+- ID 93, dòng 27: Trước sức ép mạnh mẽ của Nga ở mặt trận Sumy, quân đội Ukraine buộc phải tăng cường lực lượng, bao gồm cả các đơn vị tinh nhuệ (Ảnh: Readovka).
+- ID 93, dòng 37: Quân đội Nga tiếp tục tấn công theo các mũi tên đỏ tại mặt trận Druzhkovka, tuy nhiên không có bước tiến đáng kể. Ngược lại, Ukraine thâm nhập vào Konstantinovka bằng những nhóm nhỏ (Ảnh: Rybar).
+- ID 93, dòng 44: Toàn cảnh chiến trường Ukraine trong tháng 11. Các khu vực màu vàng là nơi quân đội Nga mới giành được, những khu vực màu xanh thể hiện lãnh thổ lực lượng Kiev mới tái chiếm (Ảnh: AMK Mapping).
+- ID 93, dòng 47: Tình hình các mặt trận Kharkov, Lugansk, Donetsk trong tháng 11. Các khu vực màu vàng là nơi quân đội Nga mới giành được, những khu vực màu xanh thể hiện lãnh thổ lực lượng Ukraine mới tái chiếm (Ảnh: AMK Mapping).
+- ID 95, dòng 5: Phó thủ tướng Hồ Quốc Dũng phát biểu tại sự kiện. Ảnh: Bảo Lâm
+- ID 95, dòng 10: Thứ trưởng Khoa học và Công nghệ Phạm Đức Long phát biểu tại sự kiện. Ảnh: Bảo Lâm
+- ID 95, dòng 16: Ông Kenneth Tse, Phó chủ tịch kiêm Tổng giám đốc Intel Product Vietnam, phát biểu tại sự kiện. Ảnh: Bảo Lâm
+- ID 96, dòng 1: Ngoại trưởng Nga Sergey Lavrov - Ảnh: REUTERS
+- ID 98, dòng 15: Ông Nguyễn Văn Ngọc khi còn làm Chủ tịch kiêm Tổng Giám đốc Công ty BMC (Ảnh: C.A.).
+- ID 100, dòng 13: Tân Cao Ảnh, video: Nhân vật cung cấp
+- ID 101, dòng 1: PGS.TS. Trần Mạnh Hà - Hiệu trưởng HUFLIT - trao đổi cùng đại diện các doanh nghiệp về lộ trình tích hợp AI và đào tạo thực chiến cho sinh viên - Ảnh: QUỲNH TRÂM
+- ID 101, dòng 4: Hội nghị Doanh nghiệp lần thứ III - năm 2026 do Trường Đại học Ngoại ngữ - Tin học TP.HCM (HUFLIT) tổ chức sáng 3-12, quy tụ khoảng 170 đại biểu từ 46 doanh nghiệp, giảng viên và sinh viên - Ảnh: QUỲNH TRÂM
+- ID 101, dòng 12: Đại diện các doanh nghiệp chia sẻ nhu cầu tuyển dụng và góp ý cho nhà trường về kỹ năng sử dụng AI, ngoại ngữ kép và bản lĩnh chịu áp lực của nhân sự trẻ - Ảnh: QUỲNH TRÂM
+- ID 101, dòng 19: Các nhóm sinh viên lọt vào Vòng 2 Cuộc thi “Ý tưởng Đổi mới sáng tạo - Khởi nghiệp HUFLIT 2026” thuyết trình dự án và lắng nghe cố vấn trực tiếp từ doanh nghiệp tại khu vực triển lãm - Ảnh: QUỲNH TRÂM
+- ID 101, dòng 21: Đại diện HUFLIT và các đơn vị đối tác thực hiện nghi thức ký kết 15 biên bản ghi nhớ hợp tác (MOU) cấp trường và cấp khoa nhằm mở rộng cơ hội thực tập, việc làm cho sinh viên - Ảnh: QUỲNH TRÂM
+- ID 103, dòng 1: Một tiết học tiếng Anh của học sinh lớp 1 tại TPHCM (Ảnh: Huyên Nguyễn).
+- ID 105, dòng 3: Tình huống phá bóng giữa De Ligt và Dalot trong trận Man Utd thua Newcastle trên sân St James' Park, vòng 13 Ngoại hạng Anh tối 2/12/2026. Ảnh: chụp màn hình
+- ID 106, dòng 1: Bệnh nhân đang được điều trị tại Bệnh viện Bệnh nhiệt đới Trung ương - Ảnh: BVCC
+- ID 108, dòng 12: Ông Nhữ Huy Hoàng, nhà sáng lập kiêm Tổng Giám đốc Nouslogic Telehealth, trình bày tham luận tại hội thảo OIC 2026 (Ảnh: Ban tổ chức).
+- ID 108, dòng 35: Ông Nhữ Huy Hoàng giới thiệu các bước phát triển của mô hình chăm sóc sức khỏe tại nhà (Ảnh: Ban tổ chức).
+- ID 110, dòng 8: Tổng Bí thư, Chủ tịch nước Tô Lâm làm việc với Ban Chỉ đạo liên ngành trung ương về an toàn thực phẩm chiều 3/12. Ảnh: Báo Nhân dân
+- ID 110, dòng 15: Bộ trưởng Y tế Đào Hồng Lan phát biểu tại cuộc họp chiều 3/12. Ảnh: Báo Nhân Dân
+- ID 111, dòng 1: Các nhà phê bình choáng ngợp trước kết thúc của Dune 3 - Ảnh: Warner Bros.
+- ID 111, dòng 11: Dù là gương mặt mới của Dune 3, Robert Pattinson vẫn dễ dàng chinh phục giới phê bình bằng diễn xuất của mình - Ảnh: Warner Bros.
+- ID 111, dòng 16: Dàn diễn viên Dune 3 hội tụ trên thảm đỏ buổi công chiếu phim - Ảnh: Amy Sussman/Getty Images
+- ID 111, dòng 20: Cây bút Griffin Schiller ví Dune 3 là "cái kết tráng lệ cho bộ ba phim điện ảnh định hình cả thập kỉ" - Ảnh: Warner Bros.
+- ID 114, dòng 5: Thuốc điều trị tiểu đường Mounjaro. Ảnh: Reuters
+- ID 114, dòng 12: Đài SBS đưa tin về thực trạng người Hàn Quốc đổ xô sang đảo Tsushima mua thuốc Mounjaro. Video: SBS
+- ID 115, dòng 1: Barca (trái) hưởng lợi từ việc Mbappe bị tẩy chay tại Trung Quốc - Ảnh: REUTERS
+- ID 115, dòng 13: Mbappe và Yamal (bìa phải) trong một quảng cáo ở Trung Quốc - Ảnh: BAIDU
+- ID 117, dòng 2: Đội tuyển U17 Argentina hướng đến ngôi vô địch World Cup U17 lần đầu tiên (Ảnh: FIFA).
+- ID 117, dòng 7: U17 Brazil muốn có lần thứ 5 vô địch World Cup U17 (Ảnh: FIFA).
+- ID 117, dòng 13: Lịch thi đấu vòng 1/8 U17 World Cup 2026 ngày 3/12 (Ảnh: FPT Play).
+- ID 119, dòng 3: Thủ tướng Singapore và Việt Nam tham quan mô hình khu công nghiệp VSIP 2.0 tại Lễ kỷ niệm 30 năm thành lập. Ảnh: Thái Hà
+- ID 119, dòng 11: Thủ tướng Lê Minh Hưng bắt tay Thủ tướng Singapore Lawrence Wong sau khi nghi thức kỷ niệm thành lập 30 năm Khu công nghiệp VSIP chiều 3/12. Ảnh: Phước Tuấn
+- ID 120, dòng 1: Các bị cáo tại ngoại được xét xử trực tiếp tại trụ sở TAND TP Đà Nẵng - Ảnh: ĐOÀN CƯỜNG
+- ID 120, dòng 5: Bị cáo Trang Quang Trung trả lời câu hỏi của tòa - Ảnh: ĐOÀN CƯỜNG
+- ID 120, dòng 11: Các luật sư bào chữa cho các bị cáo - Ảnh: ĐOÀN CƯỜNG
+- ID 122, dòng 3: Tôn Vũ Thần chụp ảnh cùng Warren Buffett khi cả hai ăn tối chung vào tháng 1/2020 (Ảnh: X).
+- ID 122, dòng 15: Tôn Vũ Thần chi ra 6,2 triệu USD để mua “tác phẩm” Comedian và ăn trái chuối này ngay sau đó (Ảnh: Yonhap).
+- ID 124, dòng 6: Tài xế ô tô dùng gậy bóng chày đánh người sau va chạm giao thông. Video: Xuân Minh
+- ID 124, dòng 10: Bảng hướng dẫn phân làn các loại phương tiện lưu thông trên đường Mỹ Phước - Tân Vạn. Ảnh: Xuân Minh
+- ID 125, dòng 1: Lê Tấn Vũ khi bị bắt - Ảnh: XUÂN HOÁT
+- ID 129, dòng 11: Học sinh lớp 9 dự kỳ thi vào lớp 10, tháng 6/2026. Ảnh minh họa: Thế Bằng
+- ID 130, dòng 1: Đậu nành mang đến nguồn đạm thực vật chất lượng cao, góp phần đa dạng lựa chọn dinh dưỡng trong chế độ ăn cân bằng - Ảnh: Vinasoy
+- ID 130, dòng 15: Fami Canxi mang nguồn dinh dưỡng từ đậu nành đến gần hơn với cuộc sống hằng ngày - Ảnh: Vinasoy
+- ID 130, dòng 21: Đồng hành cùng Run For The Heart 2026, Vinasoy tiếp tục lan tỏa tinh thần sẻ chia và trách nhiệm với cộng đồng - Ảnh: Vinasoy
+- ID 132, dòng 1: Khuôn viên đại học Harvard (Ảnh: Reuters).
+- ID 134, dòng 13: Chuyên gia dinh dưỡng Gao Minmin chia sẻ 9 cách để duy trì sức khỏe tốt. Ảnh: Theo Facebook của chuyên gia dinh dưỡng Gao Minmin/ Chuyển đổi ngôn ngữ bởi AI
+- ID 135, dòng 1: Thủ tướng Đan Mạch Mette Frederiksen - Ảnh: REUTERS
+- ID 137, dòng 6: Shark Thủy tại tòa (Ảnh: Minh Phương).
+- ID 137, dòng 20: Các bị cáo được dẫn giải đến phiên xét xử (Ảnh: Nguyễn Hải).
+- ID 139, dòng 7: Tỷ phú Warren Buffett tại Omaha, bang Nebraska, vào năm 2019. Ảnh: AFP
+- ID 140, dòng 1: Việt Nam dẫn đầu khu vực về nhu cầu đào tạo an ninh mạng theo vị trí công việc - Ảnh: KASPERSKY
+- ID 142, dòng 9: Các ngành đào tạo giáo viên, sức khỏe, pháp luật phải kiểm định chất lượng định kỳ (Ảnh: Xuân Dung).
+- ID 144, dòng 6: Du khách trên phố đi bộ Bùi Viện, tháng 10/2026. Ảnh: Quỳnh Trần
+- ID 145, dòng 1: Người dân khám bệnh trong chương trình nhân Ngày Sức khỏe toàn dân tại Trạm y tế phường Tăng Nhơn Phú, TP.HCM - Ảnh: TRÚC PHƯƠNG
+- ID 147, dòng 4: Ê-kíp bác sĩ thực hiện ca mổ nội soi viêm ruột thừa đầu tiên tại Bệnh viện Từ Dũ cơ sở 2 (Ảnh: Sở Y tế).
+- ID 147, dòng 11: Bệnh nhân chạy thận tại Cần Giờ (Ảnh: Hoàng Lê).
+- ID 149, dòng 8: Bản đồ dải Ngân Hà và hai thiên hà lân cận dựa trên ảnh chụp từ đài quan sát Gaia. Ảnh: ESA
+- ID 150, dòng 1: Thí sinh Miss Charm 2026 diện thiết kế lấy cảm hứng từ chiếc khăn rằn quen thuộc trong đời sống người dân Nam Bộ - Ảnh: BTC
+- ID 150, dòng 7: Bộ sưu tập Họa lại nếp rằn của bộ đôi nhà thiết kế trẻ Trần Minh - Diệp Nguyên - Ảnh: BTC
+- ID 150, dòng 10: Tranh dân gian Đám cưới chuột được nhà thiết kế Mai Lâm đưa lên áo dài - Ảnh: BTC
+- ID 150, dòng 11: Nhà thiết kế Mai Lâm kết hợp denim, kaki cotton với các chất liệu gấm, lụa pha và thổ cẩm - Ảnh: BTC
+- ID 150, dòng 16: Hoa hậu Bảo Ngọc và H'Hen Niê trình diễn cho bộ sưu tập Hẹn với gió đông với nhà thiết kế Đức Hùng - Ảnh: BTC
+- ID 150, dòng 17: Bộ sưu tập thoát khỏi gam tối quen thuộc để chuyển sang các màu sắc gần thị hiếu thế hệ trẻ - Ảnh: BTC
+- ID 150, dòng 22: Nhà thiết kế Phan Đăng Hoàng giới thiệu bộ sưu tập tôn vinh chất liệu Lãnh Mỹ A tại Milan Fashion Week Xuân Hè 2026 (tháng 9-2025) - Ảnh: BTC
+- ID 150, dòng 23: Lãnh Mỹ A Show của Võ Việt Chung diễn ra hồi đầu tháng 10 - Ảnh: BTC
+- ID 150, dòng 26: Bộ sưu tập Tinh hoa Việt Nam của các sinh viên tại The Charm Fashion Show 2026 - Ảnh: BTC
+- ID 152, dòng 3: Tài tử Michael Caine và cựu á hậu Shakira Caine có cuộc hôn nhân dài 53 năm (Ảnh: News).
+- ID 152, dòng 9: Shakira Caine từng khiến chồng trúng tiếng sét ái tình chỉ sau một quảng cáo thoáng qua trên truyền hình (Ảnh: Instagram).
+- ID 152, dòng 17: Vợ chồng Michael Caine có một cô con gái chung (Ảnh: People).
+- ID 152, dòng 22: Sau khi kết hôn, bà Shakira Caine bỏ công việc trong làng giải trí để chăm sóc gia đình (Ảnh: News).
+- ID 152, dòng 28: Vợ chồng Shakira Caine và Michael Caine luôn đồng hành trong cuộc sống (Ảnh: Getty).
+- ID 152, dòng 36: Niềm vui tuổi xế chiều của Michael Caine là đi đón cháu, chứng kiến con cháu thành đạt và hạnh phúc (Ảnh: Instagram).
+- ID 154, dòng 2: Trailer "Project Hail Mary" (Thoát khỏi tận thế). Tác phẩm đạt doanh thu hơn 685 triệu USD, theo Box Office Mojo. Video: Sony Pictures Vietnam
+- ID 154, dòng 6: Ryan Gosling đóng chính "Project Hail Mary". Ảnh: Amazon MGM Studios
+- ID 155, dòng 1: HLV Pochettino và đội trưởng Man United, Bruno Fernandes dần xung đột - Ảnh: MCSHANE
+- ID 157, dòng 4: Vẻ mặt thất vọng của các cầu thủ Man Utd sau trận thua Newcastle (Ảnh: The Sun).
+- ID 159, dòng 4: Quách Thị Lan của Việt Nam thi đấu tại nội dung 400m rào nữ SEA Games 2025 trên sân Supachalasai, Bangkok, Thái Lan. Ảnh: Đức Đồng
+- ID 159, dòng 9: Tạ Ngọc Tưởng, Nguyễn Thị Ngọc, Quách Thị Lan, Lê Ngọc Phúc (từ trái sang) giành HC đồng chạy tiếp sức 4x400m hỗn hợp nam nữ ASIAD 2026, tại sân Paloma Mizuho, Nagoya, Nhật Bản ngày 24/9/2026. Ảnh: AFP
+- ID 159, dòng 14: Quách Thị Lan sau khi về nhất ở nội dung 400m rào nữ tại SEA Games 2022 trên sân Mỹ Đình, Hà Nội. Ảnh: Đức Đồng
+- ID 160, dòng 1: Cán bộ thôn Nam Trạch đến hỏi thăm sức khỏe ông Phan Hữu Thao (phải), khi nghe tin ông trở về - Ảnh: LÊ MINH
+- ID 160, dòng 6: Ông Phan Hữu Chí bên tấm bằng Tổ quốc ghi công được cấp cho người em trai - Ảnh: LÊ MINH
+- ID 160, dòng 12: Ông Phan Hữu Thao trở về quê hương sau hàng chục năm mất liên lạc - Ảnh: LÊ MINH
+- ID 160, dòng 16: Ông Thao sức khỏe yếu, nên hằng ngày được vợ là người Campuchia chăm sóc - Ảnh: LÊ MINH
+- ID 160, dòng 21: Tấm bằng Tổ quốc ghi công cấp cho "liệt sĩ" Phan Hữu Thao năm 1992 - Ảnh: LÊ MINH
+
+## Sai lệch word_count
+- ID 7: nguồn 257, sau xử lý 218
+- ID 31: nguồn 610, sau xử lý 518
+- ID 41: nguồn 610, sau xử lý 459
+- ID 66: nguồn 1021, sau xử lý 711
+- ID 101: nguồn 1119, sau xử lý 912
+- ID 150: nguồn 1212, sau xử lý 1004

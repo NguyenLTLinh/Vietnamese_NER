@@ -1,0 +1,896 @@
+{
+  "valid": {
+    "split": "valid",
+    "metrics": {
+      "PER": {
+        "precision": 0.7582,
+        "recall": 0.627,
+        "f1": 0.6864,
+        "support": 185
+      },
+      "ORG": {
+        "precision": 0.6228,
+        "recall": 0.4201,
+        "f1": 0.5018,
+        "support": 169
+      },
+      "LOC": {
+        "precision": 0.5215,
+        "recall": 0.5879,
+        "f1": 0.5527,
+        "support": 165
+      },
+      "ALL": {
+        "precision": 0.6269,
+        "recall": 0.5472,
+        "f1": 0.5844,
+        "support": 519
+      }
+    },
+    "error_categories": {
+      "boundary_error": 41,
+      "missed_fn": 107,
+      "boundary_and_type_error": 26,
+      "type_confusion": 61,
+      "spurious_fp": 50
+    },
+    "type_confusions": {
+      "ORG->LOC": 24,
+      "ORG->PER": 17,
+      "PER->LOC": 10,
+      "PER->ORG": 8,
+      "LOC->PER": 1,
+      "LOC->ORG": 1
+    },
+    "oov_entity_recall": {
+      "with_oov_recall": 0.3694,
+      "with_oov_count": 268,
+      "without_oov_recall": 0.7371,
+      "without_oov_count": 251
+    },
+    "token_confusion_matrix": {
+      "O": {
+        "O": 10307,
+        "B-PER": 15,
+        "I-PER": 9,
+        "B-ORG": 23,
+        "I-ORG": 16,
+        "B-LOC": 21,
+        "I-LOC": 21
+      },
+      "B-PER": {
+        "O": 42,
+        "B-PER": 117,
+        "I-PER": 3,
+        "B-ORG": 8,
+        "I-ORG": 0,
+        "B-LOC": 15,
+        "I-LOC": 0
+      },
+      "I-PER": {
+        "O": 22,
+        "B-PER": 1,
+        "I-PER": 111,
+        "B-ORG": 0,
+        "I-ORG": 2,
+        "B-LOC": 0,
+        "I-LOC": 21
+      },
+      "B-ORG": {
+        "O": 39,
+        "B-PER": 18,
+        "I-PER": 0,
+        "B-ORG": 81,
+        "I-ORG": 4,
+        "B-LOC": 26,
+        "I-LOC": 1
+      },
+      "I-ORG": {
+        "O": 41,
+        "B-PER": 0,
+        "I-PER": 16,
+        "B-ORG": 1,
+        "I-ORG": 242,
+        "B-LOC": 9,
+        "I-LOC": 36
+      },
+      "B-LOC": {
+        "O": 41,
+        "B-PER": 2,
+        "I-PER": 0,
+        "B-ORG": 1,
+        "I-ORG": 9,
+        "B-LOC": 106,
+        "I-LOC": 6
+      },
+      "I-LOC": {
+        "O": 22,
+        "B-PER": 0,
+        "I-PER": 0,
+        "B-ORG": 0,
+        "I-ORG": 1,
+        "B-LOC": 9,
+        "I-LOC": 115
+      }
+    },
+    "examples": {
+      "boundary_error": [
+        {
+          "gold_span": "Cục Cảnh sát hình sự",
+          "pred_span": "Cục Cảnh sát hình sự kiến nghị Ngân hàng Nhà nước",
+          "type": "ORG",
+          "has_oov": false,
+          "sentence": "Để chủ động phòng ngừa tội phạm , Cục Cảnh sát hình sự kiến nghị Ngân hàng Nhà nước chỉ đạo các cơ quan chức năng , tổ chức tín dụng phối hợp chặt chẽ với lực lượng công an , tuyệt đối không chủ quan , <UNK> là trong công tác bảo đảm an ninh , an toàn ."
+        },
+        {
+          "gold_span": "Ngân hàng Nhà nước",
+          "pred_span": "Cục Cảnh sát hình sự kiến nghị Ngân hàng Nhà nước",
+          "type": "ORG",
+          "has_oov": false,
+          "sentence": "Để chủ động phòng ngừa tội phạm , Cục Cảnh sát hình sự kiến nghị Ngân hàng Nhà nước chỉ đạo các cơ quan chức năng , tổ chức tín dụng phối hợp chặt chẽ với lực lượng công an , tuyệt đối không chủ quan , <UNK> là trong công tác bảo đảm an ninh , an toàn ."
+        },
+        {
+          "gold_span": "Cục Cảnh sát hình sự",
+          "pred_span": "Cục Cảnh sát hình",
+          "type": "ORG",
+          "has_oov": false,
+          "sentence": "Đối với người dân , Cục Cảnh sát hình sự khuyến cáo khi phát hiện hành vi , đối tượng có biểu hiện nghi vấn tại ngân hàng và khu vực xung quanh , cần thông báo ngay cho nhân viên , lực lượng bảo vệ hoặc cơ quan công an gần nhất ."
+        },
+        {
+          "gold_span": "Project Hail Mary",
+          "pred_span": "Project",
+          "type": "LOC",
+          "has_oov": false,
+          "sentence": "Được chuyển thể từ tiểu thuyết cùng tên của nhà văn Andy Weir , Project Hail Mary do <UNK> <UNK> và <UNK> <UNK> đồng đạo diễn , Ryan Gosling đóng chính ."
+        },
+        {
+          "gold_span": "Hail Mary",
+          "pred_span": "Project Hail Mary",
+          "type": "LOC",
+          "has_oov": false,
+          "sentence": "Chiến thắng của Project Hail Mary được xem là tín hiệu tích cực cho hành trình tranh giải Oscar sắp tới ."
+        },
+        {
+          "gold_span": "tiếng <UNK> Đào Nha",
+          "pred_span": "<UNK> Đào Nha",
+          "type": "LOC",
+          "has_oov": true,
+          "sentence": "<UNK> theo đó , Marcele <UNK> viết dòng trạng thái xúc động bằng tiếng <UNK> Đào Nha với nội dung : “ Em không biết nụ cười này của anh đã khiến em hạnh phúc đến <UNK> nào , tình yêu của em ."
+        },
+        {
+          "gold_span": "<UNK> <UNK> Cup 2026",
+          "pred_span": "<UNK> <UNK> Cup",
+          "type": "LOC",
+          "has_oov": true,
+          "sentence": "<UNK> đạo này đã bị <UNK> cơ đùi sau trận đấu với Philippines ở <UNK> <UNK> Cup 2026 vào cuối tháng 9 ."
+        },
+        {
+          "gold_span": "Asian",
+          "pred_span": "Asian <UNK> <UNK>",
+          "type": "LOC",
+          "has_oov": false,
+          "sentence": "Mới đây , Xuân Son góp mặt trong danh sách 30 ứng viên tranh giải <UNK> bóng vàng châu Á 2026 ( Asian <UNK> <UNK> ) , do tạp chí <UNK> Sports ( Trung Quốc ) phối hợp với Hiệp hội Nhà báo Thể thao Quốc tế ( <UNK> ) tổ chức ."
+        },
+        {
+          "gold_span": "<UNK>",
+          "pred_span": "<UNK> hòa Man City",
+          "type": "ORG",
+          "has_oov": true,
+          "sentence": "Anh Ban trọng tài Ngoại hạng Anh thừa nhận tổ <UNK> sai sót khi không đề nghị xem lại tình huống <UNK> <UNK> cản bóng bằng tay trong trận <UNK> hòa Man City 2 - 2 ở vòng 12 Ngoại hạng Anh ."
+        },
+        {
+          "gold_span": "Man City",
+          "pred_span": "<UNK> hòa Man City",
+          "type": "ORG",
+          "has_oov": false,
+          "sentence": "Anh Ban trọng tài Ngoại hạng Anh thừa nhận tổ <UNK> sai sót khi không đề nghị xem lại tình huống <UNK> <UNK> cản bóng bằng tay trong trận <UNK> hòa Man City 2 - 2 ở vòng 12 Ngoại hạng Anh ."
+        }
+      ],
+      "missed_fn": [
+        {
+          "span": "Ngân hàng Nhà nước",
+          "gold": "ORG",
+          "has_oov": false,
+          "sentence": "Đồng thời , Ngân hàng Nhà nước cần hoàn thiện các quy định về tiêu chí , tiêu chuẩn , điều kiện phòng , chống tội phạm tại các chi nhánh , phòng giao dịch , nhất là khu vực giao dịch tiền mặt ."
+        },
+        {
+          "span": "phòng vé Việt",
+          "gold": "LOC",
+          "has_oov": false,
+          "sentence": "Thời điểm <UNK> Man Vietnam 2026 : Về nhà thông báo rời rạp , phòng vé Việt chứng kiến cuộc cạnh tranh của nhiều tác phẩm ."
+        },
+        {
+          "span": "<UNK>",
+          "gold": "LOC",
+          "has_oov": true,
+          "sentence": "Trong đó , <UNK> giam hạnh phúc vẫn dẫn đầu doanh thu phòng vé trong ngày 3.12 , với <UNK> tỉ đồng , tương đương với hơn <UNK> vé , trong tổng số <UNK> suất chiếu ."
+        },
+        {
+          "span": "giam hạnh",
+          "gold": "ORG",
+          "has_oov": false,
+          "sentence": "Trong đó , <UNK> giam hạnh phúc vẫn dẫn đầu doanh thu phòng vé trong ngày 3.12 , với <UNK> tỉ đồng , tương đương với hơn <UNK> vé , trong tổng số <UNK> suất chiếu ."
+        },
+        {
+          "span": "phúc",
+          "gold": "LOC",
+          "has_oov": false,
+          "sentence": "Trong đó , <UNK> giam hạnh phúc vẫn dẫn đầu doanh thu phòng vé trong ngày 3.12 , với <UNK> tỉ đồng , tương đương với hơn <UNK> vé , trong tổng số <UNK> suất chiếu ."
+        },
+        {
+          "span": "<UNK>",
+          "gold": "LOC",
+          "has_oov": true,
+          "sentence": "Trước đó , dù mới công chiếu , <UNK> <UNK> : Giao <UNK> với <UNK> đã đón tin vui khi được vinh danh tại Liên <UNK> phim Quốc tế Hà Nội ( <UNK> ) lần thứ <UNK> ."
+        },
+        {
+          "span": "đại",
+          "gold": "LOC",
+          "has_oov": false,
+          "sentence": "Cụ thể , tác phẩm đoạt giải Phim Việt Nam được khán giả yêu thích nhất trong chương trình phim Việt Nam đương đại ."
+        },
+        {
+          "span": "<UNK> <UNK>",
+          "gold": "PER",
+          "has_oov": true,
+          "sentence": "Bên cạnh đó , phim cũng <UNK> tên ở 2 hạng mục khác gồm Đạo diễn xuất sắc nhất dành cho <UNK> <UNK> và <UNK> <UNK> , Kịch bản chuyển thể xuất sắc nhất dành cho <UNK> Goddard ."
+        },
+        {
+          "span": "Trái đất",
+          "gold": "LOC",
+          "has_oov": false,
+          "sentence": "Anh không biết mình là ai , đang ở đâu hay vì sao lại có mặt trên con tàu , nhưng dần nhận ra bản thân đang nắm giữ cơ hội cuối cùng để cứu Trái đất ."
+        },
+        {
+          "span": "Anh",
+          "gold": "LOC",
+          "has_oov": false,
+          "sentence": "Anh Ban trọng tài Ngoại hạng Anh thừa nhận tổ <UNK> sai sót khi không đề nghị xem lại tình huống <UNK> <UNK> cản bóng bằng tay trong trận <UNK> hòa Man City 2 - 2 ở vòng 12 Ngoại hạng Anh ."
+        }
+      ],
+      "boundary_and_type_error": [
+        {
+          "gold_span": "Vietnam (LOC)",
+          "pred_span": "<UNK> Man Vietnam (ORG)",
+          "has_oov": false,
+          "sentence": "Theo ghi nhận từ Box Office Vietnam , hôm 3.12 , <UNK> Man Vietnam 2026 : Về nhà không còn xuất hiện trong danh sách phim đang chiếu tại phòng vé ."
+        },
+        {
+          "gold_span": "Vietnam (LOC)",
+          "pred_span": "Man Vietnam (ORG)",
+          "has_oov": false,
+          "sentence": "<UNK> vị này chia sẻ : “ Thế là đã gần một tuần kể từ ngày <UNK> Man Vietnam 2026 : Về nhà chính thức bước lên màn ảnh rộng ."
+        },
+        {
+          "gold_span": "Vietnam (LOC)",
+          "pred_span": "Man Vietnam (ORG)",
+          "has_oov": false,
+          "sentence": "Việc <UNK> Man Vietnam 2026 : Về nhà đột <UNK> rời rạp chiếu khiến khán giả <UNK> <UNK>"
+        },
+        {
+          "gold_span": "Vietnam (LOC)",
+          "pred_span": "Man Vietnam (ORG)",
+          "has_oov": false,
+          "sentence": "<UNK> <UNK> Man Vietnam cho biết 2.12 là ngày công chiếu cuối cùng của dự án ."
+        },
+        {
+          "gold_span": "Vietnam (LOC)",
+          "pred_span": "Man Vietnam (ORG)",
+          "has_oov": false,
+          "sentence": "Thời điểm <UNK> Man Vietnam 2026 : Về nhà thông báo rời rạp , phòng vé Việt chứng kiến cuộc cạnh tranh của nhiều tác phẩm ."
+        },
+        {
+          "gold_span": "Ban trọng tài Ngoại hạng Anh (ORG)",
+          "pred_span": "Anh (LOC)",
+          "has_oov": false,
+          "sentence": "Anh Ban trọng tài Ngoại hạng Anh thừa nhận tổ <UNK> sai sót khi không đề nghị xem lại tình huống <UNK> <UNK> cản bóng bằng tay trong trận <UNK> hòa Man City 2 - 2 ở vòng 12 Ngoại hạng Anh ."
+        },
+        {
+          "gold_span": "Ban trọng tài Ngoại hạng Anh (ORG)",
+          "pred_span": "Anh (LOC)",
+          "has_oov": false,
+          "sentence": "Ban trọng tài Ngoại hạng Anh ( <UNK> <UNK> ) do <UNK> <UNK> đứng đầu , đã gửi thư cho Man City , xác nhận <UNK> lẽ ra phải đề nghị trọng tài John <UNK> xem lại tình huống <UNK> <UNK> đánh đầu trúng tay <UNK> ở phút bù thứ sáu hiệp hai ."
+        },
+        {
+          "gold_span": "<UNK> (ORG)",
+          "pred_span": "<UNK> <UNK> <UNK> (PER)",
+          "has_oov": true,
+          "sentence": "Ông trao đổi với người phụ trách phòng <UNK> <UNK> <UNK> và nói : \" Có thể bóng chạm tay , nhưng tôi không nghĩ cậu ấy cố ý \" ."
+        },
+        {
+          "gold_span": "<UNK> (LOC)",
+          "pred_span": "<UNK> <UNK> (ORG)",
+          "has_oov": true,
+          "sentence": "Sau trận <UNK> <UNK> hồi tháng 9 , cơ quan này từng nhanh chóng thừa nhận sai sót trong tình huống <UNK> <UNK> ghi bàn quyết định khi ở thế <UNK> vị ."
+        },
+        {
+          "gold_span": "lưỡng viện quốc hội Mỹ (ORG)",
+          "pred_span": "Mỹ (LOC)",
+          "has_oov": false,
+          "sentence": "Để được cấp quy chế miễn trừ , ông cần được lưỡng viện quốc hội Mỹ chấp thuận trước khi trải qua cuộc bỏ phiếu tại Thượng viện ."
+        }
+      ],
+      "type_confusion": [
+        {
+          "span": "<UNK> Thành",
+          "gold": "PER",
+          "pred": "LOC",
+          "has_oov": true,
+          "sentence": "Trước khi rời rạp , dự án có <UNK> Thành , Lan Ngọc thu về hơn 11 tỉ đồng sau gần 1 tuần công chiếu ."
+        },
+        {
+          "span": "Nhật Kim Anh",
+          "gold": "PER",
+          "pred": "LOC",
+          "has_oov": false,
+          "sentence": "Tác phẩm có sự tham gia của Minh Hằng , Nhật Kim Anh sau 2 lần dời lịch đã chính thức đổ bộ phòng vé ngày 2.12 ."
+        },
+        {
+          "span": "<UNK> Grace",
+          "gold": "PER",
+          "pred": "LOC",
+          "has_oov": true,
+          "sentence": "Phim xoay quanh <UNK> Grace , một giáo viên khoa học , tỉnh dậy trên tàu vũ trụ trong tình trạng mất trí nhớ ."
+        },
+        {
+          "span": "Sông Lam Nghệ An",
+          "gold": "ORG",
+          "pred": "LOC",
+          "has_oov": false,
+          "sentence": "Trước đó , HLV Vũ Hồng Việt dự kiến Xuân Son có thể trở lại thi đấu ở trận gặp Sông Lam Nghệ An tại vòng 11 V - League , ngày <UNK> ."
+        },
+        {
+          "span": "<UNK> <UNK>",
+          "gold": "ORG",
+          "pred": "PER",
+          "has_oov": true,
+          "sentence": "Ban trọng tài Ngoại hạng Anh ( <UNK> <UNK> ) do <UNK> <UNK> đứng đầu , đã gửi thư cho Man City , xác nhận <UNK> lẽ ra phải đề nghị trọng tài John <UNK> xem lại tình huống <UNK> <UNK> đánh đầu trúng tay <UNK> ở phút bù thứ sáu hiệp hai ."
+        },
+        {
+          "span": "<UNK> <UNK>",
+          "gold": "PER",
+          "pred": "ORG",
+          "has_oov": true,
+          "sentence": "Ban trọng tài Ngoại hạng Anh ( <UNK> <UNK> ) do <UNK> <UNK> đứng đầu , đã gửi thư cho Man City , xác nhận <UNK> lẽ ra phải đề nghị trọng tài John <UNK> xem lại tình huống <UNK> <UNK> đánh đầu trúng tay <UNK> ở phút bù thứ sáu hiệp hai ."
+        },
+        {
+          "span": "<UNK> <UNK>",
+          "gold": "ORG",
+          "pred": "PER",
+          "has_oov": true,
+          "sentence": "Tuy nhiên , sau khi nhận được khiếu <UNK> từ Man City , <UNK> <UNK> đánh giá tổ <UNK> lẽ ra phải can thiệp và yêu cầu trọng tài chính kiểm tra hình ảnh ."
+        },
+        {
+          "span": "Man City",
+          "gold": "ORG",
+          "pred": "PER",
+          "has_oov": false,
+          "sentence": "Man City đã bày tỏ sự thất vọng ngay sau trận hòa 2 - 2 hôm <UNK> ."
+        },
+        {
+          "span": "<UNK>",
+          "gold": "LOC",
+          "pred": "PER",
+          "has_oov": true,
+          "sentence": "HLV người <UNK> cho biết ông nhận được tin <UNK> từ bạn bè ở Tây Ban Nha , <UNK> và <UNK> <UNK> , tất cả đều <UNK> mắc về cách trọng tài xử lý tình huống ."
+        },
+        {
+          "span": "<UNK>",
+          "gold": "PER",
+          "pred": "ORG",
+          "has_oov": true,
+          "sentence": "Ông cũng cho rằng Man City đáng lẽ phải được công nhận thêm những quyết định có lợi trong các tình huống khác , đặc biệt là pha tranh chấp liên quan đến <UNK> và những lần <UNK> bị kéo tóc ."
+        }
+      ],
+      "spurious_fp": [
+        {
+          "span": "<UNK> <UNK>",
+          "pred": "LOC",
+          "has_oov": true,
+          "sentence": "Trong khi đó , vị trí thứ 2 doanh thu trong ngày thuộc về <UNK> <UNK> : Giao <UNK> với <UNK> ."
+        },
+        {
+          "span": "<UNK>",
+          "pred": "ORG",
+          "has_oov": true,
+          "sentence": "Trong khi đó , vị trí thứ 2 doanh thu trong ngày thuộc về <UNK> <UNK> : Giao <UNK> với <UNK> ."
+        },
+        {
+          "span": "<UNK>",
+          "pred": "PER",
+          "has_oov": true,
+          "sentence": "Việc phải “ đối đầu ” với <UNK> giam hạnh phúc cùng cuộc đổ bộ của <UNK> cá ba tay và Con mắt thứ ba được xem là thử thách lớn trong hành trình <UNK> phục những cột mốc doanh thu của dự án này ."
+        },
+        {
+          "span": "<UNK> <UNK>",
+          "pred": "PER",
+          "has_oov": true,
+          "sentence": "Với Minh Hằng , <UNK> <UNK> : Giao <UNK> với <UNK> đánh dấu màn tái xuất màn ảnh rộng sau 3 năm , đồng thời là cơ hội để nữ diễn viên thử sức với hình tượng ma <UNK> , khác biệt so với những vai diễn trước đây ."
+        },
+        {
+          "span": "<UNK>",
+          "pred": "ORG",
+          "has_oov": true,
+          "sentence": "Với Minh Hằng , <UNK> <UNK> : Giao <UNK> với <UNK> đánh dấu màn tái xuất màn ảnh rộng sau 3 năm , đồng thời là cơ hội để nữ diễn viên thử sức với hình tượng ma <UNK> , khác biệt so với những vai diễn trước đây ."
+        },
+        {
+          "span": "<UNK>",
+          "pred": "ORG",
+          "has_oov": true,
+          "sentence": "Trước đó , dù mới công chiếu , <UNK> <UNK> : Giao <UNK> với <UNK> đã đón tin vui khi được vinh danh tại Liên <UNK> phim Quốc tế Hà Nội ( <UNK> ) lần thứ <UNK> ."
+        },
+        {
+          "span": "<UNK> <UNK>",
+          "pred": "PER",
+          "has_oov": true,
+          "sentence": "Chính tình cảm của mọi người là động lực để <UNK> kíp có thêm niềm vui khi đón nhận giải thưởng danh giá tại <UNK> \" , phía <UNK> <UNK> : Giao <UNK> với <UNK> chia sẻ ."
+        },
+        {
+          "span": "<UNK>",
+          "pred": "ORG",
+          "has_oov": true,
+          "sentence": "Chính tình cảm của mọi người là động lực để <UNK> kíp có thêm niềm vui khi đón nhận giải thưởng danh giá tại <UNK> \" , phía <UNK> <UNK> : Giao <UNK> với <UNK> chia sẻ ."
+        },
+        {
+          "span": "Project Hail Mary",
+          "pred": "LOC",
+          "has_oov": false,
+          "sentence": "Theo The <UNK> <UNK> , Project Hail Mary vượt qua nhiều phim khác để được Hội đồng Phê bình điện ảnh quốc gia Mỹ lựa chọn là Phim hay nhất năm 2026 ."
+        },
+        {
+          "span": "Anh",
+          "pred": "LOC",
+          "has_oov": false,
+          "sentence": "Anh không biết mình là ai , đang ở đâu hay vì sao lại có mặt trên con tàu , nhưng dần nhận ra bản thân đang nắm giữ cơ hội cuối cùng để cứu Trái đất ."
+        }
+      ]
+    }
+  },
+  "test": {
+    "split": "test",
+    "metrics": {
+      "PER": {
+        "precision": 0.7344,
+        "recall": 0.6528,
+        "f1": 0.6912,
+        "support": 144
+      },
+      "ORG": {
+        "precision": 0.6178,
+        "recall": 0.5607,
+        "f1": 0.5879,
+        "support": 173
+      },
+      "LOC": {
+        "precision": 0.8136,
+        "recall": 0.7901,
+        "f1": 0.8017,
+        "support": 243
+      },
+      "ALL": {
+        "precision": 0.7351,
+        "recall": 0.6839,
+        "f1": 0.7086,
+        "support": 560
+      }
+    },
+    "error_categories": {
+      "boundary_error": 45,
+      "spurious_fp": 44,
+      "type_confusion": 40,
+      "missed_fn": 71,
+      "boundary_and_type_error": 21
+    },
+    "type_confusions": {
+      "ORG->LOC": 10,
+      "ORG->PER": 10,
+      "PER->ORG": 6,
+      "LOC->ORG": 6,
+      "PER->LOC": 5,
+      "LOC->PER": 3
+    },
+    "oov_entity_recall": {
+      "with_oov_recall": 0.4813,
+      "with_oov_count": 187,
+      "without_oov_recall": 0.7855,
+      "without_oov_count": 373
+    },
+    "token_confusion_matrix": {
+      "O": {
+        "O": 11180,
+        "B-PER": 13,
+        "I-PER": 1,
+        "B-ORG": 26,
+        "I-ORG": 19,
+        "B-LOC": 6,
+        "I-LOC": 5
+      },
+      "B-PER": {
+        "O": 23,
+        "B-PER": 98,
+        "I-PER": 4,
+        "B-ORG": 6,
+        "I-ORG": 7,
+        "B-LOC": 6,
+        "I-LOC": 0
+      },
+      "I-PER": {
+        "O": 11,
+        "B-PER": 2,
+        "I-PER": 95,
+        "B-ORG": 0,
+        "I-ORG": 15,
+        "B-LOC": 0,
+        "I-LOC": 8
+      },
+      "B-ORG": {
+        "O": 34,
+        "B-PER": 11,
+        "I-PER": 0,
+        "B-ORG": 109,
+        "I-ORG": 7,
+        "B-LOC": 12,
+        "I-LOC": 0
+      },
+      "I-ORG": {
+        "O": 43,
+        "B-PER": 0,
+        "I-PER": 10,
+        "B-ORG": 7,
+        "I-ORG": 216,
+        "B-LOC": 6,
+        "I-LOC": 17
+      },
+      "B-LOC": {
+        "O": 28,
+        "B-PER": 3,
+        "I-PER": 1,
+        "B-ORG": 7,
+        "I-ORG": 5,
+        "B-LOC": 198,
+        "I-LOC": 1
+      },
+      "I-LOC": {
+        "O": 36,
+        "B-PER": 1,
+        "I-PER": 5,
+        "B-ORG": 2,
+        "I-ORG": 2,
+        "B-LOC": 8,
+        "I-LOC": 170
+      }
+    },
+    "examples": {
+      "boundary_error": [
+        {
+          "gold_span": "tổ công tác Đội CSGT đường bộ số 1 , Phòng CSGT Công an tỉnh Khánh Hòa",
+          "pred_span": "Đội CSGT đường bộ số 1",
+          "type": "ORG",
+          "has_oov": false,
+          "sentence": "Trước đó , tối 1/12 , trong lúc tuần tra trên đường Thái Nguyên ( phường Nha Trang ) , tổ công tác Đội CSGT đường bộ số 1 , Phòng CSGT Công an tỉnh Khánh Hòa phát hiện ô tô màu xanh không bật đèn chiếu sáng , bộ phận giảm thanh có dấu hiệu bị độ chế ."
+        },
+        {
+          "gold_span": "Phòng CSGT",
+          "pred_span": "Phòng CSGT phối hợp Công an phường Tây Nha Trang",
+          "type": "ORG",
+          "has_oov": false,
+          "sentence": "Ngay sau đó , Phòng CSGT phối hợp Công an phường Tây Nha Trang khám nghiệm hiện trường , xác minh phương tiện và người điều khiển ."
+        },
+        {
+          "gold_span": "Công an phường Tây Nha Trang",
+          "pred_span": "Phòng CSGT phối hợp Công an phường Tây Nha Trang",
+          "type": "ORG",
+          "has_oov": false,
+          "sentence": "Ngay sau đó , Phòng CSGT phối hợp Công an phường Tây Nha Trang khám nghiệm hiện trường , xác minh phương tiện và người điều khiển ."
+        },
+        {
+          "gold_span": "Báo Thanh Niên",
+          "pred_span": "<UNK> Báo Thanh Niên",
+          "type": "ORG",
+          "has_oov": false,
+          "sentence": "<UNK> tuần lễ qua , nhiều giáo viên ở nhiều phường , xã của TP.HCM chia sẻ với <UNK> Báo Thanh Niên họ mất ăn mất ngủ vì chờ các thông tin cập nhật liên quan thăng hạng chức danh nhà giáo ."
+        },
+        {
+          "gold_span": "Báo Thanh Niên",
+          "pred_span": "<UNK> Báo Thanh Niên",
+          "type": "ORG",
+          "has_oov": false,
+          "sentence": "Trao đổi với <UNK> Báo Thanh Niên , ông Lương Dũng Nhân cho rằng , 2 chữ \" quá tải \" vẫn chưa nói hết thực trạng ."
+        },
+        {
+          "gold_span": "ĐH California , <UNK>",
+          "pred_span": "<UNK>",
+          "type": "ORG",
+          "has_oov": true,
+          "sentence": "Ông Nhân dẫn ra ý kiến của nhà tâm lý học <UNK> <UNK> , ĐH California , <UNK> và nhà tâm lý học Michael <UNK> ( <UNK> ) , họ chỉ ra rằng kiệt sức nghề nghiệp hiếm khi chỉ đến từ khối lượng công việc ."
+        },
+        {
+          "gold_span": "Nguyễn Thành Trung",
+          "pred_span": "<UNK> Nguyễn Thành Trung",
+          "type": "PER",
+          "has_oov": false,
+          "sentence": "Ngày 3/12 , Thượng <UNK> Nguyễn Thành Trung , Trưởng Công an xã <UNK> Phụ , xác nhận trên địa bàn vừa xảy ra vụ cố ý gây thương tích khiến ba học sinh phải nhập viện ."
+        },
+        {
+          "gold_span": "thôn Lương Cụ",
+          "pred_span": "thôn Lương",
+          "type": "LOC",
+          "has_oov": false,
+          "sentence": "Theo thông tin ban đầu , khoảng <UNK> ngày 2/12 , Công an xã <UNK> Phụ nhận tin báo về vụ <UNK> <UNK> giữa hai nhóm học sinh tại đường liên thôn , thuộc thôn Lương Cụ , khiến ba người bị thương ."
+        },
+        {
+          "gold_span": "thôn Lương Cụ",
+          "pred_span": "thôn Lương",
+          "type": "LOC",
+          "has_oov": false,
+          "sentence": "Khi đến khu vực đường liên thôn thuộc thôn Lương Cụ , <UNK> <UNK> tiếp tục phát sinh , dẫn đến đánh nhau ."
+        },
+        {
+          "gold_span": "Phòng",
+          "pred_span": "Phòng Truyền",
+          "type": "ORG",
+          "has_oov": false,
+          "sentence": "Để tưởng nhớ và tri ân những đóng góp to lớn của GS <UNK> <UNK> , Viện <UNK> TPHCM sẽ tổ chức lễ tưởng niệm tại Phòng Truyền thống của Viện ."
+        }
+      ],
+      "spurious_fp": [
+        {
+          "span": "Phòng CSGT Công an tỉnh Khánh Hòa",
+          "pred": "ORG",
+          "has_oov": false,
+          "sentence": "Trước đó , tối 1/12 , trong lúc tuần tra trên đường Thái Nguyên ( phường Nha Trang ) , tổ công tác Đội CSGT đường bộ số 1 , Phòng CSGT Công an tỉnh Khánh Hòa phát hiện ô tô màu xanh không bật đèn chiếu sáng , bộ phận giảm thanh có dấu hiệu bị độ chế ."
+        },
+        {
+          "span": "CSGT",
+          "pred": "ORG",
+          "has_oov": false,
+          "sentence": "Một chiến sĩ CSGT sử dụng mô tô đặc chủng truy đuổi , đồng thời yêu cầu người này dừng phương tiện ."
+        },
+        {
+          "span": "<UNK>",
+          "pred": "ORG",
+          "has_oov": true,
+          "sentence": "Sở GD - ĐT TP.HCM đã ban hành Đề án tổ chức xét thăng hạng chức danh nhà giáo trong cơ sở giáo dục công lập trên địa bàn TP.HCM 2026 ( gọi <UNK> là đề án ) ngày <UNK> ."
+        },
+        {
+          "span": "<UNK>",
+          "pred": "PER",
+          "has_oov": true,
+          "sentence": "Cũng có giáo viên buồn <UNK> , lo lắng , mất nhiều thời gian làm đơn hỏi lãnh đạo trường học , cơ quan quản lý cấp phường , xã , sở , ngành vì đã chờ đợt xét thăng hạng này trong nhiều năm dù họ có nhiều thành tích trong công tác , đảm bảo hết các tiêu chí ."
+        },
+        {
+          "span": "ĐH California",
+          "pred": "LOC",
+          "has_oov": false,
+          "sentence": "Ông Nhân dẫn ra ý kiến của nhà tâm lý học <UNK> <UNK> , ĐH California , <UNK> và nhà tâm lý học Michael <UNK> ( <UNK> ) , họ chỉ ra rằng kiệt sức nghề nghiệp hiếm khi chỉ đến từ khối lượng công việc ."
+        },
+        {
+          "span": "<UNK>",
+          "pred": "PER",
+          "has_oov": true,
+          "sentence": "<UNK> giáo viên <UNK> chú ý có giờ nghỉ trưa dù chỉ 10 phút ."
+        },
+        {
+          "span": "<UNK> <UNK>",
+          "pred": "LOC",
+          "has_oov": true,
+          "sentence": "Khi đến khu vực đường liên thôn thuộc thôn Lương Cụ , <UNK> <UNK> tiếp tục phát sinh , dẫn đến đánh nhau ."
+        },
+        {
+          "span": "<UNK> định số <UNK>",
+          "pred": "ORG",
+          "has_oov": true,
+          "sentence": "Viện <UNK> TPHCM được thành lập theo <UNK> định số <UNK> - <UNK> ngày <UNK> của UBND TPHCM và khánh thành năm 1992 ."
+        },
+        {
+          "span": "<UNK>",
+          "pred": "ORG",
+          "has_oov": true,
+          "sentence": "Viện <UNK> TPHCM được thành lập theo <UNK> định số <UNK> - <UNK> ngày <UNK> của UBND TPHCM và khánh thành năm 1992 ."
+        },
+        {
+          "span": "Viện",
+          "pred": "ORG",
+          "has_oov": false,
+          "sentence": "Với sự hỗ trợ của các chuyên gia Pháp , đặc biệt là GS <UNK> <UNK> , đội ngũ phẫu thuật , gây mê hồi sức , tuần hoàn ngoài cơ thể và nội khoa của Viện được đào tạo bài bản tại Pháp ."
+        }
+      ],
+      "type_confusion": [
+        {
+          "span": "Lương Dũng Nhân",
+          "gold": "PER",
+          "pred": "LOC",
+          "has_oov": false,
+          "sentence": "Tại Ngày hội An lạc , sự kiện chăm sóc sức khỏe tinh thần chủ động cho các nhà giáo , diễn ra hôm <UNK> vừa qua , thạc sĩ lãnh đạo giáo dục , nghiên cứu sinh , nhà tham vấn tâm lý Lương Dũng Nhân , cho rằng công cuộc chuyển đổi số đang diễn ra mạnh mẽ trong các lĩnh vực , trong đó có giáo dục ."
+        },
+        {
+          "span": "<UNK> <UNK>",
+          "gold": "PER",
+          "pred": "LOC",
+          "has_oov": true,
+          "sentence": "Nghiên cứu của tiến sĩ <UNK> <UNK> <UNK> , tiến sĩ <UNK> <UNK> và tiến sĩ <UNK> <UNK> tại ĐH <UNK> ( 2023 ) cho thấy tập kiểu thở này 5 phút mỗi ngày cải thiện tâm trạng rõ hơn so với nhóm tập <UNK> căn bản ."
+        },
+        {
+          "span": "ĐH <UNK>",
+          "gold": "ORG",
+          "pred": "LOC",
+          "has_oov": true,
+          "sentence": "Nghiên cứu của tiến sĩ <UNK> <UNK> <UNK> , tiến sĩ <UNK> <UNK> và tiến sĩ <UNK> <UNK> tại ĐH <UNK> ( 2023 ) cho thấy tập kiểu thở này 5 phút mỗi ngày cải thiện tâm trạng rõ hơn so với nhóm tập <UNK> căn bản ."
+        },
+        {
+          "span": "<UNK> <UNK> <UNK>",
+          "gold": "PER",
+          "pred": "ORG",
+          "has_oov": true,
+          "sentence": "Giáo sư <UNK> <UNK> <UNK> , nhà phẫu thuật tim mạch danh tiếng người Pháp , được biết đến với những đóng góp quan trọng trong lĩnh vực sửa chữa <UNK> tim hiện đại và là người đồng sáng lập Viện <UNK> TPHCM , qua đời ngày 1/12 tại Pháp , hưởng <UNK> <UNK> tuổi ."
+        },
+        {
+          "span": "<UNK> de <UNK>",
+          "gold": "ORG",
+          "pred": "PER",
+          "has_oov": true,
+          "sentence": "Không dừng lại ở việc hỗ trợ thành lập bệnh viện , GS <UNK> <UNK> còn thành lập Quỹ <UNK> <UNK> dưới sự bảo trợ của <UNK> de <UNK> nhằm hỗ trợ hoạt động của Viện <UNK> , đồng thời thúc đẩy các nghiên cứu khoa học có ý nghĩa nhân đạo ."
+        },
+        {
+          "span": "<UNK> <UNK>",
+          "gold": "PER",
+          "pred": "ORG",
+          "has_oov": true,
+          "sentence": "Giáo sư <UNK> <UNK> đã ra đi , nhưng di sản ông để lại vẫn tiếp tục hiện hữu trong sự trưởng thành của nhiều thế hệ thầy thuốc , những công trình nghiên cứu khoa học và nhịp đập của hàng chục nghìn trái tim từng được cứu sống nhờ những tiến bộ của y học ."
+        },
+        {
+          "span": "<UNK>",
+          "gold": "ORG",
+          "pred": "PER",
+          "has_oov": true,
+          "sentence": "Theo <UNK> , việc tăng phí theo lộ trình nhằm bảo đảm phương án tài chính và thời gian hoàn vốn của dự án ."
+        },
+        {
+          "span": "<UNK> <UNK>",
+          "gold": "LOC",
+          "pred": "PER",
+          "has_oov": true,
+          "sentence": "<UNK> ngăn triều <UNK> <UNK> là hạng mục lớn nhất trong số 8 <UNK> kiểm soát triều thuộc dự án chống <UNK> 10.000 tỷ đồng của TPHCM , có vùng bảo vệ giai đoạn một rộng khoảng <UNK> ( gồm 20 phường , xã ) và công suất <UNK> đạt <UNK> , vận hành đồng bộ qua hệ thống <UNK> dựa trên dữ liệu từ 19 điểm quan <UNK> ."
+        },
+        {
+          "span": "Lý <UNK> Long",
+          "gold": "PER",
+          "pred": "ORG",
+          "has_oov": true,
+          "sentence": "Về phần mình , Thủ tướng Singapore Lawrence Wong chia sẻ kỷ niệm vào năm 2006 , khi Thủ tướng Singapore tiền nhiệm Lý <UNK> Long đến Việt Nam dự lễ kỷ niệm 10 năm VSIP , ông từng là một cán bộ trong <UNK> đoàn Singapore ."
+        },
+        {
+          "span": "<UNK> <UNK>",
+          "gold": "ORG",
+          "pred": "LOC",
+          "has_oov": true,
+          "sentence": "Theo Thủ tướng Singapore , 30 năm trước , việc thành lập liên doanh VSIP giữa <UNK> <UNK> của Singapore và <UNK> của Việt Nam là một bước đi táo bạo ."
+        }
+      ],
+      "missed_fn": [
+        {
+          "span": "<UNK> <UNK>",
+          "gold": "PER",
+          "has_oov": true,
+          "sentence": "Ông Nhân dẫn ra ý kiến của nhà tâm lý học <UNK> <UNK> , ĐH California , <UNK> và nhà tâm lý học Michael <UNK> ( <UNK> ) , họ chỉ ra rằng kiệt sức nghề nghiệp hiếm khi chỉ đến từ khối lượng công việc ."
+        },
+        {
+          "span": "D.",
+          "gold": "PER",
+          "has_oov": false,
+          "sentence": "Sau đó , D. dùng dao <UNK> hoa quả gây thương tích cho hai người này ."
+        },
+        {
+          "span": "xã <UNK> Phụ",
+          "gold": "LOC",
+          "has_oov": true,
+          "sentence": "Công an xác định trước khi xảy ra vụ việc , hai nhóm học sinh không có <UNK> <UNK> hoặc từng <UNK> <UNK> với nhau trên địa bàn xã <UNK> Phụ ."
+        },
+        {
+          "span": "<UNK>",
+          "gold": "LOC",
+          "has_oov": true,
+          "sentence": "Dự án hướng tới xây dựng một trung tâm phẫu thuật tim hiện đại , tiếp nhận kỹ thuật từ Bệnh viện <UNK> ( <UNK> , Pháp ) ."
+        },
+        {
+          "span": "quốc lộ 5",
+          "gold": "LOC",
+          "has_oov": false,
+          "sentence": "Cao tốc có 6 làn xe , hai làn dừng khẩn cấp , tốc độ thiết kế <UNK> <UNK> , kết nối Hà Nội với thành phố cảng Hải Phòng , góp phần giảm tải cho quốc lộ 5 ."
+        },
+        {
+          "span": "<UNK> <UNK>",
+          "gold": "LOC",
+          "has_oov": true,
+          "sentence": "Theo nội dung đoạn clip do người dân sinh sống gần khu vực công trình ghi lại , khi hệ thống cửa <UNK> <UNK> <UNK> <UNK> đang vận hành , một số <UNK> , vỏ lãi vẫn bất chấp nguy hiểm , cố tình \" vượt rào \" băng qua khu vực giới hạn ."
+        },
+        {
+          "span": "<UNK> <UNK>",
+          "gold": "LOC",
+          "has_oov": true,
+          "sentence": "<UNK> khắc phương tiện thủy ( vòng tròn đỏ ) bất chấp đèn đỏ cảnh báo , cố tình <UNK> <UNK> qua cửa <UNK> <UNK> ngăn triều <UNK> <UNK> đang vận hành ."
+        },
+        {
+          "span": "Toàn",
+          "gold": "PER",
+          "has_oov": false,
+          "sentence": "Ông Toàn nhấn mạnh , máu xương của các liệt sĩ đã hòa vào đất mẹ , sự hy sinh cao cả của các anh đã góp phần làm nên dáng hình Tổ quốc hôm nay ."
+        },
+        {
+          "span": "Toàn",
+          "gold": "PER",
+          "has_oov": false,
+          "sentence": "\" Trước anh <UNK> các liệt sĩ , Đảng bộ , chính quyền và nhân dân xã Quảng <UNK> nguyện tiếp tục phát huy truyền thống cách mạng , đoàn kết xây dựng quê hương ngày càng giàu đẹp ; chăm lo tốt hơn các gia đình chính sách , người có công với cách mạng \" , ông Toàn chia sẻ ."
+        },
+        {
+          "span": "bệnh <UNK> quân y",
+          "gold": "ORG",
+          "has_oov": true,
+          "sentence": "Trước đó , một cựu chiến binh cung cấp sơ đồ chi tiết về khu vực từng đặt bệnh <UNK> quân y <UNK> , nơi cứu chữa thương binh trước đây , nghi có nhiều hài cốt liệt sĩ ."
+        }
+      ],
+      "boundary_and_type_error": [
+        {
+          "gold_span": "Lương Dũng Nhân (PER)",
+          "pred_span": "vấn tâm lý Lương Dũng Nhân (ORG)",
+          "has_oov": false,
+          "sentence": "Theo nhà tham vấn tâm lý Lương Dũng Nhân , cảm giác \" thấy mình không hạnh phúc \" của giáo viên , không có nghĩa là họ đang hết yêu nghề , hay họ đang kém <UNK> ."
+        },
+        {
+          "gold_span": "Nhà nước Việt Nam (ORG)",
+          "pred_span": "Việt Nam (LOC)",
+          "has_oov": false,
+          "sentence": "Năm <UNK> , ông được Nhà nước Việt Nam trao tặng <UNK> chương Hữu nghị để ghi nhận những đóng góp đặc biệt đối với ngành y tế và người bệnh Việt Nam ."
+        },
+        {
+          "gold_span": "Truyền (LOC)",
+          "pred_span": "Phòng Truyền (ORG)",
+          "has_oov": false,
+          "sentence": "Để tưởng nhớ và tri ân những đóng góp to lớn của GS <UNK> <UNK> , Viện <UNK> TPHCM sẽ tổ chức lễ tưởng niệm tại Phòng Truyền thống của Viện ."
+        },
+        {
+          "gold_span": "liên doanh khu công nghiệp Việt Nam - Singapore (ORG)",
+          "pred_span": "Singapore (LOC)",
+          "has_oov": false,
+          "sentence": "Ngày 3 - 12 , Lễ kỷ niệm 30 năm hình thành và phát triển ( 1996 - 2026 ) liên doanh khu công nghiệp Việt Nam - Singapore ( VSIP ) được tổ chức trang trọng tại Trung tâm hội nghị và triển lãm , phường Bình Dương , TP.HCM ."
+        },
+        {
+          "gold_span": "Singapore (LOC)",
+          "pred_span": "Tài chính Singapore (ORG)",
+          "has_oov": false,
+          "sentence": "Tham dự lễ kỷ niệm có Thủ tướng Lê Minh Hưng , Thủ tướng kiêm Bộ trưởng Tài chính Singapore Lawrence Wong , cùng lãnh đạo , nguyên lãnh đạo cấp cao Chính phủ , các bộ ngành hai nước ."
+        },
+        {
+          "gold_span": "<UNK> TP.HCM (ORG)",
+          "pred_span": "<UNK> TP.HCM Võ Văn Minh (PER)",
+          "has_oov": true,
+          "sentence": "Về phía TP.HCM có Ủy viên Bộ Chính trị , Bí thư Thành ủy Trần Lưu Quang ; Ủy viên Trung ương Đảng , Phó Bí thư Thành ủy , Chủ tịch <UNK> TP.HCM Võ Văn Minh và Ủy viên Trung ương Đảng , Phó Bí thư Thành ủy , Chủ tịch UBND TP.HCM Lê Quốc Phong ."
+        },
+        {
+          "gold_span": "Lê Quốc Phong (PER)",
+          "pred_span": "UBND TP.HCM Lê Quốc Phong (ORG)",
+          "has_oov": false,
+          "sentence": "Về phía TP.HCM có Ủy viên Bộ Chính trị , Bí thư Thành ủy Trần Lưu Quang ; Ủy viên Trung ương Đảng , Phó Bí thư Thành ủy , Chủ tịch <UNK> TP.HCM Võ Văn Minh và Ủy viên Trung ương Đảng , Phó Bí thư Thành ủy , Chủ tịch UBND TP.HCM Lê Quốc Phong ."
+        },
+        {
+          "gold_span": "Minh (LOC)",
+          "pred_span": "Lê Minh Hưng (PER)",
+          "has_oov": false,
+          "sentence": "Thủ tướng Lê Minh Hưng khẳng định : \" Chính phủ Việt Nam cam kết tiếp tục xây dựng môi trường đầu tư ổn định , minh bạch , thuận lợi , bảo đảm quyền và lợi ích hợp pháp chính đáng của các nhà đầu tư nước ngoài , trong đó có các nhà đầu tư đến từ Singapore , đồng hành cùng cộng đồng doanh nghiệp các nhà đầu tư Singapore trong quá trình hoạt động kinh doanh tại Việt Nam ."
+        },
+        {
+          "gold_span": "Singapore (LOC)",
+          "pred_span": "<UNK> đoàn Singapore (ORG)",
+          "has_oov": false,
+          "sentence": "Về phần mình , Thủ tướng Singapore Lawrence Wong chia sẻ kỷ niệm vào năm 2006 , khi Thủ tướng Singapore tiền nhiệm Lý <UNK> Long đến Việt Nam dự lễ kỷ niệm 10 năm VSIP , ông từng là một cán bộ trong <UNK> đoàn Singapore ."
+        },
+        {
+          "gold_span": "Chính phủ Việt Nam (ORG)",
+          "pred_span": "Việt Nam (LOC)",
+          "has_oov": false,
+          "sentence": "Trên cơ sở đó , ông gửi lời cảm ơn Chính phủ Việt Nam , chính quyền các tỉnh , thành , địa phương đã luôn kiên định , bền bỉ đồng hành cùng VSIP và cùng phát triển quan hệ kinh tế Singapore - Việt Nam ."
+        }
+      ]
+    }
+  }
+}

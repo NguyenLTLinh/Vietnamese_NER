@@ -1,0 +1,679 @@
+{
+  "total_token_label_changes": 63,
+  "changes_by_split": {
+    "train": 40,
+    "valid": 20,
+    "test": 3
+  },
+  "bio_transition_errors_after_fix": 0,
+  "changes": [
+    {
+      "document_id": "67",
+      "sentence_id": "14",
+      "token_id": 16,
+      "split": "train",
+      "token": "'",
+      "old_label": "B-ORG",
+      "new_label": "O",
+      "reason": "single punctuation mislabeled as ORG"
+    },
+    {
+      "document_id": "67",
+      "sentence_id": "18",
+      "token_id": 21,
+      "split": "train",
+      "token": "\"",
+      "old_label": "B-LOC",
+      "new_label": "O",
+      "reason": "single quotation mark mislabeled as LOC"
+    },
+    {
+      "document_id": "78",
+      "sentence_id": "5",
+      "token_id": 14,
+      "split": "train",
+      "token": "2027",
+      "old_label": "B-LOC",
+      "new_label": "O",
+      "reason": "year number mislabeled as LOC"
+    },
+    {
+      "document_id": "47",
+      "sentence_id": "45",
+      "token_id": 1,
+      "split": "train",
+      "token": "975",
+      "old_label": "B-LOC",
+      "new_label": "O",
+      "reason": "standalone number mislabeled as LOC"
+    },
+    {
+      "document_id": "62",
+      "sentence_id": "5",
+      "token_id": 31,
+      "split": "train",
+      "token": "360",
+      "old_label": "B-ORG",
+      "new_label": "O",
+      "reason": "standalone game number mislabeled as ORG"
+    },
+    {
+      "document_id": "90",
+      "sentence_id": "12",
+      "token_id": 23,
+      "split": "train",
+      "token": "101",
+      "old_label": "B-LOC",
+      "new_label": "O",
+      "reason": "standalone route number mislabeled as LOC"
+    },
+    {
+      "document_id": "31",
+      "sentence_id": "18",
+      "token_id": 7,
+      "split": "valid",
+      "token": "Oscar",
+      "old_label": "B-PER",
+      "new_label": "O",
+      "reason": "award name mislabeled as PER"
+    },
+    {
+      "document_id": "154",
+      "sentence_id": "10",
+      "token_id": 15,
+      "split": "train",
+      "token": "Oscar",
+      "old_label": "B-LOC",
+      "new_label": "O",
+      "reason": "award name mislabeled as LOC"
+    },
+    {
+      "document_id": "95",
+      "sentence_id": "34",
+      "token_id": 19,
+      "split": "test",
+      "token": "người",
+      "old_label": "B-ORG",
+      "new_label": "O",
+      "reason": "common demonym phrase mislabeled as ORG"
+    },
+    {
+      "document_id": "95",
+      "sentence_id": "34",
+      "token_id": 20,
+      "split": "test",
+      "token": "Việt",
+      "old_label": "I-ORG",
+      "new_label": "O",
+      "reason": "common demonym phrase mislabeled as ORG"
+    },
+    {
+      "document_id": "150",
+      "sentence_id": "2",
+      "token_id": 58,
+      "split": "train",
+      "token": "người",
+      "old_label": "B-LOC",
+      "new_label": "O",
+      "reason": "common demonym phrase mislabeled as LOC"
+    },
+    {
+      "document_id": "150",
+      "sentence_id": "2",
+      "token_id": 59,
+      "split": "train",
+      "token": "Việt",
+      "old_label": "I-LOC",
+      "new_label": "O",
+      "reason": "common demonym phrase mislabeled as LOC"
+    },
+    {
+      "document_id": "71",
+      "sentence_id": "2",
+      "token_id": 7,
+      "split": "valid",
+      "token": "HIEUTHUHAI",
+      "old_label": "B-ORG",
+      "new_label": "B-PER",
+      "reason": "solo artist mislabeled as ORG"
+    },
+    {
+      "document_id": "71",
+      "sentence_id": "2",
+      "token_id": 18,
+      "split": "valid",
+      "token": "HIEUTHUHAI",
+      "old_label": "B-ORG",
+      "new_label": "B-PER",
+      "reason": "solo artist mislabeled as ORG"
+    },
+    {
+      "document_id": "71",
+      "sentence_id": "8",
+      "token_id": 14,
+      "split": "valid",
+      "token": "HIEUTHUHAI",
+      "old_label": "B-ORG",
+      "new_label": "B-PER",
+      "reason": "solo artist mislabeled as ORG"
+    },
+    {
+      "document_id": "71",
+      "sentence_id": "14",
+      "token_id": 25,
+      "split": "valid",
+      "token": "HIEUTHUHAI",
+      "old_label": "B-ORG",
+      "new_label": "B-PER",
+      "reason": "solo artist mislabeled as ORG"
+    },
+    {
+      "document_id": "71",
+      "sentence_id": "26",
+      "token_id": 23,
+      "split": "valid",
+      "token": "HIEUTHUHAI",
+      "old_label": "B-ORG",
+      "new_label": "B-PER",
+      "reason": "solo artist mislabeled as ORG"
+    },
+    {
+      "document_id": "71",
+      "sentence_id": "2",
+      "token_id": 4,
+      "split": "valid",
+      "token": "Dangrangto",
+      "old_label": "B-ORG",
+      "new_label": "B-PER",
+      "reason": "solo artist mislabeled as ORG"
+    },
+    {
+      "document_id": "71",
+      "sentence_id": "17",
+      "token_id": 12,
+      "split": "valid",
+      "token": "Dangrangto",
+      "old_label": "B-ORG",
+      "new_label": "B-PER",
+      "reason": "solo artist mislabeled as ORG"
+    },
+    {
+      "document_id": "71",
+      "sentence_id": "20",
+      "token_id": 28,
+      "split": "valid",
+      "token": "Dangrangto",
+      "old_label": "B-ORG",
+      "new_label": "B-PER",
+      "reason": "solo artist mislabeled as ORG"
+    },
+    {
+      "document_id": "71",
+      "sentence_id": "25",
+      "token_id": 4,
+      "split": "valid",
+      "token": "Dangrangto",
+      "old_label": "B-ORG",
+      "new_label": "B-PER",
+      "reason": "solo artist mislabeled as ORG"
+    },
+    {
+      "document_id": "71",
+      "sentence_id": "2",
+      "token_id": 16,
+      "split": "valid",
+      "token": "MCK",
+      "old_label": "B-ORG",
+      "new_label": "B-PER",
+      "reason": "solo artist mislabeled as ORG"
+    },
+    {
+      "document_id": "71",
+      "sentence_id": "9",
+      "token_id": 9,
+      "split": "valid",
+      "token": "MCK",
+      "old_label": "B-ORG",
+      "new_label": "B-PER",
+      "reason": "solo artist mislabeled as ORG"
+    },
+    {
+      "document_id": "71",
+      "sentence_id": "10",
+      "token_id": 20,
+      "split": "valid",
+      "token": "MCK",
+      "old_label": "B-ORG",
+      "new_label": "B-PER",
+      "reason": "solo artist mislabeled as ORG"
+    },
+    {
+      "document_id": "71",
+      "sentence_id": "25",
+      "token_id": 16,
+      "split": "valid",
+      "token": "MCK",
+      "old_label": "B-ORG",
+      "new_label": "B-PER",
+      "reason": "solo artist mislabeled as ORG"
+    },
+    {
+      "document_id": "104",
+      "sentence_id": "6",
+      "token_id": 17,
+      "split": "train",
+      "token": "Shark",
+      "old_label": "B-ORG",
+      "new_label": "B-PER",
+      "reason": "person title/nickname before Shark Binh mislabeled as ORG"
+    },
+    {
+      "document_id": "118",
+      "sentence_id": "9",
+      "token_id": 15,
+      "split": "train",
+      "token": "Shark",
+      "old_label": "B-LOC",
+      "new_label": "B-PER",
+      "reason": "person title/nickname before Shark Thuy mislabeled as LOC"
+    },
+    {
+      "document_id": "148",
+      "sentence_id": "24",
+      "token_id": 15,
+      "split": "train",
+      "token": "Shark",
+      "old_label": "B-ORG",
+      "new_label": "B-PER",
+      "reason": "person title/nickname before Shark Thuy mislabeled as ORG"
+    },
+    {
+      "document_id": "94",
+      "sentence_id": "20",
+      "token_id": 17,
+      "split": "train",
+      "token": "Shark",
+      "old_label": "B-ORG",
+      "new_label": "B-PER",
+      "reason": "person title/nickname before Shark Thuy mislabeled as ORG"
+    },
+    {
+      "document_id": "50",
+      "sentence_id": "7",
+      "token_id": 1,
+      "split": "valid",
+      "token": "England",
+      "old_label": "B-ORG",
+      "new_label": "B-PER",
+      "reason": "referee Darren England mislabeled as ORG"
+    },
+    {
+      "document_id": "50",
+      "sentence_id": "25",
+      "token_id": 3,
+      "split": "valid",
+      "token": "England",
+      "old_label": "B-LOC",
+      "new_label": "B-PER",
+      "reason": "referee Darren England mislabeled as LOC"
+    },
+    {
+      "document_id": "38",
+      "sentence_id": "11",
+      "token_id": 10,
+      "split": "valid",
+      "token": "Xuân",
+      "old_label": "B-ORG",
+      "new_label": "B-PER",
+      "reason": "football player mislabeled as ORG"
+    },
+    {
+      "document_id": "38",
+      "sentence_id": "11",
+      "token_id": 11,
+      "split": "valid",
+      "token": "Son",
+      "old_label": "I-ORG",
+      "new_label": "I-PER",
+      "reason": "football player mislabeled as ORG"
+    },
+    {
+      "document_id": "50",
+      "sentence_id": "15",
+      "token_id": 20,
+      "split": "valid",
+      "token": "Gyokeres",
+      "old_label": "B-ORG",
+      "new_label": "B-PER",
+      "reason": "football player mislabeled as ORG"
+    },
+    {
+      "document_id": "50",
+      "sentence_id": "24",
+      "token_id": 7,
+      "split": "valid",
+      "token": "Maresca",
+      "old_label": "B-ORG",
+      "new_label": "B-PER",
+      "reason": "football coach mislabeled as ORG"
+    },
+    {
+      "document_id": "159",
+      "sentence_id": "23",
+      "token_id": 13,
+      "split": "train",
+      "token": "Lan",
+      "old_label": "B-LOC",
+      "new_label": "B-PER",
+      "reason": "athlete Quach Thi Lan mislabeled as LOC"
+    },
+    {
+      "document_id": "159",
+      "sentence_id": "28",
+      "token_id": 26,
+      "split": "train",
+      "token": "Lan",
+      "old_label": "B-LOC",
+      "new_label": "B-PER",
+      "reason": "athlete Quach Thi Lan mislabeled as LOC"
+    },
+    {
+      "document_id": "26",
+      "sentence_id": "18",
+      "token_id": 14,
+      "split": "train",
+      "token": "H.",
+      "old_label": "B-LOC",
+      "new_label": "B-PER",
+      "reason": "person initial in 'nhà H.' mislabeled as LOC"
+    },
+    {
+      "document_id": "39",
+      "sentence_id": "6",
+      "token_id": 7,
+      "split": "train",
+      "token": "Bình",
+      "old_label": "B-ORG",
+      "new_label": "B-PER",
+      "reason": "person name in 'nhóm Bình' mislabeled as ORG"
+    },
+    {
+      "document_id": "122",
+      "sentence_id": "27",
+      "token_id": 1,
+      "split": "train",
+      "token": "Tôn",
+      "old_label": "B-ORG",
+      "new_label": "B-PER",
+      "reason": "person surname (Justin Sun / Ton Vu Than) mislabeled as ORG"
+    },
+    {
+      "document_id": "119",
+      "sentence_id": "9",
+      "token_id": 3,
+      "split": "train",
+      "token": "Lê",
+      "old_label": "B-LOC",
+      "new_label": "B-PER",
+      "reason": "person name (Chairman of HCMC) mislabeled as LOC"
+    },
+    {
+      "document_id": "119",
+      "sentence_id": "9",
+      "token_id": 4,
+      "split": "train",
+      "token": "Quốc",
+      "old_label": "I-LOC",
+      "new_label": "I-PER",
+      "reason": "person name (Chairman of HCMC) mislabeled as LOC"
+    },
+    {
+      "document_id": "119",
+      "sentence_id": "9",
+      "token_id": 5,
+      "split": "train",
+      "token": "Phong",
+      "old_label": "I-LOC",
+      "new_label": "I-PER",
+      "reason": "person name (Chairman of HCMC) mislabeled as LOC"
+    },
+    {
+      "document_id": "74",
+      "sentence_id": "11",
+      "token_id": 5,
+      "split": "test",
+      "token": "Toàn",
+      "old_label": "B-LOC",
+      "new_label": "I-PER",
+      "reason": "broken PER span inside 'Dương Huy Toàn'"
+    },
+    {
+      "document_id": "22",
+      "sentence_id": "15",
+      "token_id": 8,
+      "split": "train",
+      "token": "Bernard",
+      "old_label": "B-PER",
+      "new_label": "B-ORG",
+      "reason": "healthcare system mislabeled as PER"
+    },
+    {
+      "document_id": "101",
+      "sentence_id": "23",
+      "token_id": 26,
+      "split": "train",
+      "token": "HUFLIT",
+      "old_label": "B-LOC",
+      "new_label": "B-ORG",
+      "reason": "university mislabeled as LOC"
+    },
+    {
+      "document_id": "93",
+      "sentence_id": "40",
+      "token_id": 20,
+      "split": "train",
+      "token": "RFAF",
+      "old_label": "B-LOC",
+      "new_label": "B-ORG",
+      "reason": "Russian Armed Forces mislabeled as LOC"
+    },
+    {
+      "document_id": "93",
+      "sentence_id": "23",
+      "token_id": 18,
+      "split": "train",
+      "token": "AFU",
+      "old_label": "B-LOC",
+      "new_label": "B-ORG",
+      "reason": "Ukrainian Armed Forces mislabeled as LOC"
+    },
+    {
+      "document_id": "154",
+      "sentence_id": "10",
+      "token_id": 4,
+      "split": "train",
+      "token": "NBR",
+      "old_label": "B-LOC",
+      "new_label": "B-ORG",
+      "reason": "National Board of Review mislabeled as LOC"
+    },
+    {
+      "document_id": "36",
+      "sentence_id": "5",
+      "token_id": 10,
+      "split": "train",
+      "token": "Svay",
+      "old_label": "B-LOC",
+      "new_label": "B-ORG",
+      "reason": "football club mislabeled as LOC"
+    },
+    {
+      "document_id": "36",
+      "sentence_id": "5",
+      "token_id": 11,
+      "split": "train",
+      "token": "Rieng",
+      "old_label": "I-LOC",
+      "new_label": "I-ORG",
+      "reason": "football club mislabeled as LOC"
+    },
+    {
+      "document_id": "36",
+      "sentence_id": "16",
+      "token_id": 4,
+      "split": "train",
+      "token": "Svay",
+      "old_label": "B-LOC",
+      "new_label": "B-ORG",
+      "reason": "football club mislabeled as LOC"
+    },
+    {
+      "document_id": "36",
+      "sentence_id": "16",
+      "token_id": 5,
+      "split": "train",
+      "token": "Rieng",
+      "old_label": "I-LOC",
+      "new_label": "I-ORG",
+      "reason": "football club mislabeled as LOC"
+    },
+    {
+      "document_id": "36",
+      "sentence_id": "18",
+      "token_id": 12,
+      "split": "train",
+      "token": "Phnom",
+      "old_label": "B-LOC",
+      "new_label": "B-ORG",
+      "reason": "football club mislabeled as LOC"
+    },
+    {
+      "document_id": "36",
+      "sentence_id": "18",
+      "token_id": 13,
+      "split": "train",
+      "token": "Penh",
+      "old_label": "I-LOC",
+      "new_label": "I-ORG",
+      "reason": "football club mislabeled as LOC"
+    },
+    {
+      "document_id": "36",
+      "sentence_id": "18",
+      "token_id": 14,
+      "split": "train",
+      "token": "Crown",
+      "old_label": "I-LOC",
+      "new_label": "I-ORG",
+      "reason": "football club mislabeled as LOC"
+    },
+    {
+      "document_id": "47",
+      "sentence_id": "28",
+      "token_id": 7,
+      "split": "train",
+      "token": "Vanderlande",
+      "old_label": "B-LOC",
+      "new_label": "B-ORG",
+      "reason": "Dutch company mislabeled as LOC"
+    },
+    {
+      "document_id": "91",
+      "sentence_id": "20",
+      "token_id": 4,
+      "split": "train",
+      "token": "Dotha",
+      "old_label": "B-LOC",
+      "new_label": "B-ORG",
+      "reason": "brand/company mislabeled as LOC"
+    },
+    {
+      "document_id": "91",
+      "sentence_id": "20",
+      "token_id": 5,
+      "split": "train",
+      "token": "Lotus",
+      "old_label": "I-LOC",
+      "new_label": "I-ORG",
+      "reason": "brand/company mislabeled as LOC"
+    },
+    {
+      "document_id": "91",
+      "sentence_id": "13",
+      "token_id": 4,
+      "split": "train",
+      "token": "Phong",
+      "old_label": "B-PER",
+      "new_label": "B-ORG",
+      "reason": "OCOP company mislabeled as PER"
+    },
+    {
+      "document_id": "91",
+      "sentence_id": "13",
+      "token_id": 5,
+      "split": "train",
+      "token": "Thảo",
+      "old_label": "I-PER",
+      "new_label": "I-ORG",
+      "reason": "OCOP company mislabeled as PER"
+    },
+    {
+      "document_id": "91",
+      "sentence_id": "19",
+      "token_id": 2,
+      "split": "train",
+      "token": "Phong",
+      "old_label": "B-LOC",
+      "new_label": "B-ORG",
+      "reason": "OCOP company mislabeled as LOC"
+    },
+    {
+      "document_id": "91",
+      "sentence_id": "19",
+      "token_id": 3,
+      "split": "train",
+      "token": "Thảo",
+      "old_label": "I-LOC",
+      "new_label": "I-ORG",
+      "reason": "OCOP company mislabeled as LOC"
+    }
+  ],
+  "notes": {
+    "missing_segmented_annotation_sentences": [
+      {
+        "document_id": "36",
+        "sentence_id": "22",
+        "reason": "absent from segmented_documents.csv (older segmentation version)"
+      },
+      {
+        "document_id": "37",
+        "sentence_id": "17",
+        "reason": "+1 sentence_id shift vs segmented_documents.csv (retains valid labels)"
+      },
+      {
+        "document_id": "57",
+        "sentence_id": "21",
+        "reason": "+1 sentence_id shift vs segmented_documents.csv (retains valid labels)"
+      },
+      {
+        "document_id": "61",
+        "sentence_id": "15",
+        "reason": "+1 sentence_id shift vs segmented_documents.csv (retains valid labels)"
+      },
+      {
+        "document_id": "122",
+        "sentence_id": "40",
+        "reason": "+1 sentence_id shift vs segmented_documents.csv (retains valid labels)"
+      }
+    ],
+    "missing_annotation_segmented_sentences_total": 32,
+    "broken_url_fragments_in_missing_segmented": 7,
+    "kept_contextual_ambiguities": [
+      "Thanh Hóa (LOC tỉnh vs ORG đội bóng)",
+      "Tây Ban Nha / Argentina (LOC quốc gia vs ORG đội tuyển quốc gia)",
+      "Nhà Trắng / Điện Kremlin / Đại học VinUni / Phú Mỹ (hoán dụ địa điểm LOC vs tổ chức ORG)",
+      "GIGAVERSAL (tại GIGAVERSAL / Địa điểm: GIGAVERSAL là LOC vs thương hiệu ORG)",
+      "Ả Rập Xê Út (liên minh ORG vs quốc gia LOC)"
+    ]
+  }
+}

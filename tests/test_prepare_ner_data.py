@@ -12,10 +12,19 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.models.prepare_ner_data import prepare
+from src.models.prepare_ner_data import create_fixed_splits, prepare
 
 
 class PrepareNERDataTests(unittest.TestCase):
+    def test_fixed_split_supports_50_test_documents(self):
+        document_ids = {str(document_id) for document_id in range(1, 195)}
+        splits = create_fixed_splits(document_ids, 128, 16, 50, 42)
+        counts = {
+            split: sum(1 for assigned_split in splits.values() if assigned_split == split)
+            for split in ("train", "valid", "test")
+        }
+        self.assertEqual(counts, {"train": 128, "valid": 16, "test": 50})
+
     def test_prepares_padded_sequences_and_masks(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
             root = Path(temporary_directory)
@@ -61,8 +70,6 @@ class PrepareNERDataTests(unittest.TestCase):
                 embedding=embedding,
                 output=output,
                 create_splits=False,
-                train_ratio=0.8,
-                valid_ratio=0.1,
                 seed=42,
                 strict_segmented=False,
             ))

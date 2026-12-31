@@ -46,7 +46,7 @@ def train_word2vec(
     corpus_path: Path,
     model_path: Path,
     vectors_path: Path,
-    config_path: Optional[Path] = None,
+    config_path: Path,
     vector_size: int = 100,
     window: int = 5,
     min_count: int = 2,
@@ -81,7 +81,7 @@ def train_word2vec(
     if not model.wv.key_to_index:
         raise ValueError("Training produced an empty vocabulary. Lower min_count or check the corpus.")
 
-    for path in (model_path, vectors_path):
+    for path in (model_path, vectors_path, config_path):
         path.parent.mkdir(parents=True, exist_ok=True)
     model.save(str(model_path))
     model.wv.save(str(vectors_path))
@@ -119,9 +119,7 @@ def train_word2vec(
         "python_version": sys.version.split()[0],
         "reload_check": {"word": check_word, "vector_retrieved": reload_ok},
     }
-    if config_path is not None:
-        config_path.parent.mkdir(parents=True, exist_ok=True)
-        config_path.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    config_path.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return config
 
 
@@ -129,8 +127,8 @@ def evaluate_word2vec(
     corpus_path: Path,
     model_path: Path,
     vectors_path: Path,
+    config_path: Path,
     report_path: Path,
-    config_path: Optional[Path] = None,
     neighbors: int = 5,
     check_words_path: Optional[Path] = None,
 ) -> str:
@@ -145,21 +143,9 @@ def evaluate_word2vec(
 
     sentences = read_corpus(corpus_path)
     token_counts = Counter(token for sentence in sentences for token in sentence)
+    config = json.loads(config_path.read_text(encoding="utf-8")) if config_path.is_file() else {}
     model = Word2Vec.load(str(model_path))
     vectors = KeyedVectors.load(str(vectors_path), mmap="r")
-    if config_path is not None and config_path.is_file():
-        training_info = json.loads(config_path.read_text(encoding="utf-8")).get("training", {})
-    else:
-        training_info = {
-            "vector_size": model.wv.vector_size,
-            "window": model.window,
-            "min_count": model.min_count,
-            "sg": model.sg,
-            "sg_name": "skip-gram" if model.sg == 1 else "CBOW",
-            "epochs": model.epochs,
-            "seed": model.seed,
-            "workers": model.workers,
-        }
 
     vocab = model.wv.key_to_index
     if set(vocab) != set(vectors.key_to_index) or model.wv.vector_size != vectors.vector_size:
@@ -192,7 +178,7 @@ def evaluate_word2vec(
         f"Kích thước vocabulary: {len(vocab):,}",
         f"Số chiều vector: {vectors.vector_size}",
         f"min_count: {model.min_count}",
-        f"Tham số huấn luyện: {json.dumps(training_info, ensure_ascii=False)}",
+        f"Tham số huấn luyện: {json.dumps(config.get('training', {}), ensure_ascii=False)}",
         f"Từ bị loại do tần suất thấp hơn min_count: {len(dropped_types):,} loại / {dropped_tokens:,} lượt xuất hiện",
         f"Kiểm tra tải lại: đạt, model và KeyedVectors trùng vector của {probe!r}",
         "",
@@ -231,8 +217,7 @@ def main():
     parser.add_argument("--corpus", type=Path, default=Path("data/processed/corpus_w2v.txt"))
     parser.add_argument("--model", type=Path, default=Path("models/word2vec.model"))
     parser.add_argument("--vectors", type=Path, default=Path("models/word2vec.kv"))
-    parser.add_argument("--config", type=Path, default=None,
-                        help="Optional path to save Word2Vec training config JSON.")
+    parser.add_argument("--config", type=Path, default=Path("results/word2vec_config.json"))
     parser.add_argument("--report", type=Path, default=Path("results/word2vec_report.txt"))
     parser.add_argument("--vector-size", type=int, default=100)
     parser.add_argument("--window", type=int, default=5)
@@ -247,10 +232,9 @@ def main():
     mode.add_argument("--eval-only", action="store_true")
     args = parser.parse_args()
 
-    corpus_path, model_path, vectors_path, report_path = map(
-        resolve, (args.corpus, args.model, args.vectors, args.report)
+    corpus_path, model_path, vectors_path, config_path, report_path = map(
+        resolve, (args.corpus, args.model, args.vectors, args.config, args.report)
     )
-    config_path = resolve(args.config) if args.config else None
     if not args.eval_only:
         config = train_word2vec(
             corpus_path, model_path, vectors_path, config_path,
@@ -261,8 +245,8 @@ def main():
     if not args.train_only:
         check_words = resolve(args.check_words) if args.check_words else None
         report = evaluate_word2vec(
-            corpus_path, model_path, vectors_path, report_path,
-            config_path=config_path, neighbors=args.neighbors, check_words_path=check_words,
+            corpus_path, model_path, vectors_path, config_path, report_path,
+            neighbors=args.neighbors, check_words_path=check_words,
         )
         if args.eval_only:
             print(report)

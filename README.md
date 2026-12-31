@@ -9,10 +9,10 @@ Hệ thống nhận dạng thực thể có tên tiếng Việt (Named Entity Re
 ```text
 Vietnamese_NER-main/
 ├── data/
-│   ├── raw/raw_documents.csv                  # 160 bài báo gốc
-│   ├── processed/                             # 5 file: cleaned, segmented, tokenized, corpus_w2v.txt, ner_sequences.npz
-│   ├── annotation/ner_annotation_labeled.csv  # 124.980 dòng token có nhãn BIO (3.773 câu)
-│   └── splits/document_splits.csv             # Chia train/valid/test theo document_id (128/16/16)
+│   ├── raw/raw_documents.csv                  # 194 bài báo gốc (160 cũ + 34 bài VietnamPlus mới)
+│   ├── processed/                             # Dữ liệu làm sạch, tách câu, tách token, corpus W2V, NPZ
+│   ├── annotation/ner_annotation_labeled.csv  # 160.713 dòng token có nhãn BIO
+│   └── splits/document_splits.csv             # Chia train/valid/test theo document_id (128/16/50)
 ├── models/
 │   ├── word2vec.model, word2vec.kv            # Word2Vec Skip-gram (100 chiều, min_count=2)
 │   ├── vocab.json                             # 3.202 token (<PAD>=0, <UNK>=1 + 3.200 từ NFC)
@@ -29,19 +29,18 @@ Vietnamese_NER-main/
 │   │   ├── prepare_w2v_corpus.py              # Bước 4: Chia split theo document_id & xuất corpus W2V (chỉ train)
 │   │   └── train_word2vec.py                  # Bước 5: Huấn luyện Word2Vec & xuất báo cáo đánh giá
 │   ├── models/
+│   │   ├── build_vocab.py                     # Xây dựng vocab.json & label_mapping.json
+│   │   ├── build_embedding_matrix.py          # Tạo embedding_matrix.npy
+│   │   ├── prepare_ner_data.py                # Đóng gói ner_sequences.npz & thống kê OOV
 │   │   ├── crf.py                             # Linear-chain CRF có ràng buộc BIO & Viterbi
 │   │   ├── model.py                           # BiLSTMTagger & BiLSTMCRF
-│   │   ├── prepare_ner_data.py                # Dựng vocab, embedding_matrix & đóng gói ner_sequences.npz
 │   │   ├── train.py                           # Huấn luyện / đánh giá (--eval-only)
-│   │   └── evaluate.py                        # Phân tích lỗi (error_analysis.md) & đối chứng BiLSTM vs BiLSTM-CRF
+│   │   ├── compare_baselines.py               # Đối chứng BiLSTM (no CRF) vs BiLSTM-CRF
+│   │   └── error_analysis.py                  # Phân tích lỗi & ma trận nhầm lẫn BIO
 │   └── predict.py                             # Suy luận NER trên câu/file văn bản mới
 ├── demo/run_demo.py                           # Demo nhanh với câu tin tức tiếng Việt
 ├── report/summary_report.md                   # Báo cáo tổng kết kỹ thuật & thực nghiệm
-├── results/
-│   ├── word2vec_report.txt                    # Báo cáo huấn luyện & kiểm tra Word2Vec
-│   ├── train_results.json                     # Kết quả huấn luyện BiLSTM-CRF (history, Valid/Test F1)
-│   ├── baseline_comparison.json               # Đối chứng BiLSTM (không CRF) vs BiLSTM-CRF
-│   └── error_analysis.md                      # Phân tích lỗi, ma trận nhầm lẫn 7x7 & tác động OOV
+├── results/                                   # Log kết quả, báo cáo W2V, audit, ablation, phân tích lỗi
 ├── tests/                                     # Unit test (prepare_ner_data, model, predict)
 └── requirements.txt
 ```
@@ -67,6 +66,20 @@ python tests\test_model.py -v
 python tests\test_predict.py -v
 ```
 
+### Chia dữ liệu
+
+Tập test hiện cố định 50 bài. Chạy:
+
+```powershell
+python src\preprocessing\prepare_w2v_corpus.py
+```
+
+script sẽ đọc và bảo toàn `data/splits/document_splits.csv`, không tự thay split bằng tỷ lệ 80/10/10. Chỉ khi cần tạo lại manifest mới, dùng:
+
+```powershell
+python src\preprocessing\prepare_w2v_corpus.py --recreate-splits --train-document-count 128 --valid-document-count 16 --test-document-count 50
+```
+
 ### 2. Chạy demo & suy luận văn bản mới
 ```powershell
 python demo\run_demo.py
@@ -82,9 +95,8 @@ python src\models\train.py --epochs 30 --batch-size 32 --lr 0.001 --hidden-size 
 
 ### 4. Phân tích lỗi & so sánh baseline
 ```powershell
-python src\models\evaluate.py                 # chạy cả phân tích lỗi và đối chứng BiLSTM vs BiLSTM-CRF
-python src\models\evaluate.py --error-only    # chỉ xuất results/error_analysis.md
-python src\models\evaluate.py --baseline-only # chỉ xuất results/baseline_comparison.json
+python src\models\error_analysis.py
+python src\models\compare_baselines.py
 ```
 
 ### 5. Thu thập dữ liệu, hỗ trợ gán nhãn & tái tạo pipeline Word2Vec → dữ liệu NER
@@ -104,16 +116,20 @@ python src\finetune_electra.py --input data\annotation\ner_annotation.csv
 python src\preprocessing\tokenize_sentences.py
 python src\preprocessing\prepare_w2v_corpus.py
 python src\preprocessing\train_word2vec.py
-python src\models\prepare_ner_data.py --build-embeddings
+python src\models\build_vocab.py
+python src\models\build_embedding_matrix.py
+python src\models\prepare_ner_data.py
 ```
 
 ---
 
-## Kết quả chính (tập `test`: 361 câu, 560 thực thể)
+## Kết quả baseline gốc (chạy trên 16 bài test ban đầu: 361 câu, 560 thực thể)
+
+> Tập test hiện đã được mở rộng lên 50 bài. Bảng dưới đây là kết quả của phiên baseline trước khi mở rộng, chưa tái đánh giá lại trên 50 bài test mới.
 
 | Mô hình | Valid F1 | Test F1 | PER F1 | ORG F1 | LOC F1 | Lỗi BIO |
 |---|---:|---:|---:|---:|---:|---:|
 | Word2Vec + BiLSTM (không CRF) | 0.4986 | 0.6288 | 0.5914 | 0.5280 | 0.7262 | 53 |
 | **Word2Vec + BiLSTM-CRF** | **0.5844** | **0.7086** | **0.6912** | **0.5879** | **0.8017** | **0** |
 
-Chi tiết đầy đủ xem tại [report/summary_report.md](report/summary_report.md) và [results/error_analysis.md](results/error_analysis.md).
+Chi tiết đầy đủ xem tại [report/summary_report.md](report/summary_report.md), [results/error_analysis.md](results/error_analysis.md) và [results/priority3_data_audit.md](results/priority3_data_audit.md).

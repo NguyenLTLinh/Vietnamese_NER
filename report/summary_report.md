@@ -6,12 +6,15 @@
 - Kiến trúc chính: **Word2Vec (Skip-gram, 100 chiều)** + **BiLSTM hai chiều (`hidden_size=128`)** + **Linear-chain CRF** (có ràng buộc BIO hợp lệ và giải mã Viterbi).
 
 ## 2. Dữ liệu và tiền xử lý
-- Nguồn dữ liệu: `160` bài báo tiếng Việt (`160` URL duy nhất) thu thập từ 5 báo điện tử (`VnExpress`, `Tuoi Tre`, `Thanh Nien`, `Dan Tri`, `VietnamNet`) thuộc 13 chuyên mục qua `src/crawl.py` → `data/raw/raw_documents.csv` (9 cột: `id, title, url, source, category, published_date, description, content, word_count`), sau đó làm sạch và tách thành `3.800` câu trong `segmented_documents.csv`.
-- Quy trình gán nhãn BIO: kết hợp gán nhãn tay theo guideline và hỗ trợ gán nhãn bán tự động (pre-labeling) bằng `src/finetune_electra.py` (fine-tune `NlpHUST/ner-vietnamese-electra-base` trên các bài đã gán tay, sau đó rà soát và kiểm toán thủ công toàn bộ 160 bài thành `data/annotation/ner_annotation_labeled.csv`).
-- Chia tập theo `document_id` (tỷ lệ 80/10/10, `seed=42`, **0 câu trùng chéo tập**):
-  - `train`: 128 bài (`3.055` câu có nhãn, `100.936` token)
-  - `valid`: 16 bài (`357` câu có nhãn, `11.580` token, `519` thực thể)
-  - `test`: 16 bài (`361` câu có nhãn, `12.464` token, `560` thực thể)
+- Nguồn dữ liệu ban đầu: `160` bài báo tiếng Việt (`160` URL duy nhất) thu thập từ 5 báo điện tử (`VnExpress`, `Tuoi Tre`, `Thanh Nien`, `Dan Tri`, `VietnamNet`) thuộc 13 chuyên mục qua `src/crawl.py`.
+- Mở rộng test: bổ sung `34` bài mới từ VietnamPlus (TTXVN), đưa tổng corpus lên `194` bài và tập test lên `50` bài. Các bài mới nằm trong `document_id 161-194` và chỉ thuộc split `test`.
+- Dữ liệu tổng hợp được lưu trong `data/raw/raw_documents.csv` (9 cột: `id, title, url, source, category, published_date, description, content, word_count`), sau đó làm sạch và tách câu trong `data/processed/segmented_documents.csv`.
+- Quy trình gán nhãn BIO: `160` bài gốc đã gán tay theo guideline; `34` bài test mới được pre-label BIO bằng mô hình ELECTRA tiền huấn luyện `NlpHUST/ner-vietnamese-electra-base` rồi lưu cùng bảng nhãn trong `data/annotation/ner_annotation_labeled.csv`. Các nhãn bài mới nên được rà soát thủ công trước khi dùng làm gold test cuối cùng.
+- Chia tập theo `document_id` với tập test cố định 50 bài (128 train / 16 valid / 50 test; tỷ lệ thực tế khoảng 66/8/26, không tiếp tục ép tỷ lệ cũ 80/10/10):
+  - `train`: 128 bài
+  - `valid`: 16 bài
+  - `test`: 50 bài
+- `src/preprocessing/prepare_w2v_corpus.py` mặc định đọc và bảo toàn `data/splits/document_splits.csv`, thay vì tạo lại split bằng tỷ lệ 80/10/10; có thể dùng `--recreate-splits --train-document-count 128 --valid-document-count 16 --test-document-count 50` để tạo lại manifest cố định.
 - Chuẩn hóa & tách token thống nhất (`src/preprocessing/tokenize_sentences.py`):
   - Chuẩn hóa **Unicode NFC** toàn bộ dữ liệu (loại bỏ hoàn toàn 121 token NFD trong vocab).
   - Tách rời dấu câu xung quanh nhưng giữ nguyên ngày tháng (`3/12`, `12-13/12`), số thập phân/hàng nghìn (`186.000`, `1,5`), viết tắt có dấu chấm (`TP.HCM`, `TS.BS`), chữ cái đầu tên người (`H.`, `Đ.`), viết tắt có gạch nối (`PGS-TS-BS`) và đơn vị (`đồng/lượng`).
@@ -26,13 +29,13 @@
 2. **Ưu tiên 2 — Đồng nhất NFC, tokenize & giảm OOV**:
    - Loại bỏ 121 token NFD và ~1.270 token rác dính dấu câu khỏi vocab (`4.276` → `3.200` từ sạch).
    - Giảm OOV tổng thể trên `test` từ `6.08%` → **`4.36%`** (`valid`: `7.46%` → `6.16%`).
-   - Chọn cấu hình `min_count=2`, không lowercase fallback theo **Valid F1** (tránh chọn siêu tham số theo Test).
+   - Kết quả đối chứng đầy đủ lưu tại `results/priority2_ablation.json`. Chọn `A_mc2_exact` theo **Valid F1** (không nhìn Test để chọn siêu tham số).
 3. **Ưu tiên 3 — Kiểm toán nhãn & quy tắc kiểm định**:
-   - Sửa **63 token sai nhãn khách quan** (`train: 40`, `valid: 20`, `test: 3`), giữ nguyên các trường hợp hoán dụ/đa nghĩa đúng ngữ cảnh, bảo toàn **0 lỗi chuyển tiếp BIO**.
+   - Sửa **63 token sai nhãn khách quan** (`train: 40`, `valid: 20`, `test: 3`), giữ nguyên các trường hợp hoán dụ/đa nghĩa đúng ngữ cảnh, bảo toàn **0 lỗi chuyển tiếp BIO** (`results/priority3_data_audit.{md,json}`).
    - Mở rộng regex lọc `Video:` / `Ảnh cắt từ clip`, kích hoạt `merge_initial_adjacency`, và nâng cấp `validate_segmentation.py` (kiểm tra thật `--errors` và báo cáo trung thực `broken_url_fragments=7`).
 4. **Ưu tiên 4 — Hoàn thiện suy luận, phân tích lỗi & đối chứng**:
    - Bổ sung `requirements.txt`, `src/predict.py`, `demo/run_demo.py`, `tests/test_predict.py`.
-   - Bổ sung `src/models/evaluate.py` (tích hợp phân tích lỗi `results/error_analysis.md` và đối chứng baseline `results/baseline_comparison.json`), và gộp bước dựng `vocab`/`embedding_matrix` trực tiếp vào `src/models/prepare_ner_data.py`.
+   - Bổ sung `src/models/error_analysis.py` (`results/error_analysis.{md,json}`) và `src/models/compare_baselines.py` (`results/baseline_comparison.json`).
 
 ## 4. Kết quả thực nghiệm
 
@@ -60,6 +63,6 @@ Tầng CRF cải thiện **+8.58 F1 trên `valid`**, **+7.98 F1 trên `test`**, 
 
 ## 6. Hạn chế và hướng phát triển tiếp
 1. **Giảm OOV thực thể**: bổ sung đặc trưng mức ký tự (Char-CNN/Char-BiLSTM) hoặc đặc trưng hình thái (viết hoa, chữ số, tiền tố/hậu tố) và dùng pretrained Word2Vec/FastText tiếng Việt huấn luyện trên kho văn bản lớn hơn.
-2. **Đánh giá ổn định hơn**: tập `valid`/`test` hiện chỉ có 16 bài báo/tập nên dao động mạnh giữa các seed; nên mở rộng dữ liệu gán nhãn hoặc dùng K-fold cross-validation theo `document_id`.
+2. **Đánh giá ổn định hơn**: tập `test` đã mở rộng lên 50 bài, trong khi `valid` vẫn còn 16 bài; tiếp tục dùng seed/K-fold theo `document_id` để kiểm tra độ ổn định.
 3. **Đồng bộ dữ liệu gốc**: gán nhãn bổ sung 25 câu tin tức thật còn thiếu trong `ner_annotation_labeled.csv`, loại 7 mảnh vỡ URL khỏi `segmented_documents.csv`, và căn chỉnh lại phiên bản `sentence_id` của 4 tài liệu (`37, 57, 61, 122`).
 4. **Kiến trúc hiện đại hơn (so sánh mở rộng)**: fine-tune PhoBERT / XLM-RoBERTa cho NER tiếng Việt để đặt mốc tham chiếu trên cùng bộ dữ liệu.
