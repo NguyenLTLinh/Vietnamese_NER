@@ -66,6 +66,7 @@ class PrepareNERDataTests(unittest.TestCase):
                 writer.writerows([
                     {"document_id": "1", "sentence_id": "1", "token_id": "1", "token": "A", "label": "B-PER"},
                     {"document_id": "1", "sentence_id": "1", "token_id": "2", "token": "B", "label": "O"},
+                    {"document_id": "1", "sentence_id": "99", "token_id": "1", "token": "A", "label": "O"},
                 ])
 
             with splits.open("w", encoding="utf-8", newline="") as handle:

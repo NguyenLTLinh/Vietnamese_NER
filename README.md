@@ -139,7 +139,16 @@ python src\models\prepare_ner_data.py --build-embeddings
 
 ## Kết quả chính trên tập `test` mở rộng (50 bài, 692 câu, 1.018 thực thể)
 
-| Mô hình | Valid F1 (16 bài) | Test F1 (50 bài) | PER F1 | ORG F1 | LOC F1 | Lỗi BIO (test) |
+### Trạng thái gold test mở rộng
+
+- 34 bài bổ sung được gán bằng quy trình ELECTRA và đã gộp vào annotation tổng hợp.
+- Tensor test sau lọc annotation/segmentation có đúng `50` document và `692` câu tương ứng phiên bản upstream hiện tại.
+- Candidate hiện nằm trong `data/annotation/ner_annotation_gold.csv` và `ner_annotation_labeled.csv`.
+- Candidate cần rà thủ công theo guideline trước khi tuyên bố là gold test hoàn toàn.
+
+## Kết quả chính trên tập `test` mở rộng (50 bài)
+
+| Mô hình | Valid F1 | Test F1 | PER F1 | ORG F1 | LOC F1 | Lỗi BIO |
 |---|---:|---:|---:|---:|---:|---:|
 | Word2Vec + BiLSTM (không CRF) | 0.5235 | 0.5979 | 0.6008 | 0.4858 | 0.7015 | 120 |
 | **Word2Vec + BiLSTM-CRF** | **0.6016** | **0.6830** | **0.6513** | **0.6017** | **0.7788** | **0** |

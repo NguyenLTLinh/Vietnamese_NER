@@ -204,6 +204,12 @@ def prepare(args):
         raise ValueError(
             f"{len(missing_segmented)} annotation sentences are absent from segmented_documents.csv."
         )
+    if missing_segmented:
+        sentences = {
+            key: value
+            for key, value in sentences.items()
+            if key in segmented_keys
+        }
 
     vocab = json.loads(vocab_path.read_text(encoding="utf-8"))
     label_to_id = json.loads(label_path.read_text(encoding="utf-8"))
