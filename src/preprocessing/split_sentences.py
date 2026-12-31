@@ -189,7 +189,8 @@ def main():
     parser.add_argument("input", nargs="?", type=Path)
     parser.add_argument("--input", dest="input_option", type=Path)
     parser.add_argument("-o", "--output", type=Path, default=Path("data/processed/segmented_documents.csv"))
-    parser.add_argument("--report", type=Path, default=Path("results/sentence_segmentation_report.csv"))
+    parser.add_argument("--report", type=Path, default=None,
+                        help="Optional path to save segmentation validation CSV report.")
     parser.add_argument("--validate-only", action="store_true",
                         help="Validate existing --output against --input without re-segmenting.")
     args = parser.parse_args()

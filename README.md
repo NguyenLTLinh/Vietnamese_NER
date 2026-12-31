@@ -40,7 +40,11 @@ Vietnamese_NER-main/
 │   └── predict.py                             # Suy luận NER trên câu/file văn bản mới
 ├── demo/run_demo.py                           # Demo nhanh với câu tin tức tiếng Việt
 ├── report/summary_report.md                   # Báo cáo tổng kết kỹ thuật & thực nghiệm
-├── results/                                   # Log kết quả, báo cáo W2V, audit, ablation, phân tích lỗi
+├── results/
+│   ├── word2vec_report.txt                    # Báo cáo huấn luyện & kiểm tra Word2Vec
+│   ├── train_results.json                     # Kết quả huấn luyện BiLSTM-CRF (history, Valid/Test F1)
+│   ├── baseline_comparison.json               # Đối chứng BiLSTM (không CRF) vs BiLSTM-CRF
+│   └── error_analysis.md                      # Phân tích lỗi, ma trận nhầm lẫn 7x7 & tác động OOV
 ├── tests/                                     # Unit test (prepare_ner_data, model, predict)
 └── requirements.txt
 ```
@@ -116,4 +120,4 @@ python src\models\prepare_ner_data.py
 | Word2Vec + BiLSTM (không CRF) | 0.4986 | 0.6288 | 0.5914 | 0.5280 | 0.7262 | 53 |
 | **Word2Vec + BiLSTM-CRF** | **0.5844** | **0.7086** | **0.6912** | **0.5879** | **0.8017** | **0** |
 
-Chi tiết đầy đủ xem tại [report/summary_report.md](report/summary_report.md), [results/error_analysis.md](results/error_analysis.md) và [results/priority3_data_audit.md](results/priority3_data_audit.md).
+Chi tiết đầy đủ xem tại [report/summary_report.md](report/summary_report.md) và [results/error_analysis.md](results/error_analysis.md).

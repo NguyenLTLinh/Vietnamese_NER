@@ -205,7 +205,8 @@ def main():
     parser.add_argument("--vocab", type=Path, default=ROOT / "models/vocab.json")
     parser.add_argument("--label-mapping", type=Path, default=ROOT / "models/label_mapping.json")
     parser.add_argument("--embedding", type=Path, default=ROOT / "models/embedding_matrix.npy")
-    parser.add_argument("--json-out", type=Path, default=ROOT / "results/error_analysis.json")
+    parser.add_argument("--json-out", type=Path, default=None,
+                        help="Optional path to also write raw JSON error analysis.")
     parser.add_argument("--md-out", type=Path, default=ROOT / "results/error_analysis.md")
     args = parser.parse_args()
 
@@ -232,10 +233,14 @@ def main():
         "valid": analyze_split(model, load_split(data, "valid"), id_to_label, id_to_token, vocab["<UNK>"], device, "valid"),
         "test": analyze_split(model, load_split(data, "test"), id_to_label, id_to_token, vocab["<UNK>"], device, "test"),
     }
-    args.json_out.parent.mkdir(parents=True, exist_ok=True)
-    args.json_out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    args.md_out.parent.mkdir(parents=True, exist_ok=True)
     args.md_out.write_text(render_markdown(report), encoding="utf-8")
-    print(f"Wrote {args.json_out} and {args.md_out}")
+    if args.json_out is not None:
+        args.json_out.parent.mkdir(parents=True, exist_ok=True)
+        args.json_out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"Wrote {args.md_out} and {args.json_out}")
+    else:
+        print(f"Wrote {args.md_out}")
     for split_name in ("valid", "test"):
         m = report[split_name]["metrics"]["ALL"]
         oov = report[split_name]["oov_entity_recall"]

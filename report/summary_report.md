@@ -26,13 +26,13 @@
 2. **Ưu tiên 2 — Đồng nhất NFC, tokenize & giảm OOV**:
    - Loại bỏ 121 token NFD và ~1.270 token rác dính dấu câu khỏi vocab (`4.276` → `3.200` từ sạch).
    - Giảm OOV tổng thể trên `test` từ `6.08%` → **`4.36%`** (`valid`: `7.46%` → `6.16%`).
-   - Kết quả đối chứng đầy đủ lưu tại `results/priority2_ablation.json`. Chọn `A_mc2_exact` theo **Valid F1** (không nhìn Test để chọn siêu tham số).
+   - Chọn cấu hình `min_count=2`, không lowercase fallback theo **Valid F1** (tránh chọn siêu tham số theo Test).
 3. **Ưu tiên 3 — Kiểm toán nhãn & quy tắc kiểm định**:
-   - Sửa **63 token sai nhãn khách quan** (`train: 40`, `valid: 20`, `test: 3`), giữ nguyên các trường hợp hoán dụ/đa nghĩa đúng ngữ cảnh, bảo toàn **0 lỗi chuyển tiếp BIO** (`results/priority3_data_audit.{md,json}`).
+   - Sửa **63 token sai nhãn khách quan** (`train: 40`, `valid: 20`, `test: 3`), giữ nguyên các trường hợp hoán dụ/đa nghĩa đúng ngữ cảnh, bảo toàn **0 lỗi chuyển tiếp BIO**.
    - Mở rộng regex lọc `Video:` / `Ảnh cắt từ clip`, kích hoạt `merge_initial_adjacency`, và nâng cấp `validate_segmentation.py` (kiểm tra thật `--errors` và báo cáo trung thực `broken_url_fragments=7`).
 4. **Ưu tiên 4 — Hoàn thiện suy luận, phân tích lỗi & đối chứng**:
    - Bổ sung `requirements.txt`, `src/predict.py`, `demo/run_demo.py`, `tests/test_predict.py`.
-   - Bổ sung `src/models/error_analysis.py` (`results/error_analysis.{md,json}`) và `src/models/compare_baselines.py` (`results/baseline_comparison.json`).
+   - Bổ sung `src/models/error_analysis.py` (`results/error_analysis.md`) và `src/models/compare_baselines.py` (`results/baseline_comparison.json`).
 
 ## 4. Kết quả thực nghiệm
 

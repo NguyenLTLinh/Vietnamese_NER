@@ -1,9 +1,0 @@
-﻿check,status,details
-document_count,PASS,"cleaned=160, segmented=160"
-sentence_count,PASS,total=3800
-sentence_id_continuous,PASS,PASS
-sentence_order,PASS,PASS
-content_preserved,PASS,PASS
-audited_boundaries_resolved,PASS,"PASS (checked=189, remaining=0)"
-broken_url_fragments,FAIL,found=7
-validation,FAIL,sentence segmentation validation
