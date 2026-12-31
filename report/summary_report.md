@@ -32,7 +32,7 @@
    - Mở rộng regex lọc `Video:` / `Ảnh cắt từ clip`, kích hoạt `merge_initial_adjacency`, và nâng cấp `validate_segmentation.py` (kiểm tra thật `--errors` và báo cáo trung thực `broken_url_fragments=7`).
 4. **Ưu tiên 4 — Hoàn thiện suy luận, phân tích lỗi & đối chứng**:
    - Bổ sung `requirements.txt`, `src/predict.py`, `demo/run_demo.py`, `tests/test_predict.py`.
-   - Bổ sung `src/models/error_analysis.py` (`results/error_analysis.md`) và `src/models/compare_baselines.py` (`results/baseline_comparison.json`).
+   - Bổ sung `src/models/evaluate.py` (tích hợp phân tích lỗi `results/error_analysis.md` và đối chứng baseline `results/baseline_comparison.json`), và gộp bước dựng `vocab`/`embedding_matrix` trực tiếp vào `src/models/prepare_ner_data.py`.
 
 ## 4. Kết quả thực nghiệm
 

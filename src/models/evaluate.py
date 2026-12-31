@@ -1,4 +1,10 @@
-"""Detailed error analysis and BIO confusion matrix for BiLSTM-CRF on valid/test splits."""
+"""Evaluate BiLSTM-CRF: error analysis (BIO confusion matrix & OOV impact) and BiLSTM baseline comparison.
+
+Run:
+    python src/models/evaluate.py                 # run both error analysis and BiLSTM (no CRF) baseline comparison
+    python src/models/evaluate.py --error-only    # only generate results/error_analysis.md
+    python src/models/evaluate.py --baseline-only # only generate results/baseline_comparison.json
+"""
 
 import argparse
 import json
@@ -8,14 +14,23 @@ from pathlib import Path
 
 import numpy as np
 import torch
+import torch.nn as nn
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.models.model import BiLSTMCRF, load_embedding_matrix
+from src.models.model import BiLSTMCRF, BiLSTMTagger, load_embedding_matrix
 from src.models.train import extract_entities, load_split
 
+
+def resolve(path: Path) -> Path:
+    return path if path.is_absolute() else ROOT / path
+
+
+# ---------------------------------------------------------------------------
+# Part 1: Error analysis & 7x7 BIO confusion matrix
+# ---------------------------------------------------------------------------
 
 def analyze_split(model, loader, id_to_label, id_to_token, unk_id, device, split_name):
     model.eval()
@@ -172,7 +187,6 @@ def render_markdown(report):
             for k, v in s["type_confusions"].items():
                 lines.append(f"- `{k}`: {v}")
 
-        # Token confusion matrix
         labels = list(s["token_confusion_matrix"].keys())
         lines.extend([
             "",
@@ -198,25 +212,13 @@ def render_markdown(report):
     return "\n".join(lines) + "\n"
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", type=Path, default=ROOT / "data/processed/ner_sequences.npz")
-    parser.add_argument("--model", type=Path, default=ROOT / "models/best_model.pt")
-    parser.add_argument("--vocab", type=Path, default=ROOT / "models/vocab.json")
-    parser.add_argument("--label-mapping", type=Path, default=ROOT / "models/label_mapping.json")
-    parser.add_argument("--embedding", type=Path, default=ROOT / "models/embedding_matrix.npy")
-    parser.add_argument("--json-out", type=Path, default=None,
-                        help="Optional path to also write raw JSON error analysis.")
-    parser.add_argument("--md-out", type=Path, default=ROOT / "results/error_analysis.md")
-    args = parser.parse_args()
-
-    device = "cuda" if torch.cuda.is_available() else "cpu"
-    vocab = json.loads(args.vocab.read_text(encoding="utf-8"))
+def run_error_analysis(data, model_path, vocab_path, label_path, emb_path, md_out, json_out, device):
+    vocab = json.loads(vocab_path.read_text(encoding="utf-8"))
     id_to_token = {i: t for t, i in vocab.items()}
-    label_to_id = json.loads(args.label_mapping.read_text(encoding="utf-8"))
+    label_to_id = json.loads(label_path.read_text(encoding="utf-8"))
     id_to_label = {i: l for l, i in label_to_id.items()}
-    emb = load_embedding_matrix(args.embedding)
-    state_dict = torch.load(args.model, map_location=device, weights_only=True)
+    emb = load_embedding_matrix(emb_path)
+    state_dict = torch.load(model_path, map_location=device, weights_only=True)
     hidden_size = state_dict["encoder.classifier.weight"].shape[1] // 2
 
     model = BiLSTMCRF(
@@ -228,23 +230,199 @@ def main():
     ).to(device)
     model.load_state_dict(state_dict)
 
-    data = np.load(args.data)
     report = {
         "valid": analyze_split(model, load_split(data, "valid"), id_to_label, id_to_token, vocab["<UNK>"], device, "valid"),
         "test": analyze_split(model, load_split(data, "test"), id_to_label, id_to_token, vocab["<UNK>"], device, "test"),
     }
-    args.md_out.parent.mkdir(parents=True, exist_ok=True)
-    args.md_out.write_text(render_markdown(report), encoding="utf-8")
-    if args.json_out is not None:
-        args.json_out.parent.mkdir(parents=True, exist_ok=True)
-        args.json_out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        print(f"Wrote {args.md_out} and {args.json_out}")
+    md_out.parent.mkdir(parents=True, exist_ok=True)
+    md_out.write_text(render_markdown(report), encoding="utf-8")
+    if json_out is not None:
+        json_out.parent.mkdir(parents=True, exist_ok=True)
+        json_out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"Wrote {md_out} and {json_out}")
     else:
-        print(f"Wrote {args.md_out}")
+        print(f"Wrote {md_out}")
     for split_name in ("valid", "test"):
         m = report[split_name]["metrics"]["ALL"]
         oov = report[split_name]["oov_entity_recall"]
-        print(f"  {split_name}: F1={m['f1']:.4f} | recall(OOV)={oov['with_oov_recall']:.4f} ({oov['with_oov_count']}) vs recall(in-vocab)={oov['without_oov_recall']:.4f} ({oov['without_oov_count']})")
+        print(
+            f"  {split_name}: F1={m['f1']:.4f} | "
+            f"recall(OOV)={oov['with_oov_recall']:.4f} ({oov['with_oov_count']}) vs "
+            f"recall(in-vocab)={oov['without_oov_recall']:.4f} ({oov['without_oov_count']})"
+        )
+
+
+# ---------------------------------------------------------------------------
+# Part 2: Baseline comparison — BiLSTM (Softmax, no CRF) vs BiLSTM-CRF
+# ---------------------------------------------------------------------------
+
+def eval_bilstm_only(model, loader, id_to_label, device):
+    model.eval()
+    gold_all, pred_all = [], []
+    invalid_bio_transitions = 0
+    with torch.no_grad():
+        for batch in loader:
+            input_ids = batch["input_ids"].to(device)
+            mask = batch["mask"].to(device)
+            emissions = model(input_ids, mask=mask)
+            pred_ids = emissions.argmax(dim=-1).cpu()
+            for i in range(input_ids.shape[0]):
+                n = int(mask[i].sum())
+                gold = [id_to_label[int(x)] for x in batch["labels"][i, :n]]
+                pred = [id_to_label[int(x)] for x in pred_ids[i, :n]]
+                if pred and pred[0].startswith("I-"):
+                    invalid_bio_transitions += 1
+                for a, b in zip(pred, pred[1:]):
+                    if b.startswith("I-") and a not in (f"B-{b[2:]}", f"I-{b[2:]}"):
+                        invalid_bio_transitions += 1
+                gold_all.append(gold)
+                pred_all.append(pred)
+
+    gold_sets = [extract_entities(g) for g in gold_all]
+    pred_sets = [extract_entities(p) for p in pred_all]
+    stats = {}
+    t_tp = t_fp = t_fn = 0
+    for et in ("PER", "ORG", "LOC"):
+        tp = fp = fn = 0
+        for gs, ps in zip(gold_sets, pred_sets):
+            g = {e for e in gs if e[0] == et}
+            p = {e for e in ps if e[0] == et}
+            tp += len(g & p)
+            fp += len(p - g)
+            fn += len(g - p)
+        pr = tp / (tp + fp) if tp + fp else 0.0
+        rc = tp / (tp + fn) if tp + fn else 0.0
+        f1 = 2 * pr * rc / (pr + rc) if pr + rc else 0.0
+        stats[et] = {"precision": pr, "recall": rc, "f1": f1, "support": tp + fn}
+        t_tp += tp
+        t_fp += fp
+        t_fn += fn
+    pr = t_tp / (t_tp + t_fp) if t_tp + t_fp else 0.0
+    rc = t_tp / (t_tp + t_fn) if t_tp + t_fn else 0.0
+    f1 = 2 * pr * rc / (pr + rc) if pr + rc else 0.0
+    stats["ALL"] = {"precision": pr, "recall": rc, "f1": f1, "support": t_tp + t_fn}
+    return stats, invalid_bio_transitions
+
+
+def run_baseline_comparison(data, label_path, emb_path, train_results_path, out_path, device):
+    seed, epochs, patience, batch_size, lr, hidden_size, dropout = 42, 30, 5, 32, 0.001, 128, 0.5
+    torch.manual_seed(seed)
+    np.random.seed(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed)
+
+    label_to_id = json.loads(label_path.read_text(encoding="utf-8"))
+    id_to_label = {i: l for l, i in label_to_id.items()}
+    emb = load_embedding_matrix(emb_path)
+
+    train_loader = load_split(data, "train", batch_size=batch_size, shuffle=True)
+    valid_loader = load_split(data, "valid", batch_size=batch_size)
+    test_loader = load_split(data, "test", batch_size=batch_size)
+
+    model = BiLSTMTagger(
+        embedding_matrix=emb,
+        hidden_size=hidden_size,
+        num_labels=len(label_to_id),
+        padding_idx=0,
+        dropout=dropout,
+    ).to(device)
+    optimizer = torch.optim.Adam(model.parameters(), lr=lr)
+    criterion = nn.CrossEntropyLoss(ignore_index=-100)
+
+    best_val_f1, best_epoch, wait, best_state = -1.0, -1, 0, None
+    for epoch in range(1, epochs + 1):
+        model.train()
+        for batch in train_loader:
+            input_ids = batch["input_ids"].to(device)
+            labels = batch["labels"].to(device)
+            mask = batch["mask"].to(device)
+            targets = labels.masked_fill(~mask, -100)
+            optimizer.zero_grad()
+            emissions = model(input_ids, mask=mask)
+            loss = criterion(emissions.view(-1, len(label_to_id)), targets.view(-1))
+            loss.backward()
+            nn.utils.clip_grad_norm_(model.parameters(), 5.0)
+            optimizer.step()
+        val_stats, _ = eval_bilstm_only(model, valid_loader, id_to_label, device)
+        val_f1 = val_stats["ALL"]["f1"]
+        if val_f1 > best_val_f1:
+            best_val_f1, best_epoch, wait = val_f1, epoch, 0
+            best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+        else:
+            wait += 1
+            if wait >= patience:
+                break
+
+    model.load_state_dict({k: v.to(device) for k, v in best_state.items()})
+    test_stats, test_invalid = eval_bilstm_only(model, test_loader, id_to_label, device)
+    crf_results = json.loads(train_results_path.read_text(encoding="utf-8"))
+
+    out = {
+        "config": {"seed": seed, "lr": lr, "hidden_size": hidden_size, "dropout": dropout,
+                   "batch_size": batch_size, "epochs": epochs, "patience": patience, "device": device},
+        "bilstm_softmax": {
+            "best_epoch": best_epoch,
+            "best_valid_f1": best_val_f1,
+            "test": test_stats,
+            "invalid_bio_transitions_on_test": test_invalid,
+        },
+        "bilstm_crf": {
+            "best_epoch": crf_results["best_epoch"],
+            "best_valid_f1": crf_results["best_valid_f1"],
+            "test": crf_results["test"],
+            "invalid_bio_transitions_on_test": 0,
+        },
+    }
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"BiLSTM (no CRF): best_epoch={best_epoch}, Valid F1={best_val_f1:.4f}, Test F1={test_stats['ALL']['f1']:.4f}, invalid_BIO={test_invalid}")
+    print(f"BiLSTM-CRF     : best_epoch={crf_results['best_epoch']}, Valid F1={crf_results['best_valid_f1']:.4f}, Test F1={crf_results['test']['ALL']['f1']:.4f}, invalid_BIO=0")
+    print(f"Saved {out_path}")
+
+
+def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data", type=Path, default=Path("data/processed/ner_sequences.npz"))
+    parser.add_argument("--model", type=Path, default=Path("models/best_model.pt"))
+    parser.add_argument("--vocab", type=Path, default=Path("models/vocab.json"))
+    parser.add_argument("--label-mapping", type=Path, default=Path("models/label_mapping.json"))
+    parser.add_argument("--embedding", type=Path, default=Path("models/embedding_matrix.npy"))
+    parser.add_argument("--train-results", type=Path, default=Path("results/train_results.json"))
+    parser.add_argument("--md-out", type=Path, default=Path("results/error_analysis.md"))
+    parser.add_argument("--json-out", type=Path, default=None,
+                        help="Optional path to also write raw JSON error analysis.")
+    parser.add_argument("--baseline-out", type=Path, default=Path("results/baseline_comparison.json"))
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--error-only", action="store_true")
+    mode.add_argument("--baseline-only", action="store_true")
+    args = parser.parse_args()
+
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    data = np.load(resolve(args.data))
+
+    if not args.baseline_only:
+        run_error_analysis(
+            data,
+            resolve(args.model),
+            resolve(args.vocab),
+            resolve(args.label_mapping),
+            resolve(args.embedding),
+            resolve(args.md_out),
+            resolve(args.json_out) if args.json_out else None,
+            device,
+        )
+    if not args.error_only:
+        run_baseline_comparison(
+            data,
+            resolve(args.label_mapping),
+            resolve(args.embedding),
+            resolve(args.train_results),
+            resolve(args.baseline_out),
+            device,
+        )
 
 
 if __name__ == "__main__":

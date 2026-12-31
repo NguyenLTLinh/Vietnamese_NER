@@ -1,4 +1,9 @@
-"""Prepare labeled NER sentences for BiLSTM-CRF training."""
+"""Build vocab/label/embedding artifacts from Word2Vec and pack labeled NER sequences into NPZ.
+
+Run:
+    python src/models/prepare_ner_data.py                    # build missing artifacts (if any) & pack ner_sequences.npz
+    python src/models/prepare_ner_data.py --build-embeddings # force rebuild vocab.json, label_mapping.json, embedding_matrix.npy
+"""
 
 import argparse
 import csv
@@ -13,6 +18,17 @@ import numpy as np
 
 
 ROOT = Path(__file__).resolve().parents[2]
+PAD_TOKEN = "<PAD>"
+UNK_TOKEN = "<UNK>"
+LABEL_TO_ID = {
+    "O": 0,
+    "B-PER": 1,
+    "I-PER": 2,
+    "B-ORG": 3,
+    "I-ORG": 4,
+    "B-LOC": 5,
+    "I-LOC": 6,
+}
 
 
 def resolve(path):
@@ -33,6 +49,51 @@ def read_csv(path):
         if not reader.fieldnames:
             raise ValueError(f"CSV does not have a header: {path}")
         return reader.fieldnames, list(reader)
+
+
+def build_vocab_and_embedding(corpus_path, vectors_path, vocab_path, label_path, embedding_path):
+    """Build vocab.json, label_mapping.json, and aligned float32 embedding_matrix.npy from Word2Vec."""
+    for path in (corpus_path, vectors_path):
+        if not path.is_file():
+            raise FileNotFoundError(f"Cannot find input file to build embeddings: {path}")
+
+    try:
+        from gensim.models import KeyedVectors
+    except ImportError as exc:
+        raise RuntimeError("Gensim is required. Install dependencies with `pip install -r requirements.txt`.") from exc
+
+    with corpus_path.open(encoding="utf-8") as handle:
+        sentences = [line.strip().split() for line in handle]
+    if not sentences or any(not s for s in sentences):
+        raise ValueError(f"Corpus is empty or contains blank lines: {corpus_path}")
+
+    vectors = KeyedVectors.load(str(vectors_path), mmap="r")
+    vector_tokens = list(vectors.index_to_key)
+    if PAD_TOKEN in vector_tokens or UNK_TOKEN in vector_tokens:
+        raise ValueError("Word2Vec contains a reserved special token <PAD> or <UNK>.")
+
+    token_to_id = {PAD_TOKEN: 0, UNK_TOKEN: 1}
+    token_to_id.update({token: index + 2 for index, token in enumerate(vector_tokens)})
+
+    for out_path, mapping in ((vocab_path, token_to_id), (label_path, LABEL_TO_ID)):
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(mapping, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    matrix = np.zeros((len(token_to_id), vectors.vector_size), dtype=np.float32)
+    for token, index in token_to_id.items():
+        if token in (PAD_TOKEN, UNK_TOKEN):
+            continue
+        matrix[index] = vectors[token]
+    # Keep <PAD> exactly zero; initialize <UNK> from the pretrained mean vector.
+    matrix[token_to_id[UNK_TOKEN]] = vectors.vectors.mean(axis=0, dtype=np.float64).astype(np.float32)
+
+    embedding_path.parent.mkdir(parents=True, exist_ok=True)
+    np.save(embedding_path, matrix, allow_pickle=False)
+    return {
+        "vocab_size": len(token_to_id),
+        "embedding_shape": list(matrix.shape),
+        "pad_vector_is_zero": bool(np.all(matrix[0] == 0)),
+    }
 
 
 def read_splits(path):
@@ -110,6 +171,13 @@ def prepare(args):
     output_path = resolve(args.output)
     split_path = resolve(args.splits)
 
+    build_requested = getattr(args, "build_embeddings", False)
+    artifacts_missing = any(not p.is_file() for p in (vocab_path, label_path, embedding_path))
+    if build_requested or artifacts_missing:
+        corpus_path = resolve(getattr(args, "corpus", Path("data/processed/corpus_w2v.txt")))
+        vectors_path = resolve(getattr(args, "vectors", Path("models/word2vec.kv")))
+        build_vocab_and_embedding(corpus_path, vectors_path, vocab_path, label_path, embedding_path)
+
     for path in (annotation_path, segmented_path, vocab_path, label_path, embedding_path):
         if not path.is_file():
             raise FileNotFoundError(f"Cannot find input file: {path}")
@@ -135,7 +203,7 @@ def prepare(args):
 
     vocab = json.loads(vocab_path.read_text(encoding="utf-8"))
     label_to_id = json.loads(label_path.read_text(encoding="utf-8"))
-    if not isinstance(vocab, dict) or vocab.get("<PAD>") != 0 or vocab.get("<UNK>") != 1:
+    if not isinstance(vocab, dict) or vocab.get(PAD_TOKEN) != 0 or vocab.get(UNK_TOKEN) != 1:
         raise ValueError("Vocabulary must map <PAD> to 0 and <UNK> to 1.")
     if not isinstance(label_to_id, dict):
         raise ValueError("Label mapping must be a JSON object.")
@@ -189,6 +257,8 @@ def prepare(args):
     }
 
     lowercase_fallback = getattr(args, "lowercase_fallback", False)
+    pad_id = vocab[PAD_TOKEN]
+    unk_id = vocab[UNK_TOKEN]
 
     def lookup_token_id(token):
         if token in vocab:
@@ -203,8 +273,6 @@ def prepare(args):
     lengths = {}
     oov_tokens = {}
     total_tokens = {}
-    pad_id = vocab["<PAD>"]
-    unk_id = vocab["<UNK>"]
     for split, items in split_sentences.items():
         token_sequences = [
             [lookup_token_id(token) for token in tokens]
@@ -241,10 +309,7 @@ def prepare(args):
         "output_file": display_path(output_path),
         "documents": {split: split_documents[split] for split in split_sentences},
         "sentences": split_counts,
-        "tokens": {
-            split: sum(lengths[split])
-            for split in split_sentences
-        },
+        "tokens": {split: sum(lengths[split]) for split in split_sentences},
         "unk_tokens": oov_tokens,
         "unk_rate": {
             split: round(oov_tokens[split] / total_tokens[split], 6) if total_tokens[split] else 0.0
@@ -257,8 +322,11 @@ def prepare(args):
         "unknown_id": unk_id,
         "embedding_shape": list(embedding.shape),
     }
-    stats_path = output_path.with_suffix(".json")
-    stats_path.write_text(json.dumps(stats, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    stats_output = getattr(args, "stats_output", None)
+    if stats_output is not None:
+        stats_path = resolve(stats_output)
+        stats_path.parent.mkdir(parents=True, exist_ok=True)
+        stats_path.write_text(json.dumps(stats, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(stats, ensure_ascii=False, indent=2))
 
 
@@ -267,10 +335,16 @@ def main():
     parser.add_argument("--annotation", type=Path, default=Path("data/annotation/ner_annotation_labeled.csv"))
     parser.add_argument("--segmented", type=Path, default=Path("data/processed/segmented_documents.csv"))
     parser.add_argument("--splits", type=Path, default=Path("data/splits/document_splits.csv"))
+    parser.add_argument("--corpus", type=Path, default=Path("data/processed/corpus_w2v.txt"))
+    parser.add_argument("--vectors", type=Path, default=Path("models/word2vec.kv"))
     parser.add_argument("--vocab", type=Path, default=Path("models/vocab.json"))
     parser.add_argument("--label-mapping", type=Path, default=Path("models/label_mapping.json"))
     parser.add_argument("--embedding", type=Path, default=Path("models/embedding_matrix.npy"))
     parser.add_argument("--output", type=Path, default=Path("data/processed/ner_sequences.npz"))
+    parser.add_argument("--stats-output", type=Path, default=None,
+                        help="Optional path to also write sequence summary stats JSON.")
+    parser.add_argument("--build-embeddings", action="store_true",
+                        help="Force rebuild vocab.json, label_mapping.json, and embedding_matrix.npy from Word2Vec.")
     parser.add_argument("--create-splits", action="store_true")
     parser.add_argument("--train-ratio", type=float, default=0.8)
     parser.add_argument("--valid-ratio", type=float, default=0.1)
@@ -281,7 +355,7 @@ def main():
     args = parser.parse_args()
     try:
         prepare(args)
-    except (OSError, ValueError, json.JSONDecodeError) as exc:
+    except (OSError, ValueError, RuntimeError, json.JSONDecodeError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         sys.exit(1)
 

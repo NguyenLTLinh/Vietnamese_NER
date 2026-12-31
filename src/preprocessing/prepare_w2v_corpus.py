@@ -107,10 +107,7 @@ def main():
     write_csv(split_dir / "document_splits.csv", ["document_id", "split"], manifest_rows)
 
     for split, ids in splits.items():
-        id_set = set(ids)
         write_id_list(split_dir / f"{split}_document_ids.txt", ids)
-        rows = [row for row in tokenized_rows if row["document_id"] in id_set]
-        write_csv(output_dir / f"{split}_tokenized_sentences.csv", tokenized_fields, rows)
 
     train_ids = set(splits["train"])
     train_rows = [row for row in tokenized_rows if row["document_id"] in train_ids]
@@ -145,9 +142,6 @@ def main():
         "corpus_file": display_path(corpus_path),
         "split_manifest": display_path(split_dir / "document_splits.csv"),
     }
-    (output_dir / "corpus_w2v_stats.json").write_text(
-        json.dumps(stats, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
     print(json.dumps(stats, ensure_ascii=False, indent=2))
 
 

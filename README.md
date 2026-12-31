@@ -10,7 +10,7 @@ Hệ thống nhận dạng thực thể có tên tiếng Việt (Named Entity Re
 Vietnamese_NER-main/
 ├── data/
 │   ├── raw/raw_documents.csv                  # 160 bài báo gốc
-│   ├── processed/                             # Dữ liệu làm sạch, tách câu, tách token, corpus W2V, NPZ
+│   ├── processed/                             # 5 file: cleaned, segmented, tokenized, corpus_w2v.txt, ner_sequences.npz
 │   ├── annotation/ner_annotation_labeled.csv  # 124.980 dòng token có nhãn BIO (3.773 câu)
 │   └── splits/document_splits.csv             # Chia train/valid/test theo document_id (128/16/16)
 ├── models/
@@ -29,14 +29,11 @@ Vietnamese_NER-main/
 │   │   ├── prepare_w2v_corpus.py              # Bước 4: Chia split theo document_id & xuất corpus W2V (chỉ train)
 │   │   └── train_word2vec.py                  # Bước 5: Huấn luyện Word2Vec & xuất báo cáo đánh giá
 │   ├── models/
-│   │   ├── build_vocab.py                     # Xây dựng vocab.json & label_mapping.json
-│   │   ├── build_embedding_matrix.py          # Tạo embedding_matrix.npy
-│   │   ├── prepare_ner_data.py                # Đóng gói ner_sequences.npz & thống kê OOV
 │   │   ├── crf.py                             # Linear-chain CRF có ràng buộc BIO & Viterbi
 │   │   ├── model.py                           # BiLSTMTagger & BiLSTMCRF
+│   │   ├── prepare_ner_data.py                # Dựng vocab, embedding_matrix & đóng gói ner_sequences.npz
 │   │   ├── train.py                           # Huấn luyện / đánh giá (--eval-only)
-│   │   ├── compare_baselines.py               # Đối chứng BiLSTM (no CRF) vs BiLSTM-CRF
-│   │   └── error_analysis.py                  # Phân tích lỗi & ma trận nhầm lẫn BIO
+│   │   └── evaluate.py                        # Phân tích lỗi (error_analysis.md) & đối chứng BiLSTM vs BiLSTM-CRF
 │   └── predict.py                             # Suy luận NER trên câu/file văn bản mới
 ├── demo/run_demo.py                           # Demo nhanh với câu tin tức tiếng Việt
 ├── report/summary_report.md                   # Báo cáo tổng kết kỹ thuật & thực nghiệm
@@ -85,8 +82,9 @@ python src\models\train.py --epochs 30 --batch-size 32 --lr 0.001 --hidden-size 
 
 ### 4. Phân tích lỗi & so sánh baseline
 ```powershell
-python src\models\error_analysis.py
-python src\models\compare_baselines.py
+python src\models\evaluate.py                 # chạy cả phân tích lỗi và đối chứng BiLSTM vs BiLSTM-CRF
+python src\models\evaluate.py --error-only    # chỉ xuất results/error_analysis.md
+python src\models\evaluate.py --baseline-only # chỉ xuất results/baseline_comparison.json
 ```
 
 ### 5. Thu thập dữ liệu, hỗ trợ gán nhãn & tái tạo pipeline Word2Vec → dữ liệu NER
@@ -106,9 +104,7 @@ python src\finetune_electra.py --input data\annotation\ner_annotation.csv
 python src\preprocessing\tokenize_sentences.py
 python src\preprocessing\prepare_w2v_corpus.py
 python src\preprocessing\train_word2vec.py
-python src\models\build_vocab.py
-python src\models\build_embedding_matrix.py
-python src\models\prepare_ner_data.py
+python src\models\prepare_ner_data.py --build-embeddings
 ```
 
 ---
