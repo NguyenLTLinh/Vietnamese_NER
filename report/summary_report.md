@@ -6,7 +6,8 @@
 - Kiến trúc chính: **Word2Vec (Skip-gram, 100 chiều)** + **BiLSTM hai chiều (`hidden_size=128`)** + **Linear-chain CRF** (có ràng buộc BIO hợp lệ và giải mã Viterbi).
 
 ## 2. Dữ liệu và tiền xử lý
-- Nguồn dữ liệu: `160` bài báo tiếng Việt (`160` URL duy nhất), tách thành `3.800` câu trong `segmented_documents.csv`.
+- Nguồn dữ liệu: `160` bài báo tiếng Việt (`160` URL duy nhất) thu thập từ 5 báo điện tử (`VnExpress`, `Tuoi Tre`, `Thanh Nien`, `Dan Tri`, `VietnamNet`) thuộc 13 chuyên mục qua `src/crawl.py` → `data/raw/raw_documents.csv` (9 cột: `id, title, url, source, category, published_date, description, content, word_count`), sau đó làm sạch và tách thành `3.800` câu trong `segmented_documents.csv`.
+- Quy trình gán nhãn BIO: kết hợp gán nhãn tay theo guideline và hỗ trợ gán nhãn bán tự động (pre-labeling) bằng `src/finetune_electra.py` (fine-tune `NlpHUST/ner-vietnamese-electra-base` trên các bài đã gán tay, sau đó rà soát và kiểm toán thủ công toàn bộ 160 bài thành `data/annotation/ner_annotation_labeled.csv`).
 - Chia tập theo `document_id` (tỷ lệ 80/10/10, `seed=42`, **0 câu trùng chéo tập**):
   - `train`: 128 bài (`3.055` câu có nhãn, `100.936` token)
   - `valid`: 16 bài (`357` câu có nhãn, `11.580` token, `519` thực thể)

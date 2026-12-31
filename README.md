@@ -20,6 +20,8 @@ Vietnamese_NER-main/
 │   ├── embedding_matrix.npy                   # Ma trận embedding [3202, 100], float32
 │   └── best_model.pt                          # Checkpoint BiLSTM-CRF tốt nhất theo Valid F1
 ├── src/
+│   ├── crawl.py                               # Thu thập bài báo từ 5 trang tin (RSS + nội dung) ra raw_documents.csv
+│   ├── finetune_electra.py                    # Hỗ trợ gán nhãn bán tự động (fine-tune ELECTRA trên bài đã gán tay)
 │   ├── preprocessing/
 │   │   ├── text_utils.py                      # Chuẩn hóa Unicode NFC & tokenizer dùng chung
 │   │   ├── clean_documents.py                 # Làm sạch văn bản & lọc chú thích ảnh/video/UI
@@ -89,8 +91,15 @@ python src\models\error_analysis.py
 python src\models\compare_baselines.py
 ```
 
-### 5. Tái tạo pipeline Word2Vec → dữ liệu NER
+### 5. Thu thập dữ liệu, hỗ trợ gán nhãn & tái tạo pipeline Word2Vec → dữ liệu NER
 ```powershell
+# (Tùy chọn) Thu thập bài báo từ 5 nguồn tin (VnExpress, Tuoi Tre, Thanh Nien, Dan Tri, VietnamNet)
+python src\crawl.py --source all --max-per-source 32 --output data\raw\raw_documents.csv
+
+# (Tùy chọn) Hỗ trợ gán nhãn bán tự động bằng ELECTRA cho các bài chưa có nhãn trong CSV
+python src\finetune_electra.py --input data\annotation\ner_annotation.csv
+
+# Tái tạo pipeline Word2Vec -> vocab -> embedding -> tensor NER
 python src\preprocessing\tokenize_sentences.py
 python src\preprocessing\prepare_w2v_corpus.py
 python src\preprocessing\train_word2vec.py

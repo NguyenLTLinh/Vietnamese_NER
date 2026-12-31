@@ -3,8 +3,10 @@
 """
 finetune_electra.py - Fine-tune ELECTRA trên các bài ĐÃ gán tay, rồi gán nhãn nháp cho các bài CHƯA gán.
 
-Khác với prelabel_electra.py (dùng model có sẵn, chưa biết quy ước của nhóm), script này HỌC TỪ nhãn tay của bạn
-(chức danh là O, từ chỉ loại nằm trong LOC, cả cụm tổ chức là ORG...) nên kết quả bám sát guideline hơn.
+Script này hỗ trợ quy trình gán nhãn bán tự động (pre-labeling): học từ một tập bài đã gán tay theo đúng
+guideline của nhóm (chức danh là O, từ chỉ loại nằm trong LOC, cả cụm tổ chức là ORG...) để sinh nhãn nháp
+cho các bài còn lại trước khi rà soát thủ công. Việc huấn luyện và đánh giá mô hình NER chính (Word2Vec +
+BiLSTM-CRF) trên `data/splits/document_splits.csv` được thực hiện riêng tại `src/models/train.py`.
 
 Quy trình
 ---------
@@ -17,9 +19,9 @@ Quy trình
 
 Ví dụ
 -----
-  python src/annotation/finetune_electra.py --input data/annotated/ner_annotation.csv --epochs 1 --limit-docs 1   # chạy thử
-  python src/annotation/finetune_electra.py --input data/annotated/ner_annotation.csv                           # chạy đầy đủ
-  python src/annotation/finetune_electra.py --input data/annotated/ner_annotation.csv --load-dir electra_ner_ft   # dùng model đã lưu, không train lại
+  python src/finetune_electra.py --input data/annotation/ner_annotation.csv --epochs 1 --limit-docs 1   # chạy thử
+  python src/finetune_electra.py --input data/annotation/ner_annotation.csv                           # chạy đầy đủ
+  python src/finetune_electra.py --input data/annotation/ner_annotation.csv --load-dir electra_ner_ft # dùng model đã lưu, không train lại
 """
 from __future__ import annotations
 
@@ -154,7 +156,7 @@ class NerModel:
             import torch
             from transformers import AutoModelForTokenClassification, AutoTokenizer
         except ImportError:
-            sys.exit("Thiếu thư viện. Hãy cài: pip install -r requirements-annotation.txt")
+            sys.exit("Thiếu thư viện. Hãy cài: pip install -r requirements.txt")
         self.torch = torch
         self.batch_size = batch_size
         self.max_subwords = max_subwords
@@ -331,6 +333,9 @@ def parse_list(s):
 
 
 def main(argv=None):
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
     ap = argparse.ArgumentParser(description="Fine-tune ELECTRA trên bài đã gán tay và gán nhãn nháp cho bài chưa gán")
     ap.add_argument("--input", required=True, help="File CSV đầu vào (5 cột)")
     ap.add_argument("--output", help="File CSV đầu ra (mặc định: <input>_prelabeled.csv)")
