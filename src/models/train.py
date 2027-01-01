@@ -152,6 +152,7 @@ def main():
     id_to_label = {i: label for label, i in label_to_id.items()}
 
     train_loader = load_split(data, "train", batch_size=args.batch_size, shuffle=True)
+    train_eval_loader = load_split(data, "train", batch_size=args.batch_size, shuffle=False)
     valid_loader = load_split(data, "valid", batch_size=args.batch_size)
     test_loader = load_split(data, "test", batch_size=args.batch_size)
     for name in ("train", "valid", "test"):
@@ -173,8 +174,10 @@ def main():
         if not best_path.is_file():
             raise FileNotFoundError(f"Khong tim thay checkpoint: {best_path}")
         model.load_state_dict(torch.load(best_path, map_location=DEVICE, weights_only=True))
+        train_stats = evaluate(model, train_eval_loader, id_to_label)
         valid_stats = evaluate(model, valid_loader, id_to_label)
         test_stats = evaluate(model, test_loader, id_to_label)
+        print_stats("Ket qua tren tap Train:", train_stats)
         print_stats("Ket qua tren tap Valid:", valid_stats)
         print_stats("Ket qua tren tap Test:", test_stats)
         return
@@ -220,7 +223,11 @@ def main():
 
 
     model.load_state_dict(torch.load(best_path, map_location=DEVICE, weights_only=True))
+    train_stats = evaluate(model, train_eval_loader, id_to_label)
+    valid_stats = evaluate(model, valid_loader, id_to_label)
     test_stats = evaluate(model, test_loader, id_to_label)
+    print_stats("Ket qua tren tap Train:", train_stats)
+    print_stats("Ket qua tren tap Valid:", valid_stats)
     print_stats("Ket qua tren tap Test:", test_stats)
 
     config = {
@@ -238,6 +245,8 @@ def main():
         "best_epoch": best_epoch,
         "best_valid_f1": best_val_f1,
         "history": history,
+        "train": train_stats,
+        "valid": valid_stats,
         "test": test_stats,
     }
     results_path.parent.mkdir(parents=True, exist_ok=True)

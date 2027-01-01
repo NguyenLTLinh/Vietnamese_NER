@@ -250,7 +250,24 @@ def render_markdown(report, split_stats=None):
     if split_stats:
         lines.extend(render_split_stats_markdown(split_stats))
         lines.append("")
-    for split_name in ("valid", "test"):
+    if all(sp in report for sp in ("train", "valid", "test")):
+        lines.extend([
+            "## Tổng hợp kết quả đánh giá trên `train` / `valid` / `test`",
+            "",
+            "| Tập | Precision | Recall | F1 | PER F1 | ORG F1 | LOC F1 | Support |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|",
+        ])
+        for sp in ("train", "valid", "test"):
+            m = report[sp]["metrics"]
+            lines.append(
+                f"| `{sp}` | {m['ALL']['precision']:.4f} | {m['ALL']['recall']:.4f} | "
+                f"{m['ALL']['f1']:.4f} | {m['PER']['f1']:.4f} | {m['ORG']['f1']:.4f} | "
+                f"{m['LOC']['f1']:.4f} | {m['ALL']['support']} |"
+            )
+        lines.append("")
+    for split_name in ("train", "valid", "test"):
+        if split_name not in report:
+            continue
         s = report[split_name]
         lines.extend([
             f"## Tập `{split_name}`",
@@ -322,6 +339,7 @@ def run_error_analysis(data, model_path, vocab_path, label_path, emb_path, split
     split_stats = compute_split_label_stats(data, id_to_label, splits_path)
     report = {
         "split_label_stats": split_stats,
+        "train": analyze_split(model, load_split(data, "train"), id_to_label, id_to_token, vocab["<UNK>"], device, "train"),
         "valid": analyze_split(model, load_split(data, "valid"), id_to_label, id_to_token, vocab["<UNK>"], device, "valid"),
         "test": analyze_split(model, load_split(data, "test"), id_to_label, id_to_token, vocab["<UNK>"], device, "test"),
     }
@@ -333,7 +351,7 @@ def run_error_analysis(data, model_path, vocab_path, label_path, emb_path, split
         print(f"Wrote {md_out} and {json_out}")
     else:
         print(f"Wrote {md_out}")
-    for split_name in ("valid", "test"):
+    for split_name in ("train", "valid", "test"):
         m = report[split_name]["metrics"]["ALL"]
         oov = report[split_name]["oov_entity_recall"]
         print(

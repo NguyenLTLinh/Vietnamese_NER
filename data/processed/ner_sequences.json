@@ -1,5 +1,5 @@
 {
-  "annotation_file": "data\\annotation\\ner_annotation_labeled.csv",
+  "annotation_file": "data\\annotation\\ner_annotation_prelabeled_electra.csv",
   "segmented_file": "data\\processed\\segmented_documents.csv",
   "split_manifest": "data\\splits\\document_splits.csv",
   "output_file": "data\\processed\\ner_sequences.npz",
@@ -9,27 +9,27 @@
     "test": 50
   },
   "sentences": {
-    "train": 3024,
-    "valid": 352,
-    "test": 1210
+    "train": 3050,
+    "valid": 357,
+    "test": 692
   },
   "tokens": {
-    "train": 100030,
-    "valid": 11434,
-    "test": 48010
+    "train": 100762,
+    "valid": 11580,
+    "test": 24125
   },
   "unk_tokens": {
-    "train": 2015,
-    "valid": 702,
-    "test": 2144
+    "train": 2040,
+    "valid": 713,
+    "test": 1384
   },
   "unk_rate": {
-    "train": 0.020144,
-    "valid": 0.061396,
-    "test": 0.044657
+    "train": 0.020246,
+    "valid": 0.061572,
+    "test": 0.057368
   },
   "lowercase_fallback": false,
-  "missing_segmented_annotation_sentences": 43,
+  "missing_segmented_annotation_sentences": 5,
   "split_manifest_documents_not_in_annotation": [],
   "padding_id": 0,
   "unknown_id": 1,

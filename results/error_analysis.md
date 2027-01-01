@@ -6,19 +6,66 @@
 
 | Tập | Số bài | Số câu | PER | ORG | LOC | Tổng thực thể | % PER | % ORG | % LOC |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `train` | 128 | 3055 | 1288 | 1161 | 1400 | 3849 | 33.5% | 30.2% | 36.4% |
+| `train` | 128 | 3050 | 1287 | 1158 | 1400 | 3845 | 33.5% | 30.1% | 36.4% |
 | `valid` | 16 | 357 | 182 | 165 | 116 | 463 | 39.3% | 35.6% | 25.1% |
 | `test` | 50 | 692 | 263 | 375 | 380 | 1018 | 25.8% | 36.8% | 37.3% |
-| **Tổng** | 194 | 4104 | 1733 | 1701 | 1896 | 5330 | 32.5% | 31.9% | 35.6% |
+| **Tổng** | 194 | 4099 | 1732 | 1698 | 1896 | 5326 | 32.5% | 31.9% | 35.6% |
 
 ### 2. Thống kê mức token BIO (Token-level)
 
 | Tập | O | B-PER | I-PER | B-ORG | I-ORG | B-LOC | I-LOC | Tổng token | Tỷ lệ token thực thể |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `train` | 91312 | 1288 | 1203 | 1161 | 3139 | 1400 | 1433 | 100936 | 9.53% |
+| `train` | 91147 | 1287 | 1203 | 1158 | 3134 | 1400 | 1433 | 100762 | 9.54% |
 | `valid` | 10513 | 182 | 158 | 165 | 340 | 116 | 106 | 11580 | 9.21% |
 | `test` | 21548 | 263 | 263 | 375 | 884 | 380 | 412 | 24125 | 10.68% |
-| **Tổng** | 123373 | 1733 | 1624 | 1701 | 4363 | 1896 | 1951 | 136641 | 9.71% |
+| **Tổng** | 123208 | 1732 | 1624 | 1698 | 4358 | 1896 | 1951 | 136467 | 9.72% |
+
+## Tổng hợp kết quả đánh giá trên `train` / `valid` / `test`
+
+| Tập | Precision | Recall | F1 | PER F1 | ORG F1 | LOC F1 | Support |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `train` | 0.9480 | 0.9475 | 0.9477 | 0.9691 | 0.9290 | 0.9433 | 3845 |
+| `valid` | 0.6340 | 0.5724 | 0.6016 | 0.6845 | 0.4963 | 0.6036 | 463 |
+| `test` | 0.6955 | 0.6709 | 0.6830 | 0.6513 | 0.6017 | 0.7788 | 1018 |
+
+## Tập `train`
+
+| Loại | Precision | Recall | F1 | Support |
+|---|---:|---:|---:|---:|
+| PER | 0.9639 | 0.9744 | 0.9691 | 1287 |
+| ORG | 0.9376 | 0.9206 | 0.9290 | 1158 |
+| LOC | 0.9416 | 0.9450 | 0.9433 | 1400 |
+| ALL | 0.9480 | 0.9475 | 0.9477 | 3845 |
+
+- **Recall trên thực thể có `<UNK>`**: **0.8625** (451 thực thể)
+- **Recall trên thực thể không có `<UNK>`**: **0.9588** (3394 thực thể)
+
+### Phân loại lỗi thực thể
+- `boundary_error`: **113**
+- `spurious_fp`: **61**
+- `type_confusion`: **37**
+- `missed_fn`: **29**
+- `boundary_and_type_error`: **23**
+
+### Nhầm lẫn loại thực thể (đúng biên, sai nhãn)
+- `ORG->LOC`: 10
+- `LOC->ORG`: 10
+- `ORG->PER`: 8
+- `LOC->PER`: 3
+- `PER->ORG`: 3
+- `PER->LOC`: 3
+
+### Ma trận nhầm lẫn mức token (hàng: gold, cột: pred)
+
+| Gold \ Pred | O | B-PER | I-PER | B-ORG | I-ORG | B-LOC | I-LOC |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `O` | 91022 | 20 | 11 | 20 | 26 | 25 | 23 |
+| `B-PER` | 2 | 1262 | 11 | 3 | 3 | 3 | 3 |
+| `I-PER` | 5 | 4 | 1189 | 0 | 3 | 0 | 2 |
+| `B-ORG` | 25 | 9 | 0 | 1100 | 13 | 11 | 0 |
+| `I-ORG` | 24 | 0 | 4 | 4 | 3060 | 9 | 33 |
+| `B-LOC` | 13 | 6 | 1 | 10 | 8 | 1347 | 15 |
+| `I-LOC` | 16 | 0 | 4 | 0 | 10 | 10 | 1393 |
 
 ## Tập `valid`
 
@@ -108,7 +155,7 @@
 - `{"span": "<UNK> de <UNK>", "gold": "ORG", "pred": "PER", "has_oov": true, "sentence": "Không dừng lại ở việc hỗ trợ thành lập bệnh viện , GS <UNK> <UNK> còn thành lập Quỹ <UNK> <UNK> dưới sự bảo trợ của <UNK> de <UNK> nhằm hỗ trợ hoạt động của Viện <UNK> , đồng thời thúc đẩy các nghiên cứu khoa học có ý nghĩa nhân đạo ."}`
 
 **`boundary_error`**
-- `{"gold_span": "tổ công tác Đội CSGT đường bộ số 1 , Phòng CSGT Công an tỉnh Khánh Hòa", "pred_span": "Phòng CSGT Công an tỉnh Khánh Hòa", "type": "ORG", "has_oov": false, "sentence": "Trước đó , tối 1/12 , trong lúc tuần tra trên đường Thái Nguyên ( phường Nha Trang ) , tổ công tác Đội CSGT đường bộ số 1 , Phòng CSGT Công an tỉnh Khánh Hòa phát hiện ô tô màu xanh không bật đèn chiếu sáng , bộ phận giảm thanh có dấu hiệu bị độ chế ."}`
+- `{"gold_span": "tổ công tác Đội CSGT đường bộ số 1 , Phòng CSGT Công an tỉnh Khánh Hòa", "pred_span": "Đội CSGT đường bộ số 1", "type": "ORG", "has_oov": false, "sentence": "Trước đó , tối 1/12 , trong lúc tuần tra trên đường Thái Nguyên ( phường Nha Trang ) , tổ công tác Đội CSGT đường bộ số 1 , Phòng CSGT Công an tỉnh Khánh Hòa phát hiện ô tô màu xanh không bật đèn chiếu sáng , bộ phận giảm thanh có dấu hiệu bị độ chế ."}`
 - `{"gold_span": "Phòng CSGT", "pred_span": "Phòng CSGT phối hợp Công an phường Tây Nha Trang", "type": "ORG", "has_oov": false, "sentence": "Ngay sau đó , Phòng CSGT phối hợp Công an phường Tây Nha Trang khám nghiệm hiện trường , xác minh phương tiện và người điều khiển ."}`
 - `{"gold_span": "Công an phường Tây Nha Trang", "pred_span": "Phòng CSGT phối hợp Công an phường Tây Nha Trang", "type": "ORG", "has_oov": false, "sentence": "Ngay sau đó , Phòng CSGT phối hợp Công an phường Tây Nha Trang khám nghiệm hiện trường , xác minh phương tiện và người điều khiển ."}`
 - `{"gold_span": "Báo Thanh Niên", "pred_span": "<UNK> Báo Thanh Niên", "type": "ORG", "has_oov": false, "sentence": "<UNK> tuần lễ qua , nhiều giáo viên ở nhiều phường , xã của TP.HCM chia sẻ với <UNK> Báo Thanh Niên họ mất ăn mất ngủ vì chờ các thông tin cập nhật liên quan thăng hạng chức danh nhà giáo ."}`
@@ -122,7 +169,7 @@
 - `{"span": "quốc lộ 5", "gold": "LOC", "has_oov": false, "sentence": "Cao tốc có 6 làn xe , hai làn dừng khẩn cấp , tốc độ thiết kế <UNK> <UNK> , kết nối Hà Nội với thành phố cảng Hải Phòng , góp phần giảm tải cho quốc lộ 5 ."}`
 
 **`spurious_fp`**
-- `{"span": "Đội CSGT đường bộ số 1", "pred": "ORG", "has_oov": false, "sentence": "Trước đó , tối 1/12 , trong lúc tuần tra trên đường Thái Nguyên ( phường Nha Trang ) , tổ công tác Đội CSGT đường bộ số 1 , Phòng CSGT Công an tỉnh Khánh Hòa phát hiện ô tô màu xanh không bật đèn chiếu sáng , bộ phận giảm thanh có dấu hiệu bị độ chế ."}`
+- `{"span": "Phòng CSGT Công an tỉnh Khánh Hòa", "pred": "ORG", "has_oov": false, "sentence": "Trước đó , tối 1/12 , trong lúc tuần tra trên đường Thái Nguyên ( phường Nha Trang ) , tổ công tác Đội CSGT đường bộ số 1 , Phòng CSGT Công an tỉnh Khánh Hòa phát hiện ô tô màu xanh không bật đèn chiếu sáng , bộ phận giảm thanh có dấu hiệu bị độ chế ."}`
 - `{"span": "ĐH California", "pred": "LOC", "has_oov": false, "sentence": "Ông Nhân dẫn ra ý kiến của nhà tâm lý học <UNK> <UNK> , ĐH California , <UNK> và nhà tâm lý học Michael <UNK> ( <UNK> ) , họ chỉ ra rằng kiệt sức nghề nghiệp hiếm khi chỉ đến từ khối lượng công việc ."}`
 - `{"span": "<UNK> <UNK>", "pred": "PER", "has_oov": true, "sentence": "Theo ông Nhân , cần <UNK> <UNK> lại hệ thống hồ sơ và công việc hành chính bằng tiêu chí : biểu mẫu này giúp học sinh học tốt hơn ở chỗ nào ?"}`
 - `{"span": "thôn", "pred": "LOC", "has_oov": false, "sentence": "Theo thông tin ban đầu , khoảng <UNK> ngày 2/12 , Công an xã <UNK> Phụ nhận tin báo về vụ <UNK> <UNK> giữa hai nhóm học sinh tại đường liên thôn , thuộc thôn Lương Cụ , khiến ba người bị thương ."}`

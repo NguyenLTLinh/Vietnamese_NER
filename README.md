@@ -122,18 +122,18 @@ python src\models\prepare_ner_data.py --build-embeddings
 ### Mức thực thể (Entity-level)
 | Tập | Số bài | Số câu | PER | ORG | LOC | Tổng thực thể | % PER | % ORG | % LOC |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `train` | 128 | 3.055 | 1.288 | 1.161 | 1.400 | 3.849 | 33.5% | 30.2% | 36.4% |
+| `train` | 128 | 3.050 | 1.287 | 1.158 | 1.400 | 3.845 | 33.5% | 30.1% | 36.4% |
 | `valid` | 16 | 357 | 182 | 165 | 116 | 463 | 39.3% | 35.6% | 25.1% |
 | `test` | 50 | 692 | 263 | 375 | 380 | 1.018 | 25.8% | 36.8% | 37.3% |
-| **Tổng** | **194** | **4.104** | **1.733** | **1.701** | **1.896** | **5.330** | **32.5%** | **31.9%** | **35.6%** |
+| **Tổng** | **194** | **4.099** | **1.732** | **1.698** | **1.896** | **5.326** | **32.5%** | **31.9%** | **35.6%** |
 
 ### Mức token BIO (Token-level)
 | Tập | O | B-PER | I-PER | B-ORG | I-ORG | B-LOC | I-LOC | Tổng token | Tỷ lệ token thực thể |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `train` | 91.312 | 1.288 | 1.203 | 1.161 | 3.139 | 1.400 | 1.433 | 100.936 | 9.53% |
+| `train` | 91.147 | 1.287 | 1.203 | 1.158 | 3.134 | 1.400 | 1.433 | 100.762 | 9.54% |
 | `valid` | 10.513 | 182 | 158 | 165 | 340 | 116 | 106 | 11.580 | 9.21% |
 | `test` | 21.548 | 263 | 263 | 375 | 884 | 380 | 412 | 24.125 | 10.68% |
-| **Tổng** | **123.373** | **1.733** | **1.624** | **1.701** | **4.363** | **1.896** | **1.951** | **136.641** | **9.71%** |
+| **Tổng** | **123.208** | **1.732** | **1.624** | **1.698** | **4.358** | **1.896** | **1.951** | **136.467** | **9.72%** |
 
 ---
 
@@ -145,6 +145,14 @@ python src\models\prepare_ner_data.py --build-embeddings
 - Tensor test sau lọc annotation/segmentation có đúng `50` document và `692` câu tương ứng phiên bản upstream hiện tại.
 - Candidate hiện nằm trong `data/annotation/ner_annotation_gold.csv` và `ner_annotation_labeled.csv`.
 - Candidate cần rà thủ công theo guideline trước khi tuyên bố là gold test hoàn toàn.
+
+## Kết quả đánh giá trên các tập `train` / `valid` / `test` (`Word2Vec + BiLSTM-CRF`, epoch 9)
+
+| Tập | Precision | Recall | F1 | PER F1 | ORG F1 | LOC F1 | Support |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `train` (128 bài) | 0.9480 | 0.9475 | **0.9477** | 0.9691 | 0.9290 | 0.9433 | 3.845 |
+| `valid` (16 bài) | 0.6340 | 0.5724 | **0.6016** | 0.6845 | 0.4963 | 0.6036 | 463 |
+| `test` (50 bài) | 0.6955 | 0.6709 | **0.6830** | 0.6513 | 0.6017 | 0.7788 | 1.018 |
 
 ## Kết quả chính trên tập `test` mở rộng (50 bài)
 
