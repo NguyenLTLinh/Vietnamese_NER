@@ -4,7 +4,7 @@ numpy>=1.26
 gensim>=4.4
 underthesea>=6.8
 
-# Data collection (src/crawl.py) and ELECTRA semi-automatic pre-labeling (src/finetune_electra.py)
+# Data collection (src/preprocessing/crawl.py) and ELECTRA semi-automatic pre-labeling (src/annotated/finetune_electra.py)
 requests>=2.31
 pandas>=2.0
 transformers>=4.40

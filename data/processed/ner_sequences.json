@@ -1,5 +1,5 @@
 {
-  "annotation_file": "data\\annotation\\ner_annotation_prelabeled_electra.csv",
+  "annotation_file": "data\\annotation\\ner_annotation_corrected.csv",
   "segmented_file": "data\\processed\\segmented_documents.csv",
   "split_manifest": "data\\splits\\document_splits.csv",
   "output_file": "data\\processed\\ner_sequences.npz",

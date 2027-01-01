@@ -10,11 +10,12 @@ Hệ thống nhận dạng thực thể có tên tiếng Việt (Named Entity Re
 Vietnamese_NER-main/
 ├── data/
 │   ├── raw/raw_documents.csv                              # 194 bài báo gốc (160 ban đầu + 34 bài test mới)
-│   ├── processed/                                         # 5 file: cleaned, segmented, tokenized, corpus_w2v.txt, ner_sequences.npz
+│   ├── processed/                                         # cleaned, segmented, tokenized, corpus_w2v.txt, ner_sequences.{npz,json}
 │   ├── annotation/
 │   │   ├── ner_annotation.csv                             # Bảng token chưa gán nhãn (194 bài)
-│   │   ├── ner_annotation_gold.csv                        # 40 bài gán tay chuẩn (1..40) + 154 bài trống
-│   │   └── ner_annotation_prelabeled_electra.csv          # 194 bài có đủ nhãn BIO (4.104 câu, 136.641 token, 0 lỗi BIO)
+│   │   ├── ner_annotation_gold_dataset.csv                # 40 bài gán tay chuẩn (1..40, 29.395 token, 0 lỗi BIO)
+│   │   ├── ner_annotation_prelabeled_electra.csv          # 194 bài gán nháp bằng ELECTRA (giữ nguyên để đối chiếu)
+│   │   └── ner_annotation_corrected.csv                   # 194 bài chính thức (160 bài đã rà soát + 34 bài test mới, 136.641 token, 0 lỗi BIO)
 │   └── splits/document_splits.csv                         # Chia theo document_id: 128 train / 16 valid / 50 test
 ├── models/
 │   ├── word2vec.model, word2vec.kv                        # Word2Vec Skip-gram (100 chiều, min_count=2, chỉ train trên 128 bài)
@@ -108,11 +109,11 @@ python src\preprocessing\prepare_w2v_corpus.py
 # python src\preprocessing\prepare_w2v_corpus.py --recreate-splits --train-document-count 128 --valid-document-count 16 --test-document-count 50
 
 # (Tùy chọn) Hỗ trợ gán nhãn bán tự động bằng ELECTRA trên các bài chưa gán
-python src\annotated\finetune_electra.py --input data\annotation\ner_annotation_gold.csv
+python src\annotated\finetune_electra.py --input data\annotation\ner_annotation_gold_dataset.csv
 
-# Tái tạo dữ liệu NER (Word2Vec -> vocab/embedding -> ner_sequences.npz)
+# Tái tạo dữ liệu NER từ ner_annotation_corrected.csv (Word2Vec -> vocab/embedding -> ner_sequences.npz)
 python src\preprocessing\train_word2vec.py
-python src\models\prepare_ner_data.py --build-embeddings
+python src\models\prepare_ner_data.py --build-embeddings --stats-output data\processed\ner_sequences.json
 ```
 
 ---
@@ -122,43 +123,39 @@ python src\models\prepare_ner_data.py --build-embeddings
 ### Mức thực thể (Entity-level)
 | Tập | Số bài | Số câu | PER | ORG | LOC | Tổng thực thể | % PER | % ORG | % LOC |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `train` | 128 | 3.050 | 1.287 | 1.158 | 1.400 | 3.845 | 33.5% | 30.1% | 36.4% |
-| `valid` | 16 | 357 | 182 | 165 | 116 | 463 | 39.3% | 35.6% | 25.1% |
-| `test` | 50 | 692 | 263 | 375 | 380 | 1.018 | 25.8% | 36.8% | 37.3% |
-| **Tổng** | **194** | **4.099** | **1.732** | **1.698** | **1.896** | **5.326** | **32.5%** | **31.9%** | **35.6%** |
+| `train` | 128 | 3.050 | 1.279 | 1.143 | 1.391 | 3.813 | 33.5% | 30.0% | 36.5% |
+| `valid` | 16 | 357 | 181 | 162 | 116 | 459 | 39.4% | 35.3% | 25.3% |
+| `test` | 50 | 692 | 263 | 384 | 373 | 1.020 | 25.8% | 37.6% | 36.6% |
+| **Tổng** | **194** | **4.099** | **1.723** | **1.689** | **1.880** | **5.292** | **32.6%** | **31.9%** | **35.5%** |
 
 ### Mức token BIO (Token-level)
 | Tập | O | B-PER | I-PER | B-ORG | I-ORG | B-LOC | I-LOC | Tổng token | Tỷ lệ token thực thể |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `train` | 91.147 | 1.287 | 1.203 | 1.158 | 3.134 | 1.400 | 1.433 | 100.762 | 9.54% |
-| `valid` | 10.513 | 182 | 158 | 165 | 340 | 116 | 106 | 11.580 | 9.21% |
-| `test` | 21.548 | 263 | 263 | 375 | 884 | 380 | 412 | 24.125 | 10.68% |
-| **Tổng** | **123.208** | **1.732** | **1.624** | **1.698** | **4.358** | **1.896** | **1.951** | **136.467** | **9.72%** |
+| `train` | 91.253 | 1.279 | 1.200 | 1.143 | 3.082 | 1.391 | 1.414 | 100.762 | 9.44% |
+| `valid` | 10.536 | 181 | 158 | 162 | 323 | 116 | 104 | 11.580 | 9.02% |
+| `test` | 21.542 | 263 | 263 | 384 | 890 | 373 | 410 | 24.125 | 10.71% |
+| **Tổng** | **123.331** | **1.723** | **1.621** | **1.689** | **4.295** | **1.880** | **1.928** | **136.467** | **9.63%** |
 
 ---
 
-## Kết quả chính trên tập `test` mở rộng (50 bài, 692 câu, 1.018 thực thể)
+## Trạng thái dữ liệu gán nhãn hợp nhất (`ner_annotation_corrected.csv`)
 
-### Trạng thái gold test mở rộng
+- Bộ dữ liệu huấn luyện & đánh giá chính thức lưu tại `data/annotation/ner_annotation_corrected.csv` (**194 bài**, `4.104` câu gốc → `4.099` câu khớp `segmented_documents.csv`, `136.641` token, **`0` lỗi BIO**), gộp từ **160 bài đầu (`1..160`) đã rà soát hiệu chỉnh** và **34 bài test mới (`161..194`)**.
+- File `data/annotation/ner_annotation_gold_dataset.csv` lưu riêng **40 bài gán tay gốc (`1..40`)** và `data/annotation/ner_annotation_prelabeled_electra.csv` được giữ nguyên làm mốc đối chiếu trước hiệu chỉnh.
 
-- 34 bài bổ sung được gán bằng quy trình ELECTRA và đã gộp vào annotation tổng hợp.
-- Tensor test sau lọc annotation/segmentation có đúng `50` document và `692` câu tương ứng phiên bản upstream hiện tại.
-- Candidate hiện nằm trong `data/annotation/ner_annotation_gold.csv` và `ner_annotation_labeled.csv`.
-- Candidate cần rà thủ công theo guideline trước khi tuyên bố là gold test hoàn toàn.
-
-## Kết quả đánh giá trên các tập `train` / `valid` / `test` (`Word2Vec + BiLSTM-CRF`, epoch 9)
+## Kết quả đánh giá trên các tập `train` / `valid` / `test` (`Word2Vec + BiLSTM-CRF`, epoch 10)
 
 | Tập | Precision | Recall | F1 | PER F1 | ORG F1 | LOC F1 | Support |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `train` (128 bài) | 0.9480 | 0.9475 | **0.9477** | 0.9691 | 0.9290 | 0.9433 | 3.845 |
-| `valid` (16 bài) | 0.6340 | 0.5724 | **0.6016** | 0.6845 | 0.4963 | 0.6036 | 463 |
-| `test` (50 bài) | 0.6955 | 0.6709 | **0.6830** | 0.6513 | 0.6017 | 0.7788 | 1.018 |
+| `train` (128 bài) | 0.9714 | 0.9541 | **0.9627** | 0.9744 | 0.9471 | 0.9646 | 3.813 |
+| `valid` (16 bài) | 0.7060 | 0.5599 | **0.6245** | 0.7091 | 0.5040 | 0.6337 | 459 |
+| `test` (50 bài) | 0.7595 | 0.6657 | **0.7095** | 0.6801 | 0.6191 | 0.8184 | 1.020 |
 
-## Kết quả chính trên tập `test` mở rộng (50 bài)
+## Đối chứng trên tập `test` mở rộng (50 bài, 692 câu, 1.020 thực thể)
 
 | Mô hình | Valid F1 | Test F1 | PER F1 | ORG F1 | LOC F1 | Lỗi BIO |
 |---|---:|---:|---:|---:|---:|---:|
-| Word2Vec + BiLSTM (không CRF) | 0.5235 | 0.5979 | 0.6008 | 0.4858 | 0.7015 | 120 |
-| **Word2Vec + BiLSTM-CRF** | **0.6016** | **0.6830** | **0.6513** | **0.6017** | **0.7788** | **0** |
+| Word2Vec + BiLSTM (không CRF) | 0.5254 | 0.6103 | 0.5927 | 0.4968 | 0.7313 | 166 |
+| **Word2Vec + BiLSTM-CRF** | **0.6245** | **0.7095** | **0.6801** | **0.6191** | **0.8184** | **0** |
 
 Chi tiết đầy đủ xem tại [report/summary_report.md](report/summary_report.md) và [results/error_analysis.md](results/error_analysis.md).

@@ -344,7 +344,7 @@ def prepare(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--annotation", type=Path, default=Path("data/annotation/ner_annotation_prelabeled_electra.csv"))
+    parser.add_argument("--annotation", type=Path, default=Path("data/annotation/ner_annotation_corrected.csv"))
     parser.add_argument("--segmented", type=Path, default=Path("data/processed/segmented_documents.csv"))
     parser.add_argument("--splits", type=Path, default=Path("data/splits/document_splits.csv"))
     parser.add_argument("--corpus", type=Path, default=Path("data/processed/corpus_w2v.txt"))
