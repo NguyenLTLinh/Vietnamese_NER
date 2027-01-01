@@ -11,7 +11,7 @@ from src.predict import format_result, load_predictor, predict_text
 
 
 SAMPLE_SENTENCES = [
-    "Chiều 3/12, ông Nguyễn Văn Ngọc đã làm việc với UBND TP.HCM và EVNSPC về dự án tại Phú Quốc.",
+    "Sáng nay, TS. Nguyễn Minh Khoa từ VNU-HCM gặp đại diện công ty Zorvatek tại TP.HCM để bàn về dự án BioNex-27..",
     "Đội tuyển Việt Nam có chuyến tập huấn tại Hàn Quốc trước khi gặp Nhật Bản.",
     "Bà Trần Thị Lan, đại diện Vietnam Airlines, phát biểu tại hội nghị ở Hà Nội.",
 ]
